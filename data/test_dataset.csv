@@ -1,0 +1,961 @@
+﻿timestamp,ts,source_ip,user,is_failure,is_root,is_valid,not_valid_count,ip_failure,td,first,class,raw_message
+6/14/05 15:16,1118762161,218.188.2.4,unknown,1,0,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4
+6/14/05 15:16,1118762162,218.188.2.4,unknown,1,0,1,0,2,1,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4
+6/14/05 15:16,1118762162,unknown,unknown,1,0,0,1,1,0,1,0,check pass; user unknown
+6/15/05 2:04,1118801099,220-135-151-1.hinet-ip.hinet.net,root,1,1,1,0,6,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220-135-151-1.hinet-ip.hinet.net  user=root
+6/15/05 2:04,1118801099,220-135-151-1.hinet-ip.hinet.net,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220-135-151-1.hinet-ip.hinet.net  user=root
+6/15/05 2:04,1118801099,220-135-151-1.hinet-ip.hinet.net,root,1,1,1,0,9,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220-135-151-1.hinet-ip.hinet.net  user=root
+6/15/05 2:04,1118801099,220-135-151-1.hinet-ip.hinet.net,root,1,1,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220-135-151-1.hinet-ip.hinet.net  user=root
+6/15/05 2:04,1118801099,220-135-151-1.hinet-ip.hinet.net,root,1,1,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220-135-151-1.hinet-ip.hinet.net  user=root
+6/15/05 2:04,1118801099,220-135-151-1.hinet-ip.hinet.net,root,1,1,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220-135-151-1.hinet-ip.hinet.net  user=root
+6/15/05 2:04,1118801099,220-135-151-1.hinet-ip.hinet.net,root,1,1,1,0,7,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220-135-151-1.hinet-ip.hinet.net  user=root
+6/15/05 2:04,1118801099,220-135-151-1.hinet-ip.hinet.net,root,1,1,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220-135-151-1.hinet-ip.hinet.net  user=root
+6/15/05 2:04,1118801099,220-135-151-1.hinet-ip.hinet.net,root,1,1,1,0,10,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220-135-151-1.hinet-ip.hinet.net  user=root
+6/15/05 2:04,1118801099,220-135-151-1.hinet-ip.hinet.net,root,1,1,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220-135-151-1.hinet-ip.hinet.net  user=root
+6/15/05 12:12,1118837554,218.188.2.4,unknown,1,0,1,0,12,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4
+6/15/05 12:12,1118837554,218.188.2.4,unknown,1,0,1,0,3,75392,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4
+6/15/05 12:12,1118837554,218.188.2.4,unknown,1,0,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4
+6/15/05 12:12,1118837554,218.188.2.4,unknown,1,0,1,0,7,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4
+6/15/05 12:12,1118837554,218.188.2.4,unknown,1,0,1,0,6,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4
+6/15/05 12:12,1118837554,218.188.2.4,unknown,1,0,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4
+6/15/05 12:12,1118837554,218.188.2.4,unknown,1,0,1,0,4,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4
+6/15/05 12:12,1118837554,218.188.2.4,unknown,1,0,1,0,9,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4
+6/15/05 12:12,1118837554,218.188.2.4,unknown,1,0,1,0,10,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4
+6/15/05 12:12,1118837554,unknown,unknown,1,0,0,6,6,0,0,1,check pass; user unknown
+6/15/05 12:12,1118837554,unknown,unknown,1,0,0,5,5,0,0,1,check pass; user unknown
+6/15/05 12:12,1118837554,unknown,unknown,1,0,0,4,4,0,0,1,check pass; user unknown
+6/15/05 12:12,1118837554,unknown,unknown,1,0,0,3,3,0,0,1,check pass; user unknown
+6/15/05 12:12,1118837554,unknown,unknown,1,0,0,2,2,28791,0,0,check pass; user unknown
+6/15/05 12:12,1118837554,218.188.2.4,unknown,1,0,1,0,11,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4
+6/15/05 12:12,1118837554,unknown,unknown,1,0,0,9,9,0,0,1,check pass; user unknown
+6/15/05 12:12,1118837554,unknown,unknown,1,0,0,10,10,0,0,1,check pass; user unknown
+6/15/05 12:12,1118837554,unknown,unknown,1,0,0,11,11,0,0,1,check pass; user unknown
+6/15/05 12:12,1118837554,unknown,unknown,1,0,0,8,8,0,0,1,check pass; user unknown
+6/15/05 12:12,1118837554,unknown,unknown,1,0,0,7,7,0,0,1,check pass; user unknown
+6/15/05 12:13,1118837599,unknown,unknown,1,0,0,12,12,45,0,1,check pass; user unknown
+6/15/05 12:13,1118837599,218.188.2.4,unknown,1,0,1,0,13,45,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4
+6/15/05 12:13,1118837600,unknown,unknown,1,0,0,13,13,1,0,1,check pass; user unknown
+6/15/05 12:13,1118837600,218.188.2.4,unknown,1,0,1,0,14,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4
+6/15/05 14:53,1118847212,unknown,unknown,1,0,0,14,14,9612,0,1,check pass; user unknown
+6/15/05 14:53,1118847212,061092085098.ctinets.com,unknown,1,0,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=061092085098.ctinets.com
+6/15/05 14:53,1118847212,061092085098.ctinets.com,unknown,1,0,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=061092085098.ctinets.com
+6/15/05 14:53,1118847212,unknown,unknown,1,0,0,15,15,0,0,1,check pass; user unknown
+6/15/05 14:53,1118847212,unknown,unknown,1,0,0,16,16,0,0,1,check pass; user unknown
+6/15/05 14:53,1118847212,061092085098.ctinets.com,unknown,1,0,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=061092085098.ctinets.com
+6/15/05 14:53,1118847213,061092085098.ctinets.com,unknown,1,0,1,0,4,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=061092085098.ctinets.com
+6/15/05 14:53,1118847213,unknown,unknown,1,0,0,17,17,1,0,1,check pass; user unknown
+6/15/05 14:53,1118847214,061092085098.ctinets.com,unknown,1,0,1,0,5,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=061092085098.ctinets.com
+6/15/05 14:53,1118847214,unknown,unknown,1,0,0,18,18,1,0,1,check pass; user unknown
+6/15/05 14:53,1118847215,061092085098.ctinets.com,unknown,1,0,1,0,7,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=061092085098.ctinets.com
+6/15/05 14:53,1118847215,unknown,unknown,1,0,0,21,21,0,0,1,check pass; user unknown
+6/15/05 14:53,1118847215,unknown,unknown,1,0,0,20,20,0,0,1,check pass; user unknown
+6/15/05 14:53,1118847215,061092085098.ctinets.com,unknown,1,0,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=061092085098.ctinets.com
+6/15/05 14:53,1118847215,061092085098.ctinets.com,unknown,1,0,1,0,6,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=061092085098.ctinets.com
+6/15/05 14:53,1118847215,unknown,unknown,1,0,0,19,19,1,0,1,check pass; user unknown
+6/15/05 14:53,1118847216,unknown,unknown,1,0,0,23,23,0,0,1,check pass; user unknown
+6/15/05 14:53,1118847216,061092085098.ctinets.com,unknown,1,0,1,0,9,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=061092085098.ctinets.com
+6/15/05 14:53,1118847216,unknown,unknown,1,0,0,22,22,1,0,1,check pass; user unknown
+6/15/05 14:53,1118847216,061092085098.ctinets.com,unknown,1,0,1,0,10,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=061092085098.ctinets.com
+6/15/05 20:05,1118865931,unknown,unknown,1,0,0,24,24,18715,0,1,check pass; user unknown
+6/15/05 20:05,1118865931,unknown,unknown,1,0,0,27,27,0,0,1,check pass; user unknown
+6/15/05 20:05,1118865931,unknown,unknown,1,0,0,26,26,0,0,1,check pass; user unknown
+6/15/05 20:05,1118865931,unknown,unknown,1,0,0,28,28,0,0,1,check pass; user unknown
+6/15/05 20:05,1118865931,unknown,unknown,1,0,0,25,25,0,0,1,check pass; user unknown
+6/15/05 20:05,1118865931,d211-116-254-214.rev.krline.net,unknown,1,0,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=d211-116-254-214.rev.krline.net
+6/15/05 20:05,1118865931,d211-116-254-214.rev.krline.net,unknown,1,0,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=d211-116-254-214.rev.krline.net
+6/15/05 20:05,1118865931,d211-116-254-214.rev.krline.net,unknown,1,0,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=d211-116-254-214.rev.krline.net
+6/15/05 20:05,1118865931,d211-116-254-214.rev.krline.net,unknown,1,0,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=d211-116-254-214.rev.krline.net
+6/15/05 20:05,1118865931,d211-116-254-214.rev.krline.net,unknown,1,0,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=d211-116-254-214.rev.krline.net
+6/17/05 19:43,1119037393,211.46.224.253,guest,1,0,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.46.224.253  user=guest
+6/17/05 20:29,1119040166,unknown,test,0,0,1,28,28,58781,0,1,session opened for user test by (uid=509)
+6/17/05 20:34,1119040497,unknown,unknown,0,0,1,28,28,331,0,1,session closed for user test
+6/18/05 1:30,1119058259,adsl-70-242-75-179.dsl.ksc2mo.swbell.net,unknown,1,0,1,0,6,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=adsl-70-242-75-179.dsl.ksc2mo.swbell.net
+6/18/05 1:30,1119058259,unknown,unknown,1,0,0,29,29,17762,0,1,check pass; user unknown
+6/18/05 1:30,1119058259,adsl-70-242-75-179.dsl.ksc2mo.swbell.net,unknown,1,0,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=adsl-70-242-75-179.dsl.ksc2mo.swbell.net
+6/18/05 1:30,1119058259,adsl-70-242-75-179.dsl.ksc2mo.swbell.net,unknown,1,0,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=adsl-70-242-75-179.dsl.ksc2mo.swbell.net
+6/18/05 1:30,1119058259,unknown,unknown,1,0,0,35,35,0,0,1,check pass; user unknown
+6/18/05 1:30,1119058259,unknown,unknown,1,0,0,36,36,0,0,1,check pass; user unknown
+6/18/05 1:30,1119058259,unknown,unknown,1,0,0,38,38,0,0,1,check pass; user unknown
+6/18/05 1:30,1119058259,unknown,unknown,1,0,0,31,31,0,0,1,check pass; user unknown
+6/18/05 1:30,1119058259,unknown,unknown,1,0,0,32,32,0,0,1,check pass; user unknown
+6/18/05 1:30,1119058259,adsl-70-242-75-179.dsl.ksc2mo.swbell.net,unknown,1,0,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=adsl-70-242-75-179.dsl.ksc2mo.swbell.net
+6/18/05 1:30,1119058259,adsl-70-242-75-179.dsl.ksc2mo.swbell.net,unknown,1,0,1,0,9,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=adsl-70-242-75-179.dsl.ksc2mo.swbell.net
+6/18/05 1:30,1119058259,adsl-70-242-75-179.dsl.ksc2mo.swbell.net,unknown,1,0,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=adsl-70-242-75-179.dsl.ksc2mo.swbell.net
+6/18/05 1:30,1119058259,adsl-70-242-75-179.dsl.ksc2mo.swbell.net,unknown,1,0,1,0,7,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=adsl-70-242-75-179.dsl.ksc2mo.swbell.net
+6/18/05 1:30,1119058259,adsl-70-242-75-179.dsl.ksc2mo.swbell.net,unknown,1,0,1,0,10,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=adsl-70-242-75-179.dsl.ksc2mo.swbell.net
+6/18/05 1:30,1119058259,unknown,unknown,1,0,0,37,37,0,0,1,check pass; user unknown
+6/18/05 1:30,1119058259,unknown,unknown,1,0,0,34,34,0,0,1,check pass; user unknown
+6/18/05 1:30,1119058259,adsl-70-242-75-179.dsl.ksc2mo.swbell.net,unknown,1,0,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=adsl-70-242-75-179.dsl.ksc2mo.swbell.net
+6/18/05 1:30,1119058259,unknown,unknown,1,0,0,33,33,0,0,1,check pass; user unknown
+6/18/05 1:30,1119058259,unknown,unknown,1,0,0,30,30,0,0,1,check pass; user unknown
+6/18/05 1:30,1119058259,adsl-70-242-75-179.dsl.ksc2mo.swbell.net,unknown,1,0,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=adsl-70-242-75-179.dsl.ksc2mo.swbell.net
+6/20/05 9:20,1119259205,unknown,unknown,1,0,0,40,39,18687,0,1,check pass; user unknown
+6/20/05 9:20,1119259205,unknown,unknown,1,0,0,42,41,0,0,1,check pass; user unknown
+6/20/05 9:20,1119259205,65.166.159.14,unknown,1,0,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=65.166.159.14
+6/20/05 9:20,1119259205,unknown,unknown,1,0,0,41,40,0,0,1,check pass; user unknown
+6/20/05 9:20,1119259205,65.166.159.14,unknown,1,0,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=65.166.159.14
+6/20/05 9:20,1119259205,65.166.159.14,unknown,1,0,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=65.166.159.14
+6/20/05 9:20,1119259206,unknown,unknown,1,0,0,43,42,1,0,1,check pass; user unknown
+6/20/05 9:20,1119259206,65.166.159.14,unknown,1,0,1,0,4,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=65.166.159.14
+6/20/05 9:20,1119259207,unknown,unknown,1,0,0,46,45,0,0,1,check pass; user unknown
+6/20/05 9:20,1119259207,65.166.159.14,unknown,1,0,1,0,5,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=65.166.159.14
+6/20/05 9:20,1119259207,65.166.159.14,unknown,1,0,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=65.166.159.14
+6/20/05 9:20,1119259207,65.166.159.14,unknown,1,0,1,0,7,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=65.166.159.14
+6/20/05 9:20,1119259207,unknown,unknown,1,0,0,44,43,1,0,1,check pass; user unknown
+6/20/05 9:20,1119259207,unknown,unknown,1,0,0,45,44,0,0,1,check pass; user unknown
+6/20/05 9:20,1119259207,65.166.159.14,unknown,1,0,1,0,6,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=65.166.159.14
+6/20/05 9:20,1119259207,unknown,unknown,1,0,0,47,46,0,0,1,check pass; user unknown
+6/20/05 9:20,1119259208,65.166.159.14,unknown,1,0,1,0,10,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=65.166.159.14
+6/20/05 9:20,1119259208,65.166.159.14,unknown,1,0,1,0,9,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=65.166.159.14
+6/20/05 9:20,1119259208,unknown,unknown,1,0,0,49,48,0,0,1,check pass; user unknown
+6/20/05 9:20,1119259208,unknown,unknown,1,0,0,48,47,1,0,1,check pass; user unknown
+6/21/05 8:56,1119344196,217.60.212.66,guest,1,0,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=217.60.212.66  user=guest
+6/21/05 8:56,1119344196,217.60.212.66,guest,1,0,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=217.60.212.66  user=guest
+6/21/05 8:56,1119344196,217.60.212.66,guest,1,0,1,0,6,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=217.60.212.66  user=guest
+6/21/05 8:56,1119344196,217.60.212.66,guest,1,0,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=217.60.212.66  user=guest
+6/21/05 8:56,1119344196,217.60.212.66,guest,1,0,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=217.60.212.66  user=guest
+6/21/05 8:56,1119344196,217.60.212.66,guest,1,0,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=217.60.212.66  user=guest
+6/22/05 3:17,1119410246,n219076184117.netvigator.com,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:17,1119410246,n219076184117.netvigator.com,root,1,1,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:17,1119410255,n219076184117.netvigator.com,root,1,1,1,0,3,9,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:17,1119410256,n219076184117.netvigator.com,root,1,1,1,0,4,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:17,1119410256,n219076184117.netvigator.com,root,1,1,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:17,1119410265,n219076184117.netvigator.com,root,1,1,1,0,6,9,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:17,1119410266,n219076184117.netvigator.com,root,1,1,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:17,1119410266,n219076184117.netvigator.com,root,1,1,1,0,7,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:17,1119410272,n219076184117.netvigator.com,root,1,1,1,0,9,6,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:17,1119410275,n219076184117.netvigator.com,root,1,1,1,0,10,3,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:17,1119410276,n219076184117.netvigator.com,root,1,1,1,0,11,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:17,1119410276,n219076184117.netvigator.com,root,1,1,1,0,12,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:18,1119410282,n219076184117.netvigator.com,root,1,1,1,0,13,6,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:18,1119410285,n219076184117.netvigator.com,root,1,1,1,0,14,3,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:18,1119410286,n219076184117.netvigator.com,root,1,1,1,0,16,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:18,1119410286,n219076184117.netvigator.com,root,1,1,1,0,15,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:18,1119410290,n219076184117.netvigator.com,root,1,1,1,0,17,4,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:18,1119410292,n219076184117.netvigator.com,root,1,1,1,0,18,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:18,1119410295,n219076184117.netvigator.com,root,1,1,1,0,19,3,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:18,1119410296,n219076184117.netvigator.com,root,1,1,1,0,21,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:18,1119410296,n219076184117.netvigator.com,root,1,1,1,0,20,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:18,1119410300,n219076184117.netvigator.com,root,1,1,1,0,22,4,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 3:18,1119410302,n219076184117.netvigator.com,root,1,1,1,0,23,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=n219076184117.netvigator.com  user=root
+6/22/05 4:30,1119414655,unknown,unknown,1,0,0,50,49,1153,0,1,check pass; user unknown
+6/22/05 4:30,1119414655,ip-216-69-169-168.ip.secureserver.net,unknown,1,0,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=ip-216-69-169-168.ip.secureserver.net
+6/22/05 4:30,1119414655,ip-216-69-169-168.ip.secureserver.net,unknown,1,0,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=ip-216-69-169-168.ip.secureserver.net
+6/22/05 4:30,1119414655,ip-216-69-169-168.ip.secureserver.net,unknown,1,0,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=ip-216-69-169-168.ip.secureserver.net
+6/22/05 4:30,1119414655,ip-216-69-169-168.ip.secureserver.net,unknown,1,0,1,0,7,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=ip-216-69-169-168.ip.secureserver.net
+6/22/05 4:30,1119414655,ip-216-69-169-168.ip.secureserver.net,unknown,1,0,1,0,6,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=ip-216-69-169-168.ip.secureserver.net
+6/22/05 4:30,1119414655,ip-216-69-169-168.ip.secureserver.net,unknown,1,0,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=ip-216-69-169-168.ip.secureserver.net
+6/22/05 4:30,1119414655,ip-216-69-169-168.ip.secureserver.net,unknown,1,0,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=ip-216-69-169-168.ip.secureserver.net
+6/22/05 4:30,1119414655,ip-216-69-169-168.ip.secureserver.net,unknown,1,0,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=ip-216-69-169-168.ip.secureserver.net
+6/22/05 4:30,1119414655,unknown,unknown,1,0,0,54,53,0,0,1,check pass; user unknown
+6/22/05 4:30,1119414655,unknown,unknown,1,0,0,53,52,0,0,1,check pass; user unknown
+6/22/05 4:30,1119414655,unknown,unknown,1,0,0,57,56,0,0,1,check pass; user unknown
+6/22/05 4:30,1119414655,unknown,unknown,1,0,0,55,54,0,0,1,check pass; user unknown
+6/22/05 4:30,1119414655,unknown,unknown,1,0,0,56,55,0,0,1,check pass; user unknown
+6/22/05 4:30,1119414655,unknown,unknown,1,0,0,52,51,0,0,1,check pass; user unknown
+6/22/05 4:30,1119414655,unknown,unknown,1,0,0,51,50,0,0,1,check pass; user unknown
+6/22/05 4:30,1119414656,ip-216-69-169-168.ip.secureserver.net,unknown,1,0,1,0,9,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=ip-216-69-169-168.ip.secureserver.net
+6/22/05 4:30,1119414656,ip-216-69-169-168.ip.secureserver.net,unknown,1,0,1,0,10,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=ip-216-69-169-168.ip.secureserver.net
+6/22/05 4:30,1119414656,unknown,unknown,1,0,0,59,58,0,0,1,check pass; user unknown
+6/22/05 4:30,1119414656,unknown,unknown,1,0,0,58,57,1,0,1,check pass; user unknown
+6/23/05 1:41,1119490889,209.152.168.249,guest,1,0,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=209.152.168.249  user=guest
+6/23/05 1:41,1119490889,209.152.168.249,guest,1,0,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=209.152.168.249  user=guest
+6/23/05 1:41,1119490889,209.152.168.249,guest,1,0,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=209.152.168.249  user=guest
+6/23/05 1:41,1119490889,209.152.168.249,guest,1,0,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=209.152.168.249  user=guest
+6/23/05 1:41,1119490889,209.152.168.249,guest,1,0,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=209.152.168.249  user=guest
+6/23/05 1:41,1119490890,209.152.168.249,guest,1,0,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=209.152.168.249  user=guest
+6/23/05 1:41,1119490890,209.152.168.249,guest,1,0,1,0,9,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=209.152.168.249  user=guest
+6/23/05 1:41,1119490890,209.152.168.249,guest,1,0,1,0,7,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=209.152.168.249  user=guest
+6/23/05 1:41,1119490890,209.152.168.249,guest,1,0,1,0,6,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=209.152.168.249  user=guest
+6/23/05 1:41,1119490892,209.152.168.249,guest,1,0,1,0,10,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=209.152.168.249  user=guest
+6/23/05 2:55,1119495314,unknown,unknown,1,0,0,60,59,80658,0,1,check pass; user unknown
+6/23/05 2:55,1119495314,200.60.37.201,unknown,1,0,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=200.60.37.201
+6/23/05 23:30,1119569403,218.22.3.51,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.22.3.51  user=root
+6/23/05 23:30,1119569403,218.22.3.51,root,1,1,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.22.3.51  user=root
+6/23/05 23:30,1119569404,218.22.3.51,root,1,1,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.22.3.51  user=root
+6/23/05 23:30,1119569404,218.22.3.51,root,1,1,1,0,6,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.22.3.51  user=root
+6/23/05 23:30,1119569404,218.22.3.51,root,1,1,1,0,3,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.22.3.51  user=root
+6/23/05 23:30,1119569404,218.22.3.51,root,1,1,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.22.3.51  user=root
+6/23/05 23:30,1119569405,218.22.3.51,root,1,1,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.22.3.51  user=root
+6/23/05 23:30,1119569405,218.22.3.51,root,1,1,1,0,9,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.22.3.51  user=root
+6/23/05 23:30,1119569405,218.22.3.51,root,1,1,1,0,7,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.22.3.51  user=root
+6/25/05 4:41,1119674509,massive.merukuru.org,unknown,1,0,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=massive.merukuru.org
+6/25/05 4:41,1119674509,unknown,unknown,1,0,0,63,62,0,0,1,check pass; user unknown
+6/25/05 4:41,1119674509,unknown,unknown,1,0,0,62,61,0,0,1,check pass; user unknown
+6/25/05 4:41,1119674509,unknown,unknown,1,0,0,61,60,1874,0,1,check pass; user unknown
+6/25/05 4:41,1119674509,massive.merukuru.org,unknown,1,0,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=massive.merukuru.org
+6/25/05 4:41,1119674509,massive.merukuru.org,unknown,1,0,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=massive.merukuru.org
+6/25/05 4:41,1119674509,unknown,unknown,1,0,0,64,63,0,0,1,check pass; user unknown
+6/25/05 4:41,1119674509,massive.merukuru.org,unknown,1,0,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=massive.merukuru.org
+6/25/05 4:41,1119674511,unknown,unknown,1,0,0,67,66,0,0,1,check pass; user unknown
+6/25/05 4:41,1119674511,unknown,unknown,1,0,0,69,68,0,0,1,check pass; user unknown
+6/25/05 4:41,1119674511,massive.merukuru.org,unknown,1,0,1,0,7,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=massive.merukuru.org
+6/25/05 4:41,1119674511,unknown,unknown,1,0,0,68,67,0,0,1,check pass; user unknown
+6/25/05 4:41,1119674511,unknown,unknown,1,0,0,70,69,0,0,1,check pass; user unknown
+6/25/05 4:41,1119674511,unknown,unknown,1,0,0,65,64,2,0,1,check pass; user unknown
+6/25/05 4:41,1119674511,massive.merukuru.org,unknown,1,0,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=massive.merukuru.org
+6/25/05 4:41,1119674511,massive.merukuru.org,unknown,1,0,1,0,5,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=massive.merukuru.org
+6/25/05 4:41,1119674511,massive.merukuru.org,unknown,1,0,1,0,6,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=massive.merukuru.org
+6/25/05 4:41,1119674511,unknown,unknown,1,0,0,66,65,0,0,1,check pass; user unknown
+6/25/05 4:41,1119674511,massive.merukuru.org,unknown,1,0,1,0,10,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=massive.merukuru.org
+6/25/05 4:41,1119674511,massive.merukuru.org,unknown,1,0,1,0,9,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=massive.merukuru.org
+6/27/05 8:05,1119859537,troi.bluesky-technologies.com,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=troi.bluesky-technologies.com  user=root
+6/27/05 8:05,1119859539,troi.bluesky-technologies.com,root,1,1,1,0,2,2,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=troi.bluesky-technologies.com  user=root
+6/27/05 8:05,1119859539,troi.bluesky-technologies.com,root,1,1,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=troi.bluesky-technologies.com  user=root
+6/27/05 8:05,1119859539,troi.bluesky-technologies.com,root,1,1,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=troi.bluesky-technologies.com  user=root
+6/27/05 8:05,1119859539,troi.bluesky-technologies.com,root,1,1,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=troi.bluesky-technologies.com  user=root
+6/28/05 8:10,1119946224,61.53.154.93,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=61.53.154.93  user=root
+6/28/05 8:10,1119946224,61.53.154.93,root,1,1,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=61.53.154.93  user=root
+6/28/05 8:10,1119946224,61.53.154.93,root,1,1,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=61.53.154.93  user=root
+6/28/05 8:10,1119946224,61.53.154.93,root,1,1,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=61.53.154.93  user=root
+6/28/05 8:10,1119946225,61.53.154.93,root,1,1,1,0,5,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=61.53.154.93  user=root
+6/28/05 8:10,1119946226,61.53.154.93,root,1,1,1,0,6,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=61.53.154.93  user=root
+6/28/05 8:10,1119946228,61.53.154.93,root,1,1,1,0,7,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=61.53.154.93  user=root
+6/28/05 8:10,1119946229,61.53.154.93,root,1,1,1,0,8,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=61.53.154.93  user=root
+6/28/05 8:10,1119946230,61.53.154.93,root,1,1,1,0,9,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=61.53.154.93  user=root
+6/28/05 20:58,1119992326,62-192-102-94.dsl.easynet.nl,root,1,1,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=62-192-102-94.dsl.easynet.nl  user=root
+6/28/05 20:58,1119992326,62-192-102-94.dsl.easynet.nl,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=62-192-102-94.dsl.easynet.nl  user=root
+6/28/05 20:58,1119992327,62-192-102-94.dsl.easynet.nl,root,1,1,1,0,3,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=62-192-102-94.dsl.easynet.nl  user=root
+6/28/05 20:58,1119992330,62-192-102-94.dsl.easynet.nl,root,1,1,1,0,4,3,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=62-192-102-94.dsl.easynet.nl  user=root
+6/28/05 20:58,1119992332,62-192-102-94.dsl.easynet.nl,root,1,1,1,0,5,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=62-192-102-94.dsl.easynet.nl  user=root
+6/28/05 20:58,1119992333,62-192-102-94.dsl.easynet.nl,root,1,1,1,0,7,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=62-192-102-94.dsl.easynet.nl  user=root
+6/28/05 20:58,1119992333,62-192-102-94.dsl.easynet.nl,root,1,1,1,0,6,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=62-192-102-94.dsl.easynet.nl  user=root
+6/28/05 20:58,1119992335,62-192-102-94.dsl.easynet.nl,root,1,1,1,0,10,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=62-192-102-94.dsl.easynet.nl  user=root
+6/28/05 20:58,1119992335,62-192-102-94.dsl.easynet.nl,root,1,1,1,0,9,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=62-192-102-94.dsl.easynet.nl  user=root
+6/28/05 20:58,1119992335,62-192-102-94.dsl.easynet.nl,root,1,1,1,0,8,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=62-192-102-94.dsl.easynet.nl  user=root
+6/28/05 21:42,1119994966,unknown,unknown,1,0,0,71,70,63225,0,1,check pass; user unknown
+6/28/05 21:42,1119994966,unknown,unknown,1,0,0,74,73,0,0,1,check pass; user unknown
+6/28/05 21:42,1119994966,unknown,unknown,1,0,0,75,74,0,0,1,check pass; user unknown
+6/28/05 21:42,1119994966,unknown,unknown,1,0,0,73,72,0,0,1,check pass; user unknown
+6/28/05 21:42,1119994966,unknown,unknown,1,0,0,72,71,0,0,1,check pass; user unknown
+6/28/05 21:42,1119994966,211.115.206.155,unknown,1,0,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.115.206.155
+6/28/05 21:42,1119994966,211.115.206.155,unknown,1,0,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.115.206.155
+6/28/05 21:42,1119994966,211.115.206.155,unknown,1,0,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.115.206.155
+6/28/05 21:42,1119994966,211.115.206.155,unknown,1,0,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.115.206.155
+6/28/05 21:42,1119994966,211.115.206.155,unknown,1,0,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.115.206.155
+6/29/05 10:08,1120039699,csnsu.nsuok.edu,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=csnsu.nsuok.edu  user=root
+6/29/05 10:08,1120039699,csnsu.nsuok.edu,root,1,1,1,0,6,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=csnsu.nsuok.edu  user=root
+6/29/05 10:08,1120039699,csnsu.nsuok.edu,root,1,1,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=csnsu.nsuok.edu  user=root
+6/29/05 10:08,1120039699,csnsu.nsuok.edu,root,1,1,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=csnsu.nsuok.edu  user=root
+6/29/05 10:08,1120039699,csnsu.nsuok.edu,root,1,1,1,0,7,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=csnsu.nsuok.edu  user=root
+6/29/05 10:08,1120039699,csnsu.nsuok.edu,root,1,1,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=csnsu.nsuok.edu  user=root
+6/29/05 10:08,1120039699,csnsu.nsuok.edu,root,1,1,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=csnsu.nsuok.edu  user=root
+6/29/05 10:08,1120039700,csnsu.nsuok.edu,root,1,1,1,0,8,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=csnsu.nsuok.edu  user=root
+6/29/05 10:08,1120039700,csnsu.nsuok.edu,root,1,1,1,0,9,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=csnsu.nsuok.edu  user=root
+6/29/05 10:08,1120039700,csnsu.nsuok.edu,root,1,1,1,0,10,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=csnsu.nsuok.edu  user=root
+6/29/05 12:11,1120047113,h64-187-1-131.gtconnect.net,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=h64-187-1-131.gtconnect.net  user=root
+6/29/05 12:11,1120047115,h64-187-1-131.gtconnect.net,root,1,1,1,0,2,2,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=h64-187-1-131.gtconnect.net  user=root
+6/29/05 12:11,1120047117,h64-187-1-131.gtconnect.net,root,1,1,1,0,3,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=h64-187-1-131.gtconnect.net  user=root
+6/29/05 12:11,1120047119,h64-187-1-131.gtconnect.net,root,1,1,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=h64-187-1-131.gtconnect.net  user=root
+6/29/05 12:11,1120047119,h64-187-1-131.gtconnect.net,root,1,1,1,0,4,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=h64-187-1-131.gtconnect.net  user=root
+6/29/05 12:12,1120047121,h64-187-1-131.gtconnect.net,root,1,1,1,0,6,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=h64-187-1-131.gtconnect.net  user=root
+6/29/05 12:12,1120047122,h64-187-1-131.gtconnect.net,root,1,1,1,0,7,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=h64-187-1-131.gtconnect.net  user=root
+6/29/05 12:12,1120047123,h64-187-1-131.gtconnect.net,root,1,1,1,0,9,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=h64-187-1-131.gtconnect.net  user=root
+6/29/05 12:12,1120047123,h64-187-1-131.gtconnect.net,root,1,1,1,0,8,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=h64-187-1-131.gtconnect.net  user=root
+6/29/05 12:12,1120047125,h64-187-1-131.gtconnect.net,root,1,1,1,0,11,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=h64-187-1-131.gtconnect.net  user=root
+6/29/05 12:12,1120047125,h64-187-1-131.gtconnect.net,root,1,1,1,0,10,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=h64-187-1-131.gtconnect.net  user=root
+6/29/05 12:12,1120047126,h64-187-1-131.gtconnect.net,root,1,1,1,0,12,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=h64-187-1-131.gtconnect.net  user=root
+6/29/05 12:12,1120047130,h64-187-1-131.gtconnect.net,root,1,1,1,0,13,4,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=h64-187-1-131.gtconnect.net  user=root
+6/30/05 12:48,1120135718,biblioteka.wsi.edu.pl,unknown,1,0,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=biblioteka.wsi.edu.pl
+6/30/05 12:48,1120135718,unknown,unknown,1,0,0,76,75,31147,0,1,check pass; user unknown
+6/30/05 12:48,1120135721,biblioteka.wsi.edu.pl,unknown,1,0,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=biblioteka.wsi.edu.pl
+6/30/05 12:48,1120135721,biblioteka.wsi.edu.pl,unknown,1,0,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=biblioteka.wsi.edu.pl
+6/30/05 12:48,1120135721,unknown,unknown,1,0,0,82,81,0,0,1,check pass; user unknown
+6/30/05 12:48,1120135721,biblioteka.wsi.edu.pl,unknown,1,0,1,0,6,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=biblioteka.wsi.edu.pl
+6/30/05 12:48,1120135721,unknown,unknown,1,0,0,80,79,0,0,1,check pass; user unknown
+6/30/05 12:48,1120135721,biblioteka.wsi.edu.pl,unknown,1,0,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=biblioteka.wsi.edu.pl
+6/30/05 12:48,1120135721,unknown,unknown,1,0,0,78,77,0,0,1,check pass; user unknown
+6/30/05 12:48,1120135721,unknown,unknown,1,0,0,81,80,0,0,1,check pass; user unknown
+6/30/05 12:48,1120135721,unknown,unknown,1,0,0,77,76,3,0,1,check pass; user unknown
+6/30/05 12:48,1120135721,unknown,unknown,1,0,0,83,82,0,0,1,check pass; user unknown
+6/30/05 12:48,1120135721,biblioteka.wsi.edu.pl,unknown,1,0,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=biblioteka.wsi.edu.pl
+6/30/05 12:48,1120135721,biblioteka.wsi.edu.pl,unknown,1,0,1,0,7,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=biblioteka.wsi.edu.pl
+6/30/05 12:48,1120135721,unknown,unknown,1,0,0,79,78,0,0,1,check pass; user unknown
+6/30/05 12:48,1120135721,biblioteka.wsi.edu.pl,unknown,1,0,1,0,2,3,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=biblioteka.wsi.edu.pl
+6/30/05 19:02,1120158180,60.30.224.116,root,1,1,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+6/30/05 19:02,1120158180,60.30.224.116,root,1,1,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+6/30/05 19:02,1120158180,60.30.224.116,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+6/30/05 19:03,1120158181,60.30.224.116,root,1,1,1,0,4,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+6/30/05 19:03,1120158181,60.30.224.116,root,1,1,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+6/30/05 19:03,1120158183,60.30.224.116,root,1,1,1,0,6,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+6/30/05 19:03,1120158184,60.30.224.116,root,1,1,1,0,7,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+6/30/05 19:03,1120158184,60.30.224.116,root,1,1,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+6/30/05 19:03,1120158185,60.30.224.116,root,1,1,1,0,9,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+6/30/05 19:03,1120158187,60.30.224.116,root,1,1,1,0,10,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+6/30/05 20:16,1120162577,195.129.24.210,root,1,1,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=195.129.24.210  user=root
+6/30/05 20:16,1120162577,195.129.24.210,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=195.129.24.210  user=root
+6/30/05 20:16,1120162586,195.129.24.210,root,1,1,1,0,3,9,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=195.129.24.210  user=root
+6/30/05 20:16,1120162586,195.129.24.210,root,1,1,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=195.129.24.210  user=root
+6/30/05 20:16,1120162590,195.129.24.210,root,1,1,1,0,5,4,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=195.129.24.210  user=root
+6/30/05 22:16,1120169792,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+6/30/05 22:16,1120169792,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+6/30/05 22:16,1120169792,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+6/30/05 22:16,1120169792,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+6/30/05 22:16,1120169792,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+6/30/05 22:16,1120169792,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+6/30/05 22:16,1120169792,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+6/30/05 22:16,1120169792,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+6/30/05 22:16,1120169792,unknown,test,0,0,1,83,82,34071,0,1,session opened for user test by (uid=509)
+6/30/05 22:16,1120169792,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+6/30/05 22:16,1120169792,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+6/30/05 22:16,1120169792,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+6/30/05 22:16,1120169792,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+6/30/05 22:16,1120169792,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+6/30/05 22:16,1120169793,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+6/30/05 22:16,1120169793,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+6/30/05 22:16,1120169793,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+6/30/05 22:16,1120169793,unknown,unknown,0,0,1,83,82,1,0,1,session closed for user test
+6/30/05 22:16,1120169793,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+6/30/05 22:16,1120169793,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+7/1/05 0:21,1120177288,60.30.224.116,root,1,1,1,0,11,19101,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+7/1/05 0:21,1120177288,60.30.224.116,root,1,1,1,0,12,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+7/1/05 0:21,1120177290,60.30.224.116,root,1,1,1,0,13,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+7/1/05 0:21,1120177290,60.30.224.116,root,1,1,1,0,15,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+7/1/05 0:21,1120177290,60.30.224.116,root,1,1,1,0,14,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+7/1/05 0:21,1120177291,60.30.224.116,root,1,1,1,0,17,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+7/1/05 0:21,1120177291,60.30.224.116,root,1,1,1,0,16,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+7/1/05 0:21,1120177292,60.30.224.116,root,1,1,1,0,18,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+7/1/05 0:21,1120177292,60.30.224.116,root,1,1,1,0,19,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+7/1/05 0:21,1120177295,60.30.224.116,root,1,1,1,0,20,3,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=60.30.224.116  user=root
+7/1/05 5:02,1120194146,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+7/1/05 5:02,1120194146,unknown,test,0,0,1,83,82,3050,0,1,session opened for user test by (uid=509)
+7/1/05 5:02,1120194146,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+7/1/05 5:02,1120194146,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+7/1/05 5:02,1120194146,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+7/1/05 5:02,1120194146,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+7/1/05 5:02,1120194147,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+7/1/05 5:02,1120194147,unknown,test,0,0,1,83,82,1,0,1,session opened for user test by (uid=509)
+7/1/05 9:14,1120209283,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+7/1/05 9:14,1120209283,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+7/1/05 9:14,1120209283,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+7/1/05 9:14,1120209283,unknown,test,0,0,1,83,82,15136,0,1,session opened for user test by (uid=509)
+7/1/05 9:14,1120209284,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+7/1/05 9:14,1120209284,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+7/1/05 9:14,1120209284,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+7/1/05 9:14,1120209284,unknown,unknown,0,0,1,83,82,1,0,1,session closed for user test
+7/1/05 10:56,1120215401,195.129.24.210,root,1,1,1,0,6,52811,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=195.129.24.210  user=root
+7/1/05 10:56,1120215401,195.129.24.210,root,1,1,1,0,7,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=195.129.24.210  user=root
+7/1/05 10:56,1120215401,195.129.24.210,root,1,1,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=195.129.24.210  user=root
+7/1/05 10:56,1120215402,195.129.24.210,root,1,1,1,0,11,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=195.129.24.210  user=root
+7/1/05 10:56,1120215402,195.129.24.210,root,1,1,1,0,10,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=195.129.24.210  user=root
+7/1/05 10:56,1120215402,195.129.24.210,root,1,1,1,0,9,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=195.129.24.210  user=root
+7/1/05 10:56,1120215403,195.129.24.210,root,1,1,1,0,12,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=195.129.24.210  user=root
+7/1/05 10:56,1120215403,195.129.24.210,root,1,1,1,0,13,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=195.129.24.210  user=root
+7/1/05 10:56,1120215404,195.129.24.210,root,1,1,1,0,14,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=195.129.24.210  user=root
+7/1/05 10:56,1120215404,195.129.24.210,root,1,1,1,0,15,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=195.129.24.210  user=root
+7/2/05 1:41,1120268492,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+7/2/05 1:41,1120268492,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+7/2/05 1:41,1120268492,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+7/2/05 1:41,1120268492,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+7/2/05 1:41,1120268492,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+7/2/05 1:41,1120268492,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+7/2/05 1:41,1120268492,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+7/2/05 1:41,1120268492,unknown,test,0,0,1,83,82,59208,0,1,session opened for user test by (uid=509)
+7/2/05 1:41,1120268493,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+7/2/05 1:41,1120268493,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+7/2/05 1:41,1120268493,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+7/2/05 1:41,1120268493,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+7/2/05 1:41,1120268493,unknown,test,0,0,1,83,82,1,0,1,session opened for user test by (uid=509)
+7/2/05 1:41,1120268493,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+7/2/05 1:41,1120268493,unknown,test,0,0,1,83,82,0,0,1,session opened for user test by (uid=509)
+7/2/05 1:41,1120268493,unknown,unknown,0,0,1,83,82,0,0,1,session closed for user test
+7/2/05 4:15,1120277733,unknown,unknown,1,0,0,86,85,0,0,1,check pass; user unknown
+7/2/05 4:15,1120277733,unknown,unknown,1,0,0,85,84,0,0,1,check pass; user unknown
+7/2/05 4:15,1120277733,zummit.com,unknown,1,0,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=zummit.com
+7/2/05 4:15,1120277733,zummit.com,unknown,1,0,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=zummit.com
+7/2/05 4:15,1120277733,zummit.com,unknown,1,0,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=zummit.com
+7/2/05 4:15,1120277733,unknown,unknown,1,0,0,84,83,339,0,1,check pass; user unknown
+7/2/05 4:15,1120277743,unknown,unknown,1,0,0,87,86,10,0,1,check pass; user unknown
+7/2/05 4:15,1120277743,zummit.com,unknown,1,0,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=zummit.com
+7/2/05 4:15,1120277743,zummit.com,unknown,1,0,1,0,4,10,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=zummit.com
+7/2/05 4:15,1120277743,zummit.com,unknown,1,0,1,0,6,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=zummit.com
+7/2/05 4:15,1120277743,unknown,unknown,1,0,0,91,90,0,0,1,check pass; user unknown
+7/2/05 4:15,1120277743,unknown,unknown,1,0,0,92,91,0,0,1,check pass; user unknown
+7/2/05 4:15,1120277743,unknown,unknown,1,0,0,93,92,0,0,1,check pass; user unknown
+7/2/05 4:15,1120277743,zummit.com,unknown,1,0,1,0,10,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=zummit.com
+7/2/05 4:15,1120277743,zummit.com,unknown,1,0,1,0,7,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=zummit.com
+7/2/05 4:15,1120277743,zummit.com,unknown,1,0,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=zummit.com
+7/2/05 4:15,1120277743,unknown,unknown,1,0,0,88,87,0,0,1,check pass; user unknown
+7/2/05 4:15,1120277743,unknown,unknown,1,0,0,89,88,0,0,1,check pass; user unknown
+7/2/05 4:15,1120277743,zummit.com,unknown,1,0,1,0,9,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=zummit.com
+7/2/05 4:15,1120277743,unknown,unknown,1,0,0,90,89,0,0,1,check pass; user unknown
+7/4/05 9:33,1120469589,210.76.59.29,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=210.76.59.29  user=root
+7/4/05 9:33,1120469590,210.76.59.29,root,1,1,1,0,2,1,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=210.76.59.29  user=root
+7/4/05 9:33,1120469594,210.76.59.29,root,1,1,1,0,3,4,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=210.76.59.29  user=root
+7/4/05 19:15,1120504548,220.117.241.87,root,1,1,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220.117.241.87  user=root
+7/4/05 19:15,1120504548,220.117.241.87,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220.117.241.87  user=root
+7/4/05 19:15,1120504549,220.117.241.87,root,1,1,1,0,3,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220.117.241.87  user=root
+7/4/05 19:15,1120504551,220.117.241.87,root,1,1,1,0,4,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220.117.241.87  user=root
+7/4/05 19:15,1120504551,220.117.241.87,root,1,1,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220.117.241.87  user=root
+7/4/05 19:15,1120504552,220.117.241.87,root,1,1,1,0,6,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220.117.241.87  user=root
+7/4/05 19:15,1120504554,220.117.241.87,root,1,1,1,0,7,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220.117.241.87  user=root
+7/4/05 19:15,1120504554,220.117.241.87,root,1,1,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220.117.241.87  user=root
+7/4/05 19:15,1120504557,220.117.241.87,root,1,1,1,0,9,3,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220.117.241.87  user=root
+7/4/05 19:15,1120504559,220.117.241.87,root,1,1,1,0,10,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220.117.241.87  user=root
+7/4/05 19:15,1120504560,220.117.241.87,root,1,1,1,0,11,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220.117.241.87  user=root
+7/4/05 19:15,1120504560,220.117.241.87,root,1,1,1,0,12,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220.117.241.87  user=root
+7/4/05 19:16,1120504561,220.117.241.87,root,1,1,1,0,13,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220.117.241.87  user=root
+7/5/05 13:36,1120570588,unknown,unknown,1,0,0,95,94,0,0,1,check pass; user unknown
+7/5/05 13:36,1120570588,unknown,unknown,1,0,0,94,93,34018,0,1,check pass; user unknown
+7/5/05 13:36,1120570588,210.229.150.228,unknown,1,0,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=210.229.150.228
+7/5/05 13:36,1120570588,210.229.150.228,unknown,1,0,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=210.229.150.228
+7/5/05 13:36,1120570593,unknown,unknown,1,0,0,96,95,5,0,1,check pass; user unknown
+7/5/05 13:36,1120570593,210.229.150.228,unknown,1,0,1,0,3,5,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=210.229.150.228
+7/5/05 13:36,1120570596,210.229.150.228,unknown,1,0,1,0,4,3,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=210.229.150.228
+7/5/05 13:36,1120570596,unknown,unknown,1,0,0,97,96,3,0,1,check pass; user unknown
+7/5/05 13:36,1120570597,210.229.150.228,unknown,1,0,1,0,5,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=210.229.150.228
+7/5/05 13:36,1120570597,unknown,unknown,1,0,0,98,97,1,0,1,check pass; user unknown
+7/6/05 2:22,1120616551,218.16.122.48,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.16.122.48  user=root
+7/6/05 2:22,1120616552,218.16.122.48,root,1,1,1,0,2,1,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.16.122.48  user=root
+7/6/05 2:22,1120616552,218.16.122.48,root,1,1,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.16.122.48  user=root
+7/6/05 2:22,1120616552,218.16.122.48,root,1,1,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.16.122.48  user=root
+7/6/05 2:22,1120616553,218.16.122.48,root,1,1,1,0,5,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.16.122.48  user=root
+7/7/05 7:18,1120720692,unknown,test,0,0,1,98,97,0,0,1,session opened for user test by (uid=509)
+7/7/05 7:18,1120720692,unknown,unknown,0,0,1,98,97,0,0,1,session closed for user test
+7/7/05 7:18,1120720692,unknown,unknown,0,0,1,98,97,0,0,1,session closed for user test
+7/7/05 7:18,1120720692,unknown,test,0,0,1,98,97,0,0,1,session opened for user test by (uid=509)
+7/7/05 7:18,1120720692,unknown,test,0,0,1,98,97,11247,0,1,session opened for user test by (uid=509)
+7/7/05 7:18,1120720692,unknown,unknown,0,0,1,98,97,0,0,1,session closed for user test
+7/7/05 7:18,1120720693,unknown,test,0,0,1,98,97,0,0,1,session opened for user test by (uid=509)
+7/7/05 7:18,1120720693,unknown,unknown,0,0,1,98,97,0,0,1,session closed for user test
+7/7/05 7:18,1120720693,unknown,test,0,0,1,98,97,1,0,1,session opened for user test by (uid=509)
+7/7/05 7:18,1120720693,unknown,test,0,0,1,98,97,0,0,1,session opened for user test by (uid=509)
+7/7/05 7:18,1120720694,unknown,unknown,0,0,1,98,97,0,0,1,session closed for user test
+7/7/05 7:18,1120720694,unknown,unknown,0,0,1,98,97,1,0,1,session closed for user test
+7/7/05 14:18,1120745935,c9063558.virtua.com.br,unknown,1,0,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=c9063558.virtua.com.br
+7/7/05 14:18,1120745935,unknown,unknown,1,0,0,99,98,22185,0,1,check pass; user unknown
+7/7/05 14:18,1120745937,unknown,unknown,1,0,0,100,99,2,0,1,check pass; user unknown
+7/7/05 14:18,1120745937,c9063558.virtua.com.br,unknown,1,0,1,0,2,2,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=c9063558.virtua.com.br
+7/7/05 14:18,1120745938,unknown,unknown,1,0,0,101,100,1,0,1,check pass; user unknown
+7/7/05 14:18,1120745938,c9063558.virtua.com.br,unknown,1,0,1,0,3,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=c9063558.virtua.com.br
+7/7/05 14:18,1120745939,c9063558.virtua.com.br,unknown,1,0,1,0,4,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=c9063558.virtua.com.br
+7/7/05 14:18,1120745939,unknown,unknown,1,0,0,102,101,1,0,1,check pass; user unknown
+7/8/05 20:14,1120853695,212.0.132.20,test,1,0,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=212.0.132.20  user=test
+7/8/05 20:14,1120853696,212.0.132.20,test,1,0,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=212.0.132.20  user=test
+7/8/05 20:14,1120853696,212.0.132.20,test,1,0,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=212.0.132.20  user=test
+7/8/05 20:14,1120853696,212.0.132.20,test,1,0,1,0,2,1,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=212.0.132.20  user=test
+7/9/05 19:34,1120937646,p15105218.pureserver.info,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=p15105218.pureserver.info  user=root
+7/9/05 19:34,1120937646,p15105218.pureserver.info,root,1,1,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=p15105218.pureserver.info  user=root
+7/9/05 19:34,1120937646,p15105218.pureserver.info,root,1,1,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=p15105218.pureserver.info  user=root
+7/9/05 19:34,1120937647,p15105218.pureserver.info,root,1,1,1,0,4,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=p15105218.pureserver.info  user=root
+7/9/05 19:34,1120937649,p15105218.pureserver.info,root,1,1,1,0,5,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=p15105218.pureserver.info  user=root
+7/9/05 19:34,1120937649,p15105218.pureserver.info,root,1,1,1,0,6,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=p15105218.pureserver.info  user=root
+7/9/05 19:34,1120937650,p15105218.pureserver.info,root,1,1,1,0,7,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=p15105218.pureserver.info  user=root
+7/9/05 19:34,1120937652,p15105218.pureserver.info,root,1,1,1,0,8,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=p15105218.pureserver.info  user=root
+7/9/05 19:34,1120937653,p15105218.pureserver.info,root,1,1,1,0,9,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=p15105218.pureserver.info  user=root
+7/9/05 19:34,1120937654,p15105218.pureserver.info,root,1,1,1,0,10,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=p15105218.pureserver.info  user=root
+7/10/05 16:01,1121011303,150.183.249.110,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:01,1121011304,150.183.249.110,root,1,1,1,0,2,1,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:01,1121011305,150.183.249.110,root,1,1,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:01,1121011305,150.183.249.110,root,1,1,1,0,3,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:01,1121011306,150.183.249.110,root,1,1,1,0,5,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:01,1121011307,150.183.249.110,root,1,1,1,0,6,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:01,1121011308,150.183.249.110,root,1,1,1,0,9,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:01,1121011308,150.183.249.110,root,1,1,1,0,7,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:01,1121011308,150.183.249.110,root,1,1,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:01,1121011309,150.183.249.110,root,1,1,1,0,10,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:01,1121011316,150.183.249.110,root,1,1,1,0,11,7,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:01,1121011317,150.183.249.110,root,1,1,1,0,12,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:01,1121011318,150.183.249.110,root,1,1,1,0,13,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:01,1121011318,150.183.249.110,root,1,1,1,0,14,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:01,1121011319,150.183.249.110,root,1,1,1,0,15,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:01,1121011319,150.183.249.110,root,1,1,1,0,16,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011321,150.183.249.110,root,1,1,1,0,19,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011321,150.183.249.110,root,1,1,1,0,17,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011321,150.183.249.110,root,1,1,1,0,18,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011322,150.183.249.110,root,1,1,1,0,20,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011328,150.183.249.110,root,1,1,1,0,21,6,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011329,150.183.249.110,root,1,1,1,0,22,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011330,150.183.249.110,root,1,1,1,0,24,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011330,150.183.249.110,root,1,1,1,0,23,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011332,150.183.249.110,root,1,1,1,0,25,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011332,150.183.249.110,root,1,1,1,0,26,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011333,150.183.249.110,root,1,1,1,0,27,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011334,150.183.249.110,root,1,1,1,0,29,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011334,150.183.249.110,root,1,1,1,0,28,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011334,150.183.249.110,root,1,1,1,0,30,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011341,150.183.249.110,root,1,1,1,0,32,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011341,150.183.249.110,root,1,1,1,0,31,7,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011343,150.183.249.110,root,1,1,1,0,34,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011343,150.183.249.110,root,1,1,1,0,33,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011344,150.183.249.110,root,1,1,1,0,35,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011345,150.183.249.110,root,1,1,1,0,36,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011346,150.183.249.110,root,1,1,1,0,37,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011347,150.183.249.110,root,1,1,1,0,39,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011347,150.183.249.110,root,1,1,1,0,40,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011347,150.183.249.110,root,1,1,1,0,38,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011353,150.183.249.110,root,1,1,1,0,41,6,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011354,150.183.249.110,root,1,1,1,0,42,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011355,150.183.249.110,root,1,1,1,0,43,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011355,150.183.249.110,root,1,1,1,0,44,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011356,150.183.249.110,root,1,1,1,0,45,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011357,150.183.249.110,root,1,1,1,0,46,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011359,150.183.249.110,root,1,1,1,0,47,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011359,150.183.249.110,root,1,1,1,0,48,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011360,150.183.249.110,root,1,1,1,0,50,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011360,150.183.249.110,root,1,1,1,0,49,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011365,150.183.249.110,root,1,1,1,0,51,5,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011366,150.183.249.110,root,1,1,1,0,52,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011367,150.183.249.110,root,1,1,1,0,53,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011367,150.183.249.110,root,1,1,1,0,54,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011369,150.183.249.110,root,1,1,1,0,55,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011370,150.183.249.110,root,1,1,1,0,56,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011372,150.183.249.110,root,1,1,1,0,57,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011372,150.183.249.110,root,1,1,1,0,58,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011372,150.183.249.110,root,1,1,1,0,59,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011373,150.183.249.110,root,1,1,1,0,60,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011377,150.183.249.110,root,1,1,1,0,61,4,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011378,150.183.249.110,root,1,1,1,0,62,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011380,150.183.249.110,root,1,1,1,0,64,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:02,1121011380,150.183.249.110,root,1,1,1,0,63,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:03,1121011381,150.183.249.110,root,1,1,1,0,65,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:03,1121011383,150.183.249.110,root,1,1,1,0,66,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:03,1121011385,150.183.249.110,root,1,1,1,0,69,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:03,1121011385,150.183.249.110,root,1,1,1,0,67,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:03,1121011385,150.183.249.110,root,1,1,1,0,68,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:03,1121011385,150.183.249.110,root,1,1,1,0,70,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:03,1121011390,150.183.249.110,root,1,1,1,0,71,5,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:03,1121011391,150.183.249.110,root,1,1,1,0,72,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:03,1121011392,150.183.249.110,root,1,1,1,0,74,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:03,1121011392,150.183.249.110,root,1,1,1,0,73,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:03,1121011393,150.183.249.110,root,1,1,1,0,75,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:03,1121011396,150.183.249.110,root,1,1,1,0,76,3,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:03,1121011398,150.183.249.110,root,1,1,1,0,77,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:03,1121011398,150.183.249.110,root,1,1,1,0,78,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:03,1121011398,150.183.249.110,root,1,1,1,0,79,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:03,1121011398,150.183.249.110,root,1,1,1,0,80,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root
+7/10/05 16:33,1121013181,211.214.161.141,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.214.161.141  user=root
+7/10/05 16:33,1121013181,211.214.161.141,root,1,1,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.214.161.141  user=root
+7/10/05 16:33,1121013182,211.214.161.141,root,1,1,1,0,3,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.214.161.141  user=root
+7/10/05 16:33,1121013182,211.214.161.141,root,1,1,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.214.161.141  user=root
+7/10/05 16:33,1121013182,211.214.161.141,root,1,1,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.214.161.141  user=root
+7/10/05 16:33,1121013183,211.214.161.141,root,1,1,1,0,6,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.214.161.141  user=root
+7/10/05 16:33,1121013183,211.214.161.141,root,1,1,1,0,7,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.214.161.141  user=root
+7/10/05 16:33,1121013184,211.214.161.141,root,1,1,1,0,8,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.214.161.141  user=root
+7/10/05 16:33,1121013185,211.214.161.141,root,1,1,1,0,9,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.214.161.141  user=root
+7/10/05 16:33,1121013185,211.214.161.141,root,1,1,1,0,10,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.214.161.141  user=root
+7/11/05 3:46,1121053574,82.77.200.128,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=82.77.200.128  user=root
+7/11/05 3:46,1121053575,82.77.200.128,root,1,1,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=82.77.200.128  user=root
+7/11/05 3:46,1121053575,82.77.200.128,root,1,1,1,0,2,1,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=82.77.200.128  user=root
+7/11/05 3:46,1121053575,82.77.200.128,root,1,1,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=82.77.200.128  user=root
+7/11/05 3:46,1121053575,82.77.200.128,root,1,1,1,0,6,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=82.77.200.128  user=root
+7/11/05 3:46,1121053575,82.77.200.128,root,1,1,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=82.77.200.128  user=root
+7/11/05 3:46,1121053576,82.77.200.128,root,1,1,1,0,7,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=82.77.200.128  user=root
+7/11/05 3:46,1121053577,82.77.200.128,root,1,1,1,0,8,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=82.77.200.128  user=root
+7/11/05 3:46,1121053577,82.77.200.128,root,1,1,1,0,9,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=82.77.200.128  user=root
+7/11/05 3:46,1121053579,82.77.200.128,root,1,1,1,0,10,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=82.77.200.128  user=root
+7/11/05 17:58,1121104696,211.137.205.253,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.137.205.253  user=root
+7/11/05 17:58,1121104696,211.137.205.253,root,1,1,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.137.205.253  user=root
+7/11/05 17:58,1121104696,211.137.205.253,root,1,1,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.137.205.253  user=root
+7/11/05 17:58,1121104699,211.137.205.253,root,1,1,1,0,4,3,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.137.205.253  user=root
+7/11/05 17:58,1121104700,211.137.205.253,root,1,1,1,0,5,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.137.205.253  user=root
+7/11/05 17:58,1121104701,211.137.205.253,root,1,1,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.137.205.253  user=root
+7/11/05 17:58,1121104701,211.137.205.253,root,1,1,1,0,7,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.137.205.253  user=root
+7/11/05 17:58,1121104701,211.137.205.253,root,1,1,1,0,6,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.137.205.253  user=root
+7/11/05 17:58,1121104702,211.137.205.253,root,1,1,1,0,9,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.137.205.253  user=root
+7/11/05 17:58,1121104703,211.137.205.253,root,1,1,1,0,10,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.137.205.253  user=root
+7/12/05 6:09,1121148583,68.143.156.89.nw.nuvox.net,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=68.143.156.89.nw.nuvox.net  user=root
+7/12/05 6:09,1121148584,68.143.156.89.nw.nuvox.net,root,1,1,1,0,2,1,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=68.143.156.89.nw.nuvox.net  user=root
+7/12/05 6:09,1121148584,68.143.156.89.nw.nuvox.net,root,1,1,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=68.143.156.89.nw.nuvox.net  user=root
+7/12/05 6:09,1121148584,68.143.156.89.nw.nuvox.net,root,1,1,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=68.143.156.89.nw.nuvox.net  user=root
+7/12/05 6:09,1121148584,68.143.156.89.nw.nuvox.net,root,1,1,1,0,6,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=68.143.156.89.nw.nuvox.net  user=root
+7/12/05 6:09,1121148584,68.143.156.89.nw.nuvox.net,root,1,1,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=68.143.156.89.nw.nuvox.net  user=root
+7/12/05 6:09,1121148584,68.143.156.89.nw.nuvox.net,root,1,1,1,0,7,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=68.143.156.89.nw.nuvox.net  user=root
+7/12/05 6:09,1121148585,68.143.156.89.nw.nuvox.net,root,1,1,1,0,8,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=68.143.156.89.nw.nuvox.net  user=root
+7/12/05 6:09,1121148585,68.143.156.89.nw.nuvox.net,root,1,1,1,0,10,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=68.143.156.89.nw.nuvox.net  user=root
+7/12/05 6:09,1121148585,68.143.156.89.nw.nuvox.net,root,1,1,1,0,9,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=68.143.156.89.nw.nuvox.net  user=root
+7/13/05 17:22,1121275348,unknown,test,0,0,1,102,101,47507,0,1,session opened for user test by (uid=509)
+7/13/05 17:22,1121275348,unknown,test,0,0,1,102,101,0,0,1,session opened for user test by (uid=509)
+7/13/05 17:22,1121275349,unknown,unknown,0,0,1,102,101,0,0,1,session closed for user test
+7/13/05 17:22,1121275349,unknown,unknown,0,0,1,102,101,1,0,1,session closed for user test
+7/13/05 17:22,1121275349,unknown,test,0,0,1,102,101,0,0,1,session opened for user test by (uid=509)
+7/13/05 17:22,1121275349,unknown,unknown,0,0,1,102,101,0,0,1,session closed for user test
+7/14/05 14:59,1121353182,202-132-40-29.adsl.ttn.net,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=202-132-40-29.adsl.ttn.net  user=root
+7/14/05 14:59,1121353196,202-132-40-29.adsl.ttn.net,root,1,1,1,0,2,14,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=202-132-40-29.adsl.ttn.net  user=root
+7/14/05 15:00,1121353209,202-132-40-29.adsl.ttn.net,root,1,1,1,0,3,13,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=202-132-40-29.adsl.ttn.net  user=root
+7/14/05 15:00,1121353222,202-132-40-29.adsl.ttn.net,root,1,1,1,0,4,13,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=202-132-40-29.adsl.ttn.net  user=root
+7/14/05 15:00,1121353236,202-132-40-29.adsl.ttn.net,root,1,1,1,0,5,14,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=202-132-40-29.adsl.ttn.net  user=root
+7/14/05 15:00,1121353249,202-132-40-29.adsl.ttn.net,root,1,1,1,0,6,13,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=202-132-40-29.adsl.ttn.net  user=root
+7/14/05 15:01,1121353263,202-132-40-29.adsl.ttn.net,root,1,1,1,0,7,14,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=202-132-40-29.adsl.ttn.net  user=root
+7/14/05 15:01,1121353276,202-132-40-29.adsl.ttn.net,root,1,1,1,0,8,13,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=202-132-40-29.adsl.ttn.net  user=root
+7/15/05 1:03,1121389428,c51471f2c.cable.wanadoo.nl,root,1,1,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=c51471f2c.cable.wanadoo.nl  user=root
+7/15/05 1:03,1121389428,c51471f2c.cable.wanadoo.nl,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=c51471f2c.cable.wanadoo.nl  user=root
+7/15/05 1:03,1121389428,c51471f2c.cable.wanadoo.nl,root,1,1,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=c51471f2c.cable.wanadoo.nl  user=root
+7/15/05 1:03,1121389428,c51471f2c.cable.wanadoo.nl,root,1,1,1,0,6,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=c51471f2c.cable.wanadoo.nl  user=root
+7/15/05 1:03,1121389428,c51471f2c.cable.wanadoo.nl,root,1,1,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=c51471f2c.cable.wanadoo.nl  user=root
+7/15/05 1:03,1121389428,c51471f2c.cable.wanadoo.nl,root,1,1,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=c51471f2c.cable.wanadoo.nl  user=root
+7/15/05 1:03,1121389429,c51471f2c.cable.wanadoo.nl,root,1,1,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=c51471f2c.cable.wanadoo.nl  user=root
+7/15/05 1:03,1121389429,c51471f2c.cable.wanadoo.nl,root,1,1,1,0,7,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=c51471f2c.cable.wanadoo.nl  user=root
+7/15/05 1:03,1121389430,c51471f2c.cable.wanadoo.nl,root,1,1,1,0,10,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=c51471f2c.cable.wanadoo.nl  user=root
+7/15/05 1:03,1121389430,c51471f2c.cable.wanadoo.nl,root,1,1,1,0,9,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=c51471f2c.cable.wanadoo.nl  user=root
+7/17/05 10:45,1121597107,61-220-159-99.hinet-ip.hinet.net,root,1,1,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=61-220-159-99.hinet-ip.hinet.net  user=root
+7/17/05 10:45,1121597107,61-220-159-99.hinet-ip.hinet.net,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=61-220-159-99.hinet-ip.hinet.net  user=root
+7/17/05 10:45,1121597107,61-220-159-99.hinet-ip.hinet.net,root,1,1,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=61-220-159-99.hinet-ip.hinet.net  user=root
+7/18/05 23:01,1121727685,unknown,unknown,1,0,0,104,103,0,0,1,check pass; user unknown
+7/18/05 23:01,1121727685,unknown,unknown,1,0,0,106,105,0,0,1,check pass; user unknown
+7/18/05 23:01,1121727685,unknown,unknown,1,0,0,105,104,0,0,1,check pass; user unknown
+7/18/05 23:01,1121727685,211-76-104-65.ebix.net.tw,unknown,1,0,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211-76-104-65.ebix.net.tw
+7/18/05 23:01,1121727685,211-76-104-65.ebix.net.tw,unknown,1,0,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211-76-104-65.ebix.net.tw
+7/18/05 23:01,1121727685,211-76-104-65.ebix.net.tw,unknown,1,0,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211-76-104-65.ebix.net.tw
+7/18/05 23:01,1121727685,211-76-104-65.ebix.net.tw,unknown,1,0,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211-76-104-65.ebix.net.tw
+7/18/05 23:01,1121727685,unknown,unknown,1,0,0,103,102,67915,0,1,check pass; user unknown
+7/18/05 23:01,1121727686,211-76-104-65.ebix.net.tw,unknown,1,0,1,0,5,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211-76-104-65.ebix.net.tw
+7/18/05 23:01,1121727686,unknown,unknown,1,0,0,107,106,1,0,1,check pass; user unknown
+7/18/05 23:01,1121727687,unknown,unknown,1,0,0,108,107,1,0,1,check pass; user unknown
+7/18/05 23:01,1121727687,unknown,unknown,1,0,0,110,109,0,0,1,check pass; user unknown
+7/18/05 23:01,1121727687,unknown,unknown,1,0,0,111,110,0,0,1,check pass; user unknown
+7/18/05 23:01,1121727687,unknown,unknown,1,0,0,112,111,0,0,1,check pass; user unknown
+7/18/05 23:01,1121727687,unknown,unknown,1,0,0,109,108,0,0,1,check pass; user unknown
+7/18/05 23:01,1121727687,211-76-104-65.ebix.net.tw,unknown,1,0,1,0,7,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211-76-104-65.ebix.net.tw
+7/18/05 23:01,1121727687,211-76-104-65.ebix.net.tw,unknown,1,0,1,0,10,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211-76-104-65.ebix.net.tw
+7/18/05 23:01,1121727687,211-76-104-65.ebix.net.tw,unknown,1,0,1,0,6,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211-76-104-65.ebix.net.tw
+7/18/05 23:01,1121727687,211-76-104-65.ebix.net.tw,unknown,1,0,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211-76-104-65.ebix.net.tw
+7/18/05 23:01,1121727687,211-76-104-65.ebix.net.tw,unknown,1,0,1,0,9,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211-76-104-65.ebix.net.tw
+7/19/05 7:35,1121758541,202.181.236.180,root,1,1,1,0,7,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=202.181.236.180  user=root
+7/19/05 7:35,1121758541,202.181.236.180,root,1,1,1,0,6,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=202.181.236.180  user=root
+7/19/05 7:35,1121758541,202.181.236.180,root,1,1,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=202.181.236.180  user=root
+7/19/05 7:35,1121758541,202.181.236.180,root,1,1,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=202.181.236.180  user=root
+7/19/05 7:35,1121758541,202.181.236.180,root,1,1,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=202.181.236.180  user=root
+7/19/05 7:35,1121758541,202.181.236.180,root,1,1,1,0,10,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=202.181.236.180  user=root
+7/19/05 7:35,1121758541,202.181.236.180,root,1,1,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=202.181.236.180  user=root
+7/19/05 7:35,1121758541,202.181.236.180,root,1,1,1,0,9,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=202.181.236.180  user=root
+7/19/05 7:35,1121758541,202.181.236.180,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=202.181.236.180  user=root
+7/19/05 7:35,1121758541,202.181.236.180,root,1,1,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=202.181.236.180  user=root
+7/20/05 23:37,1121902660,unknown,unknown,1,0,0,115,114,0,0,1,check pass; user unknown
+7/20/05 23:37,1121902660,unknown,unknown,1,0,0,114,113,0,0,1,check pass; user unknown
+7/20/05 23:37,1121902660,218.55.234.102,unknown,1,0,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.55.234.102
+7/20/05 23:37,1121902660,218.55.234.102,unknown,1,0,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.55.234.102
+7/20/05 23:37,1121902660,218.55.234.102,unknown,1,0,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.55.234.102
+7/20/05 23:37,1121902660,unknown,unknown,1,0,0,113,112,69972,0,1,check pass; user unknown
+7/20/05 23:37,1121902666,unknown,unknown,1,0,0,116,115,6,0,1,check pass; user unknown
+7/20/05 23:37,1121902666,218.55.234.102,unknown,1,0,1,0,4,6,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.55.234.102
+7/20/05 23:37,1121902666,218.55.234.102,unknown,1,0,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.55.234.102
+7/20/05 23:37,1121902666,unknown,unknown,1,0,0,117,116,0,0,1,check pass; user unknown
+7/21/05 1:30,1121909445,210.76.59.29,root,1,1,1,0,4,1439851,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=210.76.59.29  user=root
+7/21/05 1:30,1121909449,210.76.59.29,root,1,1,1,0,5,4,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=210.76.59.29  user=root
+7/21/05 1:30,1121909450,210.76.59.29,root,1,1,1,0,6,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=210.76.59.29  user=root
+7/21/05 1:30,1121909450,210.76.59.29,root,1,1,1,0,7,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=210.76.59.29  user=root
+7/21/05 15:18,1121959110,193.110.106.11,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=193.110.106.11  user=root
+7/21/05 15:18,1121959110,193.110.106.11,root,1,1,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=193.110.106.11  user=root
+7/23/05 11:46,1122119201,85.44.47.166,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=85.44.47.166  user=root
+7/23/05 20:04,1122149081,211.9.58.217,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.9.58.217  user=root
+7/23/05 20:04,1122149081,211.9.58.217,root,1,1,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.9.58.217  user=root
+7/23/05 20:04,1122149081,211.9.58.217,root,1,1,1,0,6,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.9.58.217  user=root
+7/23/05 20:04,1122149081,211.9.58.217,root,1,1,1,0,3,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.9.58.217  user=root
+7/23/05 20:04,1122149081,211.9.58.217,root,1,1,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.9.58.217  user=root
+7/23/05 20:04,1122149081,211.9.58.217,root,1,1,1,0,7,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.9.58.217  user=root
+7/23/05 20:04,1122149081,211.9.58.217,root,1,1,1,0,8,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.9.58.217  user=root
+7/23/05 20:04,1122149081,211.9.58.217,root,1,1,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.9.58.217  user=root
+7/23/05 20:04,1122149082,211.9.58.217,root,1,1,1,0,9,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.9.58.217  user=root
+7/23/05 20:04,1122149082,211.9.58.217,root,1,1,1,0,10,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.9.58.217  user=root
+7/24/05 8:31,1122193917,203.251.225.101,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=203.251.225.101  user=root
+7/24/05 8:31,1122193917,203.251.225.101,root,1,1,1,0,2,0,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=203.251.225.101  user=root
+7/24/05 8:31,1122193919,203.251.225.101,root,1,1,1,0,4,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=203.251.225.101  user=root
+7/24/05 8:31,1122193919,203.251.225.101,root,1,1,1,0,5,0,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=203.251.225.101  user=root
+7/24/05 8:31,1122193919,203.251.225.101,root,1,1,1,0,3,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=203.251.225.101  user=root
+7/26/05 7:02,1122361347,207.243.167.114,root,1,1,1,0,1,0,1,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:02,1122361355,207.243.167.114,root,1,1,1,0,2,8,0,0,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:02,1122361357,207.243.167.114,root,1,1,1,0,3,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:02,1122361365,207.243.167.114,root,1,1,1,0,4,8,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:02,1122361367,207.243.167.114,root,1,1,1,0,5,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:02,1122361375,207.243.167.114,root,1,1,1,0,6,8,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:02,1122361377,207.243.167.114,root,1,1,1,0,7,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:03,1122361385,207.243.167.114,root,1,1,1,0,8,8,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:03,1122361387,207.243.167.114,root,1,1,1,0,9,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:03,1122361395,207.243.167.114,root,1,1,1,0,10,8,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:03,1122361397,207.243.167.114,root,1,1,1,0,11,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:03,1122361406,207.243.167.114,root,1,1,1,0,12,9,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:03,1122361407,207.243.167.114,root,1,1,1,0,13,1,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:03,1122361415,207.243.167.114,root,1,1,1,0,14,8,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:03,1122361417,207.243.167.114,root,1,1,1,0,15,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:03,1122361425,207.243.167.114,root,1,1,1,0,16,8,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:03,1122361427,207.243.167.114,root,1,1,1,0,17,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:03,1122361435,207.243.167.114,root,1,1,1,0,18,8,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:03,1122361437,207.243.167.114,root,1,1,1,0,19,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:04,1122361442,207.243.167.114,root,1,1,1,0,20,5,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:04,1122361445,207.243.167.114,root,1,1,1,0,21,3,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:04,1122361447,207.243.167.114,root,1,1,1,0,22,2,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+7/26/05 7:04,1122361452,207.243.167.114,root,1,1,1,0,23,5,0,1,authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=207.243.167.114  user=root
+1/2/18 21:58,1514930315,unknown,osamac,0,0,1,0,0,0,1,0,unknown
+1/2/18 21:59,1514930376,unknown,osamac,1,0,1,0,1,61,0,0,unknown
+1/2/18 21:59,1514930381,unknown,osamac,1,0,1,0,2,5,0,0,unknown
+1/2/18 22:00,1514930406,unknown,osamac,0,0,1,0,0,25,0,0,unknown
+1/2/18 22:01,1514930481,unknown,osamac,1,0,1,0,1,0,1,0,unknown
+1/2/18 22:01,1514930494,unknown,osamac,1,0,1,0,2,13,0,0,unknown
+1/2/18 22:01,1514930504,unknown,osamac,1,0,1,0,3,10,0,0,unknown
+1/2/18 22:01,1514930514,unknown,osamac,1,0,1,0,4,10,0,0,unknown
+1/2/18 22:02,1514930522,unknown,osamac,1,0,1,0,5,8,0,0,unknown
+1/2/18 22:02,1514930541,unknown,osamac,1,0,1,0,6,19,0,0,unknown
+1/2/18 22:02,1514930556,unknown,osamac,1,0,1,0,7,15,0,1,unknown
+1/2/18 22:02,1514930577,unknown,osamac,1,0,1,0,8,21,0,1,unknown
+1/2/18 22:03,1514930593,unknown,osamac,1,0,1,0,9,16,0,1,unknown
+1/2/18 22:03,1514930600,unknown,osamac,0,0,1,0,0,7,0,0,unknown
+1/3/18 6:03,1514959406,unknown,osamac,0,0,1,0,0,0,1,0,unknown
+1/3/18 17:18,1514999890,unknown,osamac,0,0,1,0,0,0,1,0,unknown
+1/12/18 6:27,1515738430,unknown,admins,1,0,0,1,1,0,1,0,unknown
+1/12/18 6:27,1515738433,unknown,phoenix,1,0,0,2,2,3,0,0,unknown
+1/12/18 6:27,1515738437,unknown,piglet,1,0,0,3,3,4,0,0,unknown
+1/12/18 6:27,1515738442,unknown,rainbow,1,0,0,4,4,5,0,0,unknown
+1/12/18 6:27,1515738445,unknown,runner,1,0,0,5,5,3,0,0,unknown
+1/12/18 6:27,1515738454,unknown,sam,1,0,0,6,6,9,0,0,unknown
+1/12/18 6:27,1515738457,unknown,abc123,1,0,0,7,7,3,0,1,unknown
+1/12/18 6:27,1515738460,unknown,passwd,1,0,0,8,8,3,0,1,unknown
+1/12/18 6:27,1515738463,unknown,newpass,1,0,0,9,9,3,0,1,unknown
+1/12/18 6:27,1515738466,unknown,newpass,1,0,0,10,10,3,0,1,unknown
+1/12/18 6:27,1515738469,unknown,notused,1,0,0,11,11,3,0,1,unknown
+1/12/18 6:27,1515738472,unknown,Hockey,1,0,0,12,12,3,0,1,unknown
+1/12/18 6:27,1515738476,unknown,internet,1,0,0,13,13,4,0,1,unknown
+1/12/18 6:27,1515738479,unknown,asshole,1,0,0,14,14,3,0,1,unknown
+1/12/18 6:28,1515738482,unknown,Maddock,1,0,0,15,15,3,0,1,unknown
+1/12/18 6:28,1515738485,unknown,Maddock,1,0,0,16,16,3,0,1,unknown
+1/12/18 6:28,1515738489,unknown,computer,1,0,0,17,17,4,0,1,unknown
+1/12/18 6:28,1515738495,unknown,Mickey,1,0,0,18,18,6,0,1,unknown
+1/12/18 6:28,1515738499,unknown,qwerty,1,0,0,19,19,4,0,1,unknown
+1/12/18 6:28,1515738502,unknown,fiction,1,0,0,20,20,3,0,1,unknown
+1/12/18 6:28,1515738506,unknown,orange,1,0,0,21,21,4,0,1,unknown
+1/12/18 6:28,1515738510,unknown,tigger,1,0,0,22,22,4,0,1,unknown
+1/12/18 6:28,1515738513,unknown,wheeling,1,0,0,23,23,3,0,1,unknown
+1/12/18 6:28,1515738516,unknown,mustang,1,0,0,24,24,3,0,1,unknown
+1/12/18 6:28,1515738519,unknown,admin,1,0,0,25,25,3,0,1,unknown
+1/12/18 6:28,1515738522,unknown,jennifer,1,0,0,26,26,3,0,1,unknown
+1/12/18 6:28,1515738526,unknown,admin,1,0,0,27,27,4,0,1,unknown
+1/12/18 6:28,1515738528,unknown,money,1,0,0,28,28,2,0,1,unknown
+1/12/18 6:28,1515738532,unknown,Justin,1,0,0,29,29,4,0,1,unknown
+1/12/18 6:28,1515738535,unknown,admin,1,0,0,30,30,3,0,1,unknown
+1/12/18 6:28,1515738538,unknown,root,1,1,1,0,31,3,0,1,unknown
+1/12/18 6:29,1515738541,unknown,admin,1,0,0,1,32,3,0,1,unknown
+1/12/18 6:29,1515738544,unknown,chris,1,0,0,2,33,3,0,1,unknown
+1/12/18 6:29,1515738548,unknown,david,1,0,0,3,34,4,0,1,unknown
+1/12/18 6:29,1515738551,unknown,foobar,1,0,0,4,35,3,0,1,unknown
+1/12/18 6:29,1515738554,unknown,buster,1,0,0,5,36,3,0,1,unknown
+1/12/18 6:29,1515738557,unknown,harley,1,0,0,6,37,3,0,1,unknown
+1/12/18 6:29,1515738560,unknown,jordan,1,0,0,7,38,3,0,1,unknown
+1/12/18 6:29,1515738564,unknown,stupid,1,0,0,8,39,4,0,1,unknown
+1/12/18 6:29,1515738567,unknown,apple,1,0,0,9,40,3,0,1,unknown
+1/12/18 6:29,1515738570,unknown,fred,1,0,0,10,41,3,0,1,unknown
+1/12/18 6:29,1515738573,unknown,admin,1,0,0,11,42,3,0,1,unknown
+1/12/18 6:29,1515738582,unknown,summer,1,0,0,12,43,9,0,1,unknown
+1/12/18 6:29,1515738585,unknown,sunshine,1,0,0,13,44,3,0,1,unknown
+1/12/18 6:29,1515738593,unknown,andrew,1,0,0,14,45,8,0,1,unknown
+12/11/18 14:39,1544539167,unknown,osamac,0,0,1,0,0,0,1,0,unknown
+12/11/18 14:40,1544539229,unknown,osamac,0,0,1,0,0,62,0,0,unknown
+12/11/18 14:41,1544539263,unknown,root,1,1,1,0,1,34,0,0,unknown
+12/11/18 14:41,1544539302,unknown,root,1,1,1,0,2,39,0,0,unknown
+12/11/18 14:41,1544539303,unknown,root,1,1,1,0,3,1,0,0,unknown
+12/11/18 14:41,1544539312,unknown,osamac,0,0,1,0,0,9,0,0,unknown
+12/11/18 14:42,1544539357,unknown,osamac,0,0,1,0,0,0,1,0,unknown
+12/11/18 14:43,1544539437,unknown,osamac,0,0,1,0,0,80,0,0,unknown
+12/11/18 14:44,1544539447,unknown,osamac,0,0,1,0,0,10,0,0,unknown
+12/11/18 14:44,1544539473,unknown,osamac,0,0,1,0,0,161,0,0,unknown
+12/11/18 15:02,1544540522,unknown,osamac,0,0,1,0,0,0,1,0,unknown
+12/11/18 15:07,1544540876,unknown,osamac,0,0,1,0,0,354,0,0,unknown
+12/11/18 15:08,1544540930,unknown,osamac,1,0,1,0,1,54,0,0,unknown
+12/11/18 15:08,1544540939,unknown,osamac,1,0,1,0,2,9,0,0,unknown
+12/11/18 15:09,1544540944,unknown,osamac,1,0,1,0,3,5,0,0,unknown
+12/11/18 15:19,1544541567,unknown,root,1,1,1,0,4,623,0,0,unknown
+12/11/18 15:19,1544541583,unknown,root,1,1,1,0,5,16,0,1,unknown
+12/11/18 15:42,1544542934,unknown,gta,1,0,0,1,6,1351,0,1,unknown
+12/11/18 15:46,1544543219,unknown,root,1,1,1,0,7,285,0,1,unknown
+12/11/18 15:47,1544543225,unknown,root,1,1,1,0,8,6,0,1,unknown
+12/11/18 16:13,1544544785,unknown,osamac,0,0,1,0,0,5312,0,0,unknown
+12/11/18 16:15,1544544947,unknown,gta,1,0,0,1,9,1722,0,0,unknown
+12/11/18 16:16,1544544975,unknown,gta,1,0,0,2,10,28,0,0,unknown
+12/11/18 16:16,1544544985,unknown,gta,1,0,0,3,11,10,0,0,unknown
+12/11/18 16:20,1544545242,unknown,gta,1,0,0,4,12,257,0,0,unknown
+12/11/18 16:20,1544545256,unknown,gta,1,0,0,5,13,14,0,1,unknown
+12/11/18 16:21,1544545262,unknown,gta,1,0,0,6,14,6,0,1,unknown
+12/11/18 16:22,1544545337,unknown,osamac,0,0,1,0,0,552,0,0,unknown
+12/11/18 16:24,1544545479,unknown,osamac,0,0,1,0,0,142,0,0,unknown
+12/11/18 16:24,1544545492,unknown,osamac,0,0,1,0,0,13,0,0,unknown
+12/11/18 16:26,1544545612,unknown,osamac,0,0,1,0,0,120,0,0,unknown
+12/11/18 16:28,1544545684,unknown,osamac,1,0,1,0,1,72,0,0,unknown
+12/11/18 16:32,1544545963,unknown,osamac,1,0,1,0,2,279,0,0,unknown
+12/11/18 16:34,1544546052,unknown,osamac,1,0,1,0,3,89,0,0,unknown
+12/11/18 16:34,1544546073,unknown,osamac,1,0,1,0,4,21,0,0,unknown
+12/11/18 16:35,1544546132,unknown,osamac,1,0,1,0,5,59,0,0,unknown
+12/11/18 16:46,1544546794,unknown,root,1,1,1,0,6,662,0,0,unknown
+12/11/18 16:46,1544546818,unknown,root,1,1,1,0,7,24,0,0,unknown
+12/11/18 16:52,1544547129,unknown,osamac,0,0,1,0,0,311,0,0,unknown
+12/11/18 16:54,1544547271,unknown,osamac,0,0,1,0,0,142,0,0,unknown
+12/11/18 16:55,1544547304,unknown,osamac,0,0,1,0,0,33,0,0,unknown
+12/11/18 16:55,1544547333,unknown,osamac,0,0,1,0,0,29,0,0,unknown
+12/11/18 16:56,1544547380,unknown,root,1,1,1,0,15,2118,0,0,unknown
+12/11/18 18:30,1544553017,unknown,root,1,1,1,0,16,5637,0,0,unknown
+12/11/18 18:30,1544553040,unknown,root,1,1,1,0,17,23,0,0,unknown
+12/11/18 18:47,1544554030,unknown,osamac,0,0,1,0,0,6697,0,0,unknown
+12/11/18 18:48,1544554126,unknown,root,1,1,1,0,18,1086,0,0,unknown
+12/11/18 18:48,1544554127,unknown,root,1,1,1,0,19,1,0,0,unknown
+12/11/18 18:49,1544554159,unknown,osamac,0,0,1,0,0,32,0,0,unknown
+12/11/18 18:49,1544554185,unknown,osamac,0,0,1,0,0,26,0,0,unknown
+12/11/18 19:03,1544555036,unknown,osamac,0,0,1,0,0,851,0,0,unknown
+12/11/18 19:04,1544555045,unknown,osamac,1,0,1,0,1,9,0,0,unknown
+12/11/18 19:04,1544555048,unknown,osamac,1,0,1,0,2,3,0,0,unknown
+12/11/18 19:37,1544557028,unknown,osamac,0,0,1,0,0,1980,0,0,unknown
+12/11/18 19:37,1544557041,unknown,osamac,0,0,1,0,0,13,0,0,unknown
+12/11/18 19:38,1544557112,unknown,osamac,0,0,1,0,0,71,0,0,unknown
+12/11/18 19:38,1544557124,unknown,osamac,0,0,1,0,0,12,0,0,unknown
+12/11/18 19:39,1544557141,unknown,osamac,0,0,1,0,0,17,0,0,unknown
+12/11/18 19:40,1544557206,unknown,osamac,1,0,1,0,1,3176,0,0,unknown
+12/11/18 19:40,1544557215,unknown,osamac,1,0,1,0,2,9,0,0,unknown
+12/11/18 19:41,1544557298,unknown,osamac,1,0,1,0,3,83,0,0,unknown
+12/11/18 19:41,1544557302,unknown,osamac,1,0,1,0,4,4,0,0,unknown
+12/11/18 19:42,1544557321,unknown,osamac,0,0,1,0,0,180,0,0,unknown
+12/11/18 19:43,1544557383,unknown,osamac,0,0,1,0,0,62,0,0,unknown
+12/11/18 19:43,1544557439,unknown,osamac,0,0,1,0,0,137,0,0,unknown
+12/11/18 19:44,1544557492,unknown,osamac,0,0,1,0,0,53,0,0,unknown
+12/11/18 19:45,1544557508,unknown,osamac,0,0,1,0,0,125,0,0,unknown
+12/11/18 19:45,1544557531,unknown,osamac,0,0,1,0,0,23,0,0,unknown
+12/11/18 19:45,1544557557,unknown,osamac,0,0,1,0,0,65,0,0,unknown
+12/11/18 19:52,1544557974,unknown,osamac,0,0,1,0,0,417,0,0,unknown
+12/13/18 5:22,1544678520,unknown,kamran,1,0,1,0,1,0,1,0,unknown
+12/13/18 5:22,1544678538,unknown,kamran,1,0,1,0,2,18,0,0,unknown
+12/13/18 5:24,1544678671,unknown,student,0,0,1,0,0,133,0,0,unknown
+12/13/18 5:25,1544678729,unknown,kamran,1,0,1,0,1,58,0,0,unknown
+12/13/18 5:25,1544678758,unknown,kamran,1,0,1,0,2,29,0,0,unknown
+12/13/18 5:28,1544678904,unknown,root,1,1,1,0,3,146,0,0,unknown
+12/13/18 5:28,1544678936,unknown,root,1,1,1,0,5,0,0,1,unknown
+12/13/18 5:28,1544678936,unknown,root,1,1,1,0,4,32,0,0,unknown
+12/13/18 5:29,1544678957,unknown,kamran,1,0,1,0,6,21,0,1,unknown
+12/13/18 5:29,1544678987,unknown,kamran,1,0,1,0,7,30,0,1,unknown
+12/13/18 5:37,1544679450,unknown,student,1,0,1,0,8,463,0,1,unknown
+12/13/18 5:37,1544679453,unknown,student,0,0,1,0,0,3,0,0,unknown
+12/13/18 5:38,1544679481,unknown,kamran,1,0,1,0,1,28,0,0,unknown
+12/13/18 5:42,1544679768,unknown,root,1,1,1,0,2,287,0,0,unknown
+12/13/18 5:55,1544680501,unknown,student,0,0,1,0,0,733,0,0,unknown
+12/13/18 5:56,1544680591,unknown,kamran,1,0,1,0,1,90,0,0,unknown
+12/13/18 5:56,1544680594,unknown,kamran,1,0,1,0,2,3,0,0,unknown
+12/13/18 5:56,1544680607,unknown,kamran,1,0,1,0,3,13,0,0,unknown
+12/13/18 7:05,1544684712,unknown,kamran,0,0,1,0,0,4105,0,0,unknown
+12/13/18 10:19,1544696350,unknown,osamac,0,0,1,0,0,138376,0,0,unknown
+12/13/18 10:21,1544696487,unknown,osamac,0,0,1,0,0,137,0,0,unknown
+12/13/18 10:21,1544696511,unknown,osamac,1,0,1,0,1,24,0,0,unknown
+12/13/18 10:21,1544696511,unknown,osamac,1,0,1,0,2,0,0,0,unknown
+12/13/18 10:22,1544696526,unknown,osamac,1,0,1,0,3,15,0,0,unknown
+12/13/18 10:23,1544696585,unknown,osamac,1,0,1,0,4,59,0,0,unknown
+12/13/18 10:23,1544696594,unknown,osamac,1,0,1,0,5,9,0,0,unknown
+12/13/18 10:23,1544696603,unknown,osamac,1,0,1,0,6,9,0,0,unknown
+12/13/18 10:23,1544696625,unknown,osamac,1,0,1,0,7,22,0,0,unknown
+12/13/18 10:23,1544696636,unknown,osamac,1,0,1,0,8,11,0,0,unknown
+12/13/18 10:24,1544696647,unknown,osamac,0,0,1,0,0,11,0,0,unknown
+12/13/18 11:22,1544700154,unknown,osamac,1,0,1,0,1,3507,0,0,unknown
+12/13/18 11:23,1544700215,unknown,osamac,1,0,1,0,2,61,0,0,unknown
+12/13/18 11:23,1544700222,unknown,osamac,1,0,1,0,3,7,0,0,unknown
+12/13/18 11:23,1544700225,unknown,osamac,1,0,1,0,4,3,0,0,unknown
+12/13/18 11:27,1544700442,unknown,osamac,1,0,1,0,1,0,1,0,unknown
+12/13/18 11:28,1544700512,unknown,osamac,1,0,1,0,2,70,0,1,unknown
+12/13/18 11:29,1544700554,unknown,admin,1,0,0,1,3,42,0,1,unknown
+12/13/18 11:29,1544700563,unknown,adminx,1,0,0,2,4,9,0,1,unknown
+12/13/18 11:29,1544700580,unknown,adminx,1,0,0,1,5,355,0,0,unknown
+12/13/18 11:29,1544700591,unknown,gta,1,0,0,2,6,11,0,0,unknown
+12/13/18 11:30,1544700612,unknown,gta,1,0,0,3,7,21,0,0,unknown
+12/13/18 11:30,1544700650,unknown,root,1,1,1,0,5,87,0,1,unknown
+12/13/18 11:31,1544700664,unknown,root,1,1,1,0,6,14,0,1,unknown
+12/13/18 11:31,1544700670,unknown,root,1,1,1,0,7,6,0,1,unknown
+12/13/18 11:31,1544700690,unknown,osamac,1,0,1,0,8,78,0,0,unknown
+12/13/18 11:31,1544700697,unknown,osamac,0,0,1,0,0,7,0,0,unknown
+12/13/18 11:35,1544700932,unknown,gtta,1,0,0,1,1,235,0,0,unknown
+12/13/18 11:35,1544700938,unknown,gtta,1,0,0,2,2,6,0,0,unknown
+12/13/18 11:37,1544701044,unknown,gtta,1,0,0,3,3,106,0,0,unknown
+12/13/18 11:37,1544701048,unknown,gtta,1,0,0,4,4,4,0,0,unknown
+12/13/18 14:12,1544710351,unknown,student,0,0,1,0,0,25639,0,0,unknown
+12/13/18 14:12,1544710378,unknown,kamran,0,0,1,0,0,27,0,0,unknown
+12/14/18 5:14,1544764468,unknown,kamran,1,0,1,0,1,54090,0,0,unknown
+12/14/18 5:14,1544764476,unknown,kamran,0,0,1,0,0,8,0,0,unknown
+12/14/18 5:48,1544766528,unknown,student,1,0,1,0,1,0,1,0,unknown
+12/14/18 5:48,1544766530,unknown,student,1,0,1,0,1,0,1,0,unknown
+12/14/18 5:48,1544766531,unknown,student,1,0,1,0,1,0,1,0,unknown
+12/14/18 5:48,1544766537,unknown,student,1,0,1,0,1,0,1,0,unknown
+12/14/18 5:48,1544766539,unknown,student,1,0,1,0,1,0,1,0,unknown
+12/14/18 5:48,1544766539,unknown,student,1,0,1,0,2,8,0,1,unknown
+12/14/18 5:48,1544766540,unknown,student,0,0,1,0,0,12,0,0,unknown
+12/14/18 5:48,1544766540,unknown,student,1,0,1,0,1,0,1,0,unknown
+12/14/18 5:49,1544766543,unknown,student,1,0,1,0,2,13,0,0,unknown
+12/14/18 5:49,1544766547,unknown,student,1,0,1,0,2,10,0,0,unknown
+12/14/18 5:49,1544766550,unknown,student,1,0,1,0,2,11,0,0,unknown
+12/14/18 5:49,1544766552,unknown,student,0,0,1,0,0,9,0,0,unknown
+12/14/18 5:49,1544766552,unknown,student,0,0,1,0,0,13,0,0,unknown
+12/14/18 5:49,1544766553,unknown,student,1,0,1,0,2,13,0,0,unknown
+12/14/18 5:49,1544766557,unknown,student,0,0,1,0,0,7,0,0,unknown
+12/14/18 5:49,1544766560,unknown,student,0,0,1,0,0,0,1,0,unknown
+12/14/18 5:49,1544766562,unknown,student,0,0,1,0,0,15,0,0,unknown
+12/14/18 5:49,1544766563,unknown,student,1,0,1,0,1,0,1,0,unknown
+12/14/18 5:49,1544766586,unknown,student,0,0,1,0,0,23,0,0,unknown
+12/14/18 5:50,1544766609,unknown,student,1,0,1,0,1,0,1,0,unknown
+12/14/18 5:50,1544766616,unknown,student,1,0,1,0,1,30,0,0,unknown
+12/14/18 5:50,1544766619,unknown,student,0,0,1,0,0,59,0,0,unknown
+12/14/18 5:50,1544766620,unknown,student,0,0,1,0,0,4,0,0,unknown
+12/14/18 5:50,1544766621,unknown,student,1,0,1,0,2,12,0,0,unknown
+12/14/18 5:50,1544766628,unknown,student,1,0,1,0,3,7,0,0,unknown
+12/14/18 5:50,1544766631,unknown,student,1,0,1,0,1,0,1,0,unknown
+12/14/18 5:50,1544766636,unknown,student,0,0,1,0,0,17,0,0,unknown
+12/14/18 5:50,1544766645,unknown,student,1,0,1,0,1,25,0,0,unknown
+12/14/18 5:50,1544766654,unknown,student,1,0,1,0,2,9,0,0,unknown
+12/14/18 5:51,1544766661,unknown,student,0,0,1,0,0,7,0,0,unknown
+12/14/18 5:51,1544766664,unknown,student,1,0,1,0,1,124,0,0,unknown
+12/14/18 5:51,1544766665,unknown,student,0,0,1,0,0,113,0,0,unknown
+12/14/18 5:51,1544766671,unknown,student,1,0,1,0,2,7,0,0,unknown
+12/14/18 5:51,1544766675,unknown,student,1,0,1,0,3,4,0,0,unknown
+12/14/18 5:51,1544766679,unknown,student,0,0,1,0,0,14,0,0,unknown
+12/14/18 5:51,1544766683,unknown,student,0,0,1,0,0,131,0,0,unknown
+12/14/18 5:51,1544766686,unknown,student,1,0,1,0,4,11,0,0,unknown
+12/14/18 5:51,1544766694,unknown,student,1,0,1,0,5,8,0,0,unknown
+12/14/18 5:51,1544766699,unknown,student,1,0,1,0,6,5,0,0,unknown
+12/15/18 8:59,1544864385,unknown,kamran,0,0,1,0,0,99909,0,0,unknown
+12/15/18 9:12,1544865152,unknown,kamran,1,0,1,0,1,767,0,0,unknown
+12/15/18 9:12,1544865161,unknown,kamran,0,0,1,0,0,9,0,0,unknown
+12/15/18 9:21,1544865683,unknown,root,1,1,1,0,1,0,1,0,unknown
+12/15/18 9:21,1544865693,unknown,root,1,1,1,0,2,10,0,0,unknown
+12/15/18 9:21,1544865709,unknown,root,1,1,1,0,3,16,0,0,unknown
+12/15/18 9:22,1544865747,unknown,root,1,1,1,0,4,38,0,0,unknown
+12/15/18 9:23,1544865801,unknown,root,1,1,1,0,5,54,0,1,unknown
+12/15/18 9:23,1544865811,unknown,root,1,1,1,0,6,10,0,1,unknown
+12/15/18 9:23,1544865812,unknown,root,1,1,1,0,7,1,0,1,unknown
+12/15/18 9:23,1544865836,unknown,root,1,1,1,0,8,24,0,1,unknown
+12/15/18 9:24,1544865850,unknown,root,1,1,1,0,9,14,0,1,unknown
+12/15/18 9:24,1544865863,unknown,root,1,1,1,0,10,13,0,1,unknown
+12/15/18 9:24,1544865863,unknown,root,1,1,1,0,10,13,0,1,unknown
+12/15/18 9:24,1544865874,unknown,kamran,0,0,1,0,0,713,0,0,unknown
+12/15/18 9:25,1544865904,unknown,root,1,1,1,0,11,41,0,0,unknown
+12/15/18 9:27,1544866020,unknown,root,1,1,1,0,12,116,0,0,unknown
+12/15/18 9:27,1544866034,unknown,root,1,1,1,0,13,14,0,0,unknown
+12/15/18 9:27,1544866042,unknown,root,1,1,1,0,14,8,0,0,unknown
+12/15/18 13:28,1544880528,unknown,gtta,1,0,0,1,1,322997,0,0,unknown
+12/15/18 13:28,1544880532,unknown,gtta,1,0,0,2,2,4,0,0,unknown
+12/15/18 13:28,1544880538,unknown,gtta,1,0,0,3,3,6,0,0,unknown
+12/15/18 13:30,1544880626,unknown,gtta,1,0,0,4,4,88,0,0,unknown
+12/15/18 13:30,1544880641,unknown,gtta,1,0,0,5,5,15,0,0,unknown
+12/15/18 13:30,1544880644,unknown,gtta,1,0,0,6,6,3,0,0,unknown
+12/15/18 13:30,1544880656,unknown,gtta,1,0,0,7,7,12,0,0,unknown
+12/15/18 13:31,1544880660,unknown,gtta,1,0,0,8,8,4,0,0,unknown
+12/15/18 13:31,1544880670,unknown,gtta,1,0,0,9,9,10,0,0,unknown
+12/15/18 13:34,1544880885,unknown,gtta,1,0,0,5,5,179837,0,0,unknown
+12/15/18 13:38,1544881109,unknown,gtta,1,0,0,6,6,224,0,0,unknown
+12/15/18 13:41,1544881262,unknown,gtta,1,0,0,7,7,153,0,0,unknown
+12/15/18 13:43,1544881408,unknown,gtta,1,0,0,10,10,738,0,0,unknown
+12/15/18 13:45,1544881541,unknown,osamax,1,0,0,8,8,279,0,0,unknown
+12/15/18 13:45,1544881559,unknown,osamax,1,0,0,9,9,18,0,0,unknown
+12/15/18 15:18,1544887085,unknown,osamax,1,0,0,10,10,5526,0,0,unknown
+12/15/18 15:21,1544887280,unknown,osamac,0,0,1,0,0,195,0,0,unknown
+12/15/18 15:23,1544887384,unknown,osamac,0,0,1,0,0,104,0,0,unknown
+12/15/18 15:23,1544887430,unknown,osamac,0,0,1,0,0,46,0,0,unknown
+12/15/18 15:38,1544888330,unknown,osamac,0,0,1,0,0,900,0,0,unknown
+12/15/18 15:39,1544888349,unknown,osamac,0,0,1,0,0,19,0,0,unknown
+12/15/18 15:46,1544888800,unknown,osamac,0,0,1,0,0,451,0,0,unknown
+12/15/18 15:46,1544888812,unknown,osamac,0,0,1,0,0,12,0,0,unknown
+12/15/18 15:46,1544888818,unknown,osamac,1,0,1,0,1,6,0,0,unknown
+12/15/18 15:48,1544888908,unknown,osamac,1,0,1,0,2,90,0,0,unknown
+12/15/18 15:52,1544889178,unknown,osamac,0,0,1,0,0,270,0,0,unknown
+12/15/18 15:53,1544889184,unknown,osamac,0,0,1,0,0,6,0,0,unknown
+12/15/18 15:53,1544889193,unknown,osamac,0,0,1,0,0,9,0,0,unknown
+12/15/18 15:53,1544889209,unknown,osamac,1,0,1,0,1,16,0,0,unknown
+12/15/18 15:54,1544889242,unknown,osamac,1,0,1,0,2,33,0,0,unknown
+12/15/18 15:54,1544889269,unknown,osamac,1,0,1,0,3,27,0,0,unknown
+12/15/18 15:54,1544889282,unknown,osamac,1,0,1,0,4,13,0,0,unknown
+12/15/18 15:54,1544889290,unknown,osamac,0,0,1,0,0,8,0,0,unknown
+12/15/18 15:54,1544889299,unknown,gta,1,0,0,1,1,9,0,0,unknown
+12/15/18 15:56,1544889363,unknown,gta,1,0,0,2,2,64,0,0,unknown
+12/15/18 15:56,1544889364,unknown,gta,1,0,0,3,3,1,0,0,unknown
+12/15/18 15:56,1544889381,unknown,gta,1,0,0,11,11,7973,0,0,unknown
+12/15/18 15:56,1544889389,unknown,gta,1,0,0,12,12,8,0,0,unknown
+12/15/18 15:56,1544889395,unknown,gta,1,0,0,13,13,6,0,0,unknown
+12/15/18 16:26,1544891198,unknown,gta,1,0,0,14,14,1803,0,1,unknown
