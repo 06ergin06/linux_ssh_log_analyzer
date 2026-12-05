@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ssh_log_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ssh_admin
+      POSTGRES_PASSWORD: ssh_secret_password
+      POSTGRES_DB: ssh_analyzer
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ssh_admin -d ssh_analyzer"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: ssh_log_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@local.dev
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+  web:
+    build: .
+    container_name: ssh_log_web
+    restart: unless-stopped
+    environment:
+      DB_DSN: postgresql://ssh_admin:ssh_secret_password@postgres:5432/ssh_analyzer
+      MODEL_PATH: /app/model/model.joblib
+    ports:
+      - "5000:5000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - modeldata:/app/model
+
+volumes:
+  pgdata:
+  pgadmin_data:
+  modeldata:

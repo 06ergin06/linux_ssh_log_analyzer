@@ -1,0 +1,9 @@
+.git
+.venv
+__pycache__
+*.pyc
+*.joblib
+model.joblib
+docs
+kaggle_dataset
+data/test_dataset.csv
