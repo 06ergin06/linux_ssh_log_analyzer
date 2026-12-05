@@ -5,11 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SSH Log Anomali Tespit</title>
   <style>
+    :root {
+      --bg: #0a0a0a;
+      --panel: #171717;
+      --panel-2: #262626;
+      --border: #404040;
+      --border-2: #525252;
+      --text: #d4d4d4;
+      --muted: #737373;
+      --green: #4ade80;
+      --red: #f87171;
+      --amber: #fbbf24;
+      --orange: #fb923c;
+    }
     * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, Arial, sans-serif;
-      background: #111827;
-      color: #e5e7eb;
+      background: var(--bg);
+      color: var(--text);
       margin: 0;
       padding: 20px;
       font-size: 14px;
@@ -18,71 +31,71 @@
     h1 { font-size: 22px; color: #ffffff; margin: 0 0 20px; }
     h2 { font-size: 16px; margin: 0 0 12px; color: #ffffff; }
     .stats { display: flex; gap: 12px; margin-bottom: 20px; }
-    .stat { flex: 1; background: #1f2937; border: 1px solid #374151; border-radius: 8px; padding: 14px 16px; }
-    .stat span { display: block; font-size: 13px; color: #9ca3af; margin-bottom: 4px; }
+    .stat { flex: 1; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+    .stat span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
     .stat strong { font-size: 24px; color: #ffffff; }
-    .box { background: #1f2937; border: 1px solid #374151; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .box { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
     textarea {
       width: 100%;
       min-height: 76px;
       padding: 8px 10px;
-      background: #111827;
-      color: #e5e7eb;
-      border: 1px solid #374151;
+      background: var(--bg);
+      color: #e5e5e5;
+      border: 1px solid var(--border);
       border-radius: 6px;
       font-family: inherit;
       font-size: 13px;
       resize: vertical;
     }
-    textarea:focus { outline: none; border-color: #2563eb; }
-    button {
+    textarea:focus { outline: none; border-color: var(--green); }
+    .btn {
       padding: 8px 14px;
-      border: none;
+      border: 1px solid var(--border-2);
       border-radius: 6px;
-      background: #2563eb;
-      color: #ffffff;
+      background: var(--panel-2);
+      color: var(--text);
       font-family: inherit;
       font-size: 13px;
       cursor: pointer;
     }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .gray { background: #374151; }
-    .del { background: #dc2626; }
-    .small { padding: 4px 10px; font-size: 12px; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { color: var(--green); }
+    .btn-danger { color: var(--red); }
+    .btn-sm { padding: 4px 10px; font-size: 12px; }
     .form-actions { margin-top: 10px; text-align: right; }
     .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
     .toolbar select {
       padding: 8px 10px;
-      background: #1f2937;
-      color: #e5e7eb;
-      border: 1px solid #374151;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
       border-radius: 6px;
       font-size: 13px;
       font-family: inherit;
       cursor: pointer;
     }
-    .toolbar select:focus { outline: none; border-color: #2563eb; }
+    .toolbar select:focus { outline: none; border-color: var(--green); }
     .spacer { flex: 1; }
-    .muted { color: #9ca3af; }
-    .table-card { background: #1f2937; border: 1px solid #374151; border-radius: 8px; overflow: hidden; }
+    .muted { color: var(--muted); }
+    .table-card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; min-width: 960px; font-size: 13px; }
-    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #374151; white-space: nowrap; }
-    th { background: #111827; color: #9ca3af; font-weight: 600; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--panel-2); white-space: nowrap; }
+    th { background: var(--bg); color: var(--muted); font-weight: 600; }
     tbody tr:last-child td { border-bottom: none; }
-    .normal-text { color: #4ade80; font-weight: 600; }
-    .anomaly-text { color: #f87171; font-weight: 600; }
-    .risk-LOW { color: #4ade80; }
-    .risk-MEDIUM { color: #fbbf24; }
-    .risk-HIGH { color: #fb923c; }
-    .risk-CRITICAL { color: #f87171; }
-    .ok { color: #4ade80; }
-    .bad { color: #f87171; }
-    .result { margin-top: 12px; padding: 10px 12px; background: #111827; border: 1px solid #374151; border-radius: 6px; display: none; line-height: 1.7; }
-    .result.normal { border-color: #22c55e; }
-    .result.anomaly { border-color: #ef4444; }
-    .result.error { border-color: #4b5563; }
-    .empty { padding: 20px; text-align: center; color: #9ca3af; font-size: 13px; }
+    .normal-text { color: var(--green); font-weight: 600; }
+    .anomaly-text { color: var(--red); font-weight: 600; }
+    .risk-LOW { color: var(--green); }
+    .risk-MEDIUM { color: var(--amber); }
+    .risk-HIGH { color: var(--orange); }
+    .risk-CRITICAL { color: var(--red); }
+    .ok { color: var(--green); }
+    .bad { color: var(--red); }
+    .result { margin-top: 12px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; display: none; line-height: 1.7; }
+    .result.normal { border-color: var(--green); }
+    .result.anomaly { border-color: var(--red); }
+    .result.error { border-color: var(--border-2); }
+    .empty { padding: 20px; text-align: center; color: var(--muted); font-size: 13px; }
     @media (max-width: 640px) {
       .stats { flex-direction: column; }
     }
@@ -103,7 +116,7 @@
       <form id="logForm">
         <textarea id="rawLog" name="raw_log" rows="3" placeholder="Jun 15 09:00:01 sunucu sshd[1234]: Failed password for invalid user root from 203.0.113.99 port 22 ssh2"></textarea>
         <div class="form-actions">
-          <button type="submit" id="predictBtn">Tahmin Et</button>
+          <button type="submit" class="btn btn-primary" id="predictBtn">Tahmin Et</button>
         </div>
       </form>
       <div id="result" class="result"></div>
@@ -118,8 +131,8 @@
         <option value="MEDIUM">MEDIUM</option>
         <option value="LOW">LOW</option>
       </select>
-      <button type="button" class="gray" id="retrainBtn" onclick="runML()">Modeli Yeniden Eğit</button>
-      <button type="button" class="del" onclick="clearRealtime()">Testleri Temizle</button>
+      <button type="button" class="btn" id="retrainBtn" onclick="runML()">Modeli Yeniden Eğit</button>
+      <button type="button" class="btn btn-danger" onclick="clearRealtime()">Testleri Temizle</button>
       <span class="spacer"></span>
       <span class="muted" id="rowcount"></span>
     </div>
@@ -191,9 +204,9 @@
             <td class="risk-${risk}">${risk}</td>
             <td>${control}</td>
             <td>
-              <button class="gray small" onclick="labelLog(${r.log_id}, 'normal')">Normal</button>
-              <button class="gray small" onclick="labelLog(${r.log_id}, 'brute_force')">Anomali</button>
-              <button class="del small" onclick="deleteLog(${r.log_id})">Sil</button>
+              <button class="btn btn-sm" onclick="labelLog(${r.log_id}, 'normal')">Normal</button>
+              <button class="btn btn-sm" onclick="labelLog(${r.log_id}, 'brute_force')">Anomali</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteLog(${r.log_id})">Sil</button>
             </td>
           </tr>`;
       }).join('');
