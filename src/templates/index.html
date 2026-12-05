@@ -88,8 +88,9 @@
   </div>
 
   <div class="bar">
-    <select id="riskFilter" onchange="loadAlerts()">
-      <option value="">Tüm Risk Seviyeleri</option>
+    <select id="testFilter" onchange="loadTests()">
+      <option value="">Tüm Testler</option>
+      <option value="anomaly">Sadece Anomaliler</option>
       <option value="CRITICAL">CRITICAL</option>
       <option value="HIGH">HIGH</option>
       <option value="MEDIUM">MEDIUM</option>
@@ -101,9 +102,9 @@
 
   <table>
     <thead>
-      <tr><th>ID</th><th>Zaman</th><th>Kaynak IP</th><th>Kullanıcı</th><th>Olay</th><th>Olasılık</th><th>Risk</th><th></th></tr>
+      <tr><th>ID</th><th>Zaman</th><th>Kaynak IP</th><th>Kullanıcı</th><th>Olay</th><th>Sonuç</th><th>Olasılık</th><th>Risk</th><th></th></tr>
     </thead>
-    <tbody id="alertsBody"></tbody>
+    <tbody id="testsBody"></tbody>
   </table>
 
   <script>
@@ -120,21 +121,31 @@
       }
     }
 
-    async function loadAlerts() {
-      const risk = document.getElementById('riskFilter').value;
-      const url = risk ? `/api/alerts?risk_level=${risk}&limit=100` : '/api/alerts?limit=100';
+    async function loadTests() {
+      const filter = document.getElementById('testFilter').value;
+      let url = '/api/tests?limit=100';
+      if (filter === 'anomaly') {
+        url += '&only_anomalies=true';
+      } else if (filter) {
+        url += `&risk_level=${filter}`;
+      }
       const rows = await (await fetch(url)).json();
-      document.getElementById('alertsBody').innerHTML = rows.map(r => `
+      document.getElementById('testsBody').innerHTML = rows.map(r => {
+        const isAnomaly = r.predicted_label === 'anomaly';
+        const prob = r.anomaly_probability == null ? '-' : (r.anomaly_probability * 100).toFixed(1) + '%';
+        return `
         <tr>
-          <td>${r.alert_id}</td>
+          <td>${r.log_id}</td>
           <td>${new Date(r.timestamp).toLocaleString('tr-TR')}</td>
           <td>${r.source_ip}</td>
           <td>${r.username}</td>
           <td>${r.event_type}</td>
-          <td>${(r.anomaly_probability * 100).toFixed(1)}%</td>
+          <td class="${isAnomaly ? r.risk_level : 'LOW'}">${isAnomaly ? 'ANOMALİ' : 'NORMAL'}</td>
+          <td>${prob}</td>
           <td class="${r.risk_level}">${r.risk_level}</td>
-          <td><button class="del" onclick="deleteAlert(${r.alert_id})">Sil</button></td>
-        </tr>`).join('');
+          <td><button class="del" onclick="deleteLog(${r.log_id})">Sil</button></td>
+        </tr>`;
+      }).join('');
     }
 
     function showResult(data, isError) {
@@ -185,7 +196,7 @@
         showResult(data, !res.ok);
         if (res.ok) {
           loadStats();
-          loadAlerts();
+          loadTests();
         }
       } catch (err) {
         showResult({ error: err.message }, true);
@@ -202,7 +213,7 @@
       try {
         await fetch('/api/ml/run', { method: 'POST' });
         await loadStats();
-        await loadAlerts();
+        await loadTests();
       } catch (err) {
         console.error(err);
       } finally {
@@ -211,11 +222,11 @@
       }
     }
 
-    async function deleteAlert(alertId) {
+    async function deleteLog(logId) {
       try {
-        await fetch(`/api/alerts/${alertId}`, { method: 'DELETE' });
+        await fetch(`/api/logs/${logId}`, { method: 'DELETE' });
         loadStats();
-        loadAlerts();
+        loadTests();
       } catch (err) {
         console.error(err);
       }
@@ -225,14 +236,14 @@
       try {
         await fetch('/api/logs/realtime', { method: 'DELETE' });
         loadStats();
-        loadAlerts();
+        loadTests();
       } catch (err) {
         console.error(err);
       }
     }
 
     loadStats();
-    loadAlerts();
+    loadTests();
   </script>
 </body>
 </html>

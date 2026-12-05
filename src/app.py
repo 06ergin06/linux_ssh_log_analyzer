@@ -204,6 +204,59 @@ def get_alerts():
     return jsonify(rows)
 
 
+@app.route("/api/tests", methods=["GET"])
+def get_tests():
+    """
+    ---
+    parameters:
+      - name: only_anomalies
+        in: query
+        type: boolean
+        required: false
+      - name: risk_level
+        in: query
+        type: string
+        required: false
+      - name: limit
+        in: query
+        type: integer
+        required: false
+        default: 100
+    responses:
+      200:
+        description: Son test kayıtları
+    """
+    only_anomalies = request.args.get("only_anomalies", "").lower() in ("1", "true", "yes")
+    risk_level = request.args.get("risk_level")
+    limit = min(int(request.args.get("limit", 100)), 200)
+
+    query = """
+        SELECT l.log_id, l.timestamp, HOST(l.source_ip) AS source_ip,
+               l.username, l.event_type, l.status,
+               COALESCE(a.predicted_label, 'normal') AS predicted_label,
+               a.anomaly_probability::float AS anomaly_probability,
+               COALESCE(a.risk_level, 'LOW') AS risk_level
+        FROM ssh_logs l
+        LEFT JOIN security_alerts a ON a.log_id = l.log_id
+        WHERE l.label IS NULL
+    """
+    params = []
+    if only_anomalies:
+        query += " AND a.alert_id IS NOT NULL"
+    if risk_level:
+        query += " AND COALESCE(a.risk_level, 'LOW') = %s"
+        params.append(risk_level.upper())
+
+    query += " ORDER BY l.log_id DESC LIMIT %s;"
+    params.append(limit)
+
+    with get_conn() as conn, conn.cursor() as cur:
+        cur.execute(query, params)
+        rows = cur.fetchall()
+
+    return jsonify(rows)
+
+
 @app.route("/api/logs", methods=["POST"])
 def add_log():
     """
@@ -362,6 +415,34 @@ def delete_alert(alert_id):
         conn.commit()
 
     return jsonify({"status": "deleted", "alert_id": alert_id})
+
+
+@app.route("/api/logs/<int:log_id>", methods=["DELETE"])
+def delete_log(log_id):
+    """
+    ---
+    parameters:
+      - name: log_id
+        in: path
+        type: integer
+        required: true
+    responses:
+      200:
+        description: Test kaydı silindi
+      404:
+        description: Kayıt bulunamadı
+    """
+    with get_conn() as conn, conn.cursor() as cur:
+        cur.execute(
+            "DELETE FROM ssh_logs WHERE log_id = %s AND label IS NULL;",
+            (log_id,),
+        )
+        deleted = cur.rowcount
+        conn.commit()
+
+    if deleted == 0:
+        return jsonify({"error": "Kayıt bulunamadı"}), 404
+    return jsonify({"status": "deleted", "log_id": log_id})
 
 
 @app.route("/api/logs/realtime", methods=["DELETE"])

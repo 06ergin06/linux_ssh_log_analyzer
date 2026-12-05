@@ -76,9 +76,13 @@ Tüm endpointler http://localhost:5000/apidocs üzerinden test edilebilir.
 |---|---|---|
 | GET | / | Arayüzü sunar |
 | GET | /api/stats | Log sayısı, risk dağılımı ve son model metrikleri |
+| GET | /api/tests | Son test kayıtlarını listeler (`only_anomalies`, `risk_level`, `limit`) |
 | GET | /api/alerts | Alarmları `risk_level` ve `limit` ile listeler |
 | POST | /api/logs | Yeni log ekler, anlık tahmin yapar |
 | POST | /api/ml/run | Modeli yeniden eğitir |
+| DELETE | /api/logs/&lt;log_id&gt; | Tek test kaydını siler |
+| DELETE | /api/logs/realtime | Tüm gerçek zamanlı test kayıtlarını siler |
+| DELETE | /api/alerts/&lt;alert_id&gt; | Tek alarmı siler |
 
 Örnek istek:
 
