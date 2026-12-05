@@ -1,4 +1,6 @@
 import os
+import re
+from datetime import datetime
 
 from flasgger import Swagger
 from flask import Flask, jsonify, render_template, request
@@ -23,6 +25,64 @@ Swagger(app)
 
 def get_conn():
     return psycopg.connect(DB_DSN, row_factory=dict_row)
+
+
+def extract_timestamp(line):
+    iso = re.match(r"^(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2})", line)
+    if iso:
+        try:
+            return datetime.fromisoformat(iso.group(1))
+        except ValueError:
+            return None
+    syslog = re.match(r"^(\w{3}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2})", line)
+    if syslog:
+        try:
+            ts = datetime.strptime(syslog.group(1), "%b %d %H:%M:%S")
+            return ts.replace(year=datetime.now().year)
+        except ValueError:
+            return None
+    return None
+
+
+def parse_raw_log(raw_log):
+    line = raw_log.strip()
+    source_ip = "127.0.0.1"
+    username = "unknown"
+    event_type = "SSH event"
+    status = "auth_fail"
+
+    ip_match = re.search(r"from (\S+)", line)
+    if ip_match:
+        source_ip = ip_match.group(1)
+
+    invalid_user = re.search(r"for invalid user (\S+)", line)
+    normal_user = re.search(r"for (\S+)", line)
+    if invalid_user:
+        username = invalid_user.group(1)
+    elif normal_user:
+        username = normal_user.group(1)
+
+    if "Failed password" in line:
+        event_type = "Failed password"
+        status = "auth_fail"
+    elif "Accepted password" in line or "Accepted publickey" in line:
+        event_type = "Accepted password"
+        status = "success"
+    elif "Invalid user" in line:
+        event_type = "Invalid user"
+        status = "auth_fail"
+    elif "Connection closed" in line or "Disconnected" in line:
+        event_type = "Connection closed"
+        status = "auth_fail"
+
+    return {
+        "timestamp": extract_timestamp(line),
+        "source_ip": source_ip,
+        "username": username,
+        "event_type": event_type,
+        "status": status,
+        "detail": line,
+    }
 
 
 @app.route("/")
@@ -92,7 +152,7 @@ def get_alerts():
         description: Alarm listesi
     """
     risk_level = request.args.get("risk_level")
-    limit = min(int(request.args.get("limit", 20)), 200)
+    limit = min(int(request.args.get("limit", 100)), 200)
 
     query = """
         SELECT a.alert_id, l.timestamp, HOST(l.source_ip) AS source_ip,
@@ -106,7 +166,7 @@ def get_alerts():
         query += " WHERE a.risk_level = %s"
         params.append(risk_level.upper())
 
-    query += " ORDER BY a.anomaly_probability DESC LIMIT %s;"
+    query += " ORDER BY a.alert_id DESC LIMIT %s;"
     params.append(limit)
 
     with get_conn() as conn, conn.cursor() as cur:
@@ -126,8 +186,8 @@ def add_log():
         required: true
         schema:
           type: object
-          required: [source_ip, username, event_type, status]
           properties:
+            raw_log: {type: string, example: "Jun 15 09:00:01 sunucu sshd[1234]: Failed password for invalid user root from 203.0.113.99 port 22 ssh2"}
             timestamp: {type: string, example: "2026-12-05T19:00:00Z"}
             source_ip: {type: string, example: "203.0.113.99"}
             username: {type: string, example: "root"}
@@ -141,8 +201,21 @@ def add_log():
         description: Eksik alan veya model henüz eğitilmedi
     """
     data = request.get_json(silent=True) or {}
+
+    if data.get("raw_log"):
+        parsed = parse_raw_log(data["raw_log"])
+    else:
+        parsed = {
+            "timestamp": data.get("timestamp"),
+            "source_ip": data.get("source_ip"),
+            "username": data.get("username"),
+            "event_type": data.get("event_type"),
+            "status": data.get("status"),
+            "detail": data.get("detail"),
+        }
+
     required = ["source_ip", "username", "event_type", "status"]
-    missing = [field for field in required if not data.get(field)]
+    missing = [field for field in required if not parsed.get(field)]
     if missing:
         return jsonify({"error": f"Eksik alanlar: {', '.join(missing)}"}), 400
 
@@ -154,12 +227,12 @@ def add_log():
             RETURNING log_id;
             """,
             (
-                data.get("timestamp"),
-                data["source_ip"],
-                data["username"],
-                data["event_type"],
-                data["status"],
-                data.get("detail"),
+                parsed.get("timestamp"),
+                parsed["source_ip"],
+                parsed["username"],
+                parsed["event_type"],
+                parsed["status"],
+                parsed.get("detail"),
             ),
         )
         new_id = cur.fetchone()["log_id"]
@@ -214,7 +287,7 @@ def trigger_ml():
       200:
         description: Eğitim tamamlandı
     """
-    metrics, run_id, alert_count = anomaly_detector.train_and_save()
+    metrics, run_id = anomaly_detector.train_and_save()
     return jsonify(
         {
             "status": "completed",
@@ -225,7 +298,6 @@ def trigger_ml():
                 "recall": round(metrics["recall"], 4),
                 "f1": round(metrics["f1"], 4),
             },
-            "alerts_created": alert_count,
         }
     )
 

@@ -122,19 +122,18 @@ def fetch_training_data():
             df = pd.DataFrame(cur.fetchall(), columns=columns)
 
     df["target"] = (df["label"].str.lower().str.strip() != "normal").astype(int)
-    return df[FEATURE_COLUMNS], df["target"], df["log_id"]
+    return df[FEATURE_COLUMNS], df["target"]
 
 
 def train_and_save():
-    X, y, log_ids = fetch_training_data()
-    X_train, X_test, y_train, y_test, id_train, id_test = train_test_split(
-        X, y, log_ids, test_size=0.20, random_state=42, stratify=y
+    X, y = fetch_training_data()
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.20, random_state=42, stratify=y
     )
 
     model = build_model()
     model.fit(X_train, y_train)
     y_pred = model.predict(X_test)
-    y_prob = model.predict_proba(X_test)[:, 1]
 
     metrics = {
         "accuracy": float(accuracy_score(y_test, y_pred)),
@@ -165,31 +164,9 @@ def train_and_save():
                 ),
             )
             run_id = cur.fetchone()[0]
-
-            alerts = [
-                (
-                    int(log_id),
-                    run_id,
-                    "anomaly",
-                    round(float(prob), 4),
-                    classify_risk(float(prob)),
-                )
-                for log_id, pred, prob in zip(id_test, y_pred, y_prob)
-                if pred == 1
-            ]
-
-            cur.executemany(
-                """
-                INSERT INTO security_alerts
-                    (log_id, run_id, predicted_label, anomaly_probability, risk_level)
-                VALUES (%s, %s, %s, %s, %s)
-                ON CONFLICT (log_id, run_id) DO NOTHING;
-                """,
-                alerts,
-            )
         conn.commit()
 
-    return metrics, run_id, len(alerts)
+    return metrics, run_id
 
 
 def load_model():
@@ -221,8 +198,5 @@ def predict_log(log_id):
 
 
 if __name__ == "__main__":
-    metrics, run_id, alert_count = train_and_save()
-    print(
-        f"Model egitildi: run_id={run_id}, F1={metrics['f1']:.4f}, "
-        f"{alert_count} alarm yazildi."
-    )
+    metrics, run_id = train_and_save()
+    print(f"Model egitildi: run_id={run_id}, F1={metrics['f1']:.4f}.")
