@@ -1,0 +1,89 @@
+# SSH Log Anomali Tespit Sistemi
+
+PostgreSQL'deki SSH loglarını analiz edip yeni gelen logları normal/anomali olarak
+sınıflandıran bir Flask uygulaması.
+
+## 1. Proje Mimarisi ve End-to-End İş Akış Diyagramı
+
+```mermaid
+flowchart TD
+    A[ssh_anomaly_dataset.csv] -->|db_loader| B[(PostgreSQL)]
+    B -->|SQL pencere fonksiyonları| C[Öznitelikler]
+    C -->|eğitim| D[Random Forest]
+    D -->|joblib.dump| E[model.joblib]
+    E -->|predict| F[POST /api/logs]
+    F -->|anomali ise| G[security_alerts]
+```
+
+Adımlar:
+
+1. CSV dosyası `db_loader.py` ile `ssh_logs` tablosuna yüklenir.
+2. Her log için `LAG` ve 5 dakikalık `RANGE` pencere fonksiyonlarıyla öznitelikler türetilir.
+3. Model eğitilir, `model.joblib` olarak kaydedilir, metrikler `ml_model_runs`'a yazılır.
+4. Yeni log geldiğinde aynı öznitelikler o log için hesaplanır ve model tahmin yapar.
+5. Anomali tespit edilirse `security_alerts` tablosuna kaydedilir.
+
+## 2. Veritabanı Şeması ve İndeks Optimizasyonu Özeti
+
+Üç tablo kullanılıyor:
+
+- `ssh_logs`: log kayıtları (`log_id`, `timestamp`, `source_ip`, `username`, `event_type`, `status`, `label`, `detail`)
+- `ml_model_runs`: her eğitim çalıştırmasının metrikleri (`accuracy`, `precision_score`, `recall_score`, `f1_score`)
+- `security_alerts`: tespit edilen anomaliler (`anomaly_probability`, `risk_level`)
+
+İndeksler:
+
+- `ssh_logs (source_ip, timestamp)` ve `ssh_logs (username, timestamp)`: pencere fonksiyonları
+  kaynak IP ve kullanıcıya göre bölümleyip zamana göre sıraladığından sorguları hızlandırır.
+- `security_alerts (risk_level)`: alarmları risk seviyesine göre filtrelerken kullanılır.
+
+`label` sütunu gerçek zamanlı gelen loglarda `NULL` bırakılır; eğitim yalnızca etiketli kayıtları kullanır.
+
+## 3. Docker ile Tek Komutta Kurulum ve Çalıştırma Adımları
+
+```bash
+docker compose up --build
+```
+
+Bu komut PostgreSQL, pgAdmin ve web uygulamasını başlatır. Web servisi `healthcheck` ile
+PostgreSQL hazır olana kadar bekler; entrypoint veri setini yükler (boşsa), modeli eğitir
+(yoksa) ve Flask'ı başlatır.
+
+Erişim adresleri:
+
+- Panel: http://localhost:5000
+- Swagger: http://localhost:5000/apidocs
+- pgAdmin: http://localhost:5050
+
+Kapatma: `docker compose down`. Sıfırlama: `docker compose down -v`.
+
+`DB_DSN` Docker içinde `@postgres:5432`, yerelde `@localhost:5432` kullanır.
+
+Yerel geliştirme (Docker'sız):
+
+```bash
+pip install -r requirements.txt
+python src/db_loader.py
+python src/anomaly_detector.py
+python src/app.py
+```
+
+## 4. API Uç Noktaları ve Swagger Kullanımı
+
+Tüm endpointler http://localhost:5000/apidocs üzerinden test edilebilir.
+
+| Metod | Endpoint | Açıklama |
+|---|---|---|
+| GET | / | Arayüzü sunar |
+| GET | /api/stats | Log sayısı, risk dağılımı ve son model metrikleri |
+| GET | /api/alerts | Alarmları `risk_level` ve `limit` ile listeler |
+| POST | /api/logs | Yeni log ekler, anlık tahmin yapar |
+| POST | /api/ml/run | Modeli yeniden eğitir |
+
+Örnek istek:
+
+```bash
+curl -X POST http://localhost:5000/api/logs \
+  -H "Content-Type: application/json" \
+  -d '{"source_ip": "203.0.113.99", "username": "root", "event_type": "Failed password", "status": "auth_fail", "detail": "Invalid user root"}'
+```

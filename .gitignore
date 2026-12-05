@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 kaggle_dataset/
 docs/
+model.joblib
+*.joblib
