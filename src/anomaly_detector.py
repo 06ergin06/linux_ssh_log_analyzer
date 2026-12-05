@@ -1,11 +1,12 @@
+import ipaddress
 import os
+import zlib
 
 import joblib
 import pandas as pd
 import psycopg
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
-from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -14,10 +15,12 @@ DB_DSN = os.getenv(
     "postgresql://ssh_admin:ssh_secret_password@localhost:5432/ssh_analyzer",
 )
 
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL_PATH = os.getenv(
     "MODEL_PATH",
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "model.joblib"),
 )
+TEST_DATA_PATH = os.path.join(BASE_DIR, "data", "test_dataset.csv")
 
 NUMERIC_FEATURES = [
     "is_failed",
@@ -29,7 +32,6 @@ NUMERIC_FEATURES = [
     "user_events_5m",
 ]
 FEATURE_COLUMNS = NUMERIC_FEATURES
-BURST_USER_EVENTS = 2
 
 FEATURE_EXPR = """
     CASE WHEN status ILIKE '%fail%' OR event_type ILIKE '%fail%' THEN 1 ELSE 0 END AS is_failed,
@@ -87,12 +89,6 @@ def classify_risk(probability):
     return "LOW"
 
 
-def make_prediction(probability, user_events_5m):
-    if probability >= 0.5 or user_events_5m > BURST_USER_EVENTS:
-        return "anomaly"
-    return "normal"
-
-
 def build_model():
     return Pipeline(
         steps=[
@@ -123,26 +119,82 @@ def fetch_training_data():
     return df[FEATURE_COLUMNS], df["target"]
 
 
-def train_and_save():
-    X, y = fetch_training_data()
-    X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.20, random_state=42, stratify=y
-    )
+def normalize_ip(value):
+    text = str(value).strip()
+    try:
+        ipaddress.ip_address(text)
+        return text
+    except ValueError:
+        return "198.51.100." + str(zlib.crc32(text.encode()) % 250 + 1)
 
-    model = build_model()
-    model.fit(X_train, y_train)
-    probability = model.predict_proba(X_test)[:, 1]
-    user_events = X_test["user_events_5m"].to_numpy()
-    y_pred = ((probability >= 0.5) | (user_events > BURST_USER_EVENTS)).astype(int)
+
+def load_test_data():
+    df = pd.read_csv(TEST_DATA_PATH)
+    timestamps = pd.to_datetime(
+        df["timestamp"], format="%m/%d/%y %H:%M", errors="coerce", utc=True
+    )
+    timestamps = timestamps.fillna(pd.to_datetime(df["ts"], unit="s", utc=True))
+    df["timestamp"] = timestamps
+    df["source_ip"] = df["source_ip"].map(normalize_ip)
+    df["username"] = df["user"].fillna("unknown").astype(str)
+    df["event_type"] = "ssh"
+    df["status"] = df["is_failure"].apply(
+        lambda value: "auth_fail" if int(value) == 1 else "ok"
+    )
+    df["label"] = df["class"].astype(int)
+    return df[["timestamp", "source_ip", "username", "event_type", "status", "label"]]
+
+
+def evaluate_external(model):
+    df = load_test_data()
+    rows = list(df.itertuples(index=False, name=None))
+
+    with psycopg.connect(DB_DSN) as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                CREATE TEMP TABLE test_logs (
+                    timestamp TIMESTAMPTZ,
+                    source_ip INET,
+                    username VARCHAR(128),
+                    event_type VARCHAR(64),
+                    status VARCHAR(128),
+                    label INT
+                );
+                """
+            )
+            cur.executemany(
+                """
+                INSERT INTO test_logs (timestamp, source_ip, username, event_type, status, label)
+                VALUES (%s, %s, %s, %s, %s, %s);
+                """,
+                rows,
+            )
+            cur.execute(f"SELECT {FEATURE_EXPR}, label FROM test_logs;")
+            columns = [desc.name for desc in cur.description]
+            records = cur.fetchall()
+        conn.commit()
+
+    features = pd.DataFrame(records, columns=columns)
+    y_true = features["label"].astype(int)
+    y_pred = model.predict(features[FEATURE_COLUMNS]).astype(int)
 
     metrics = {
-        "accuracy": float(accuracy_score(y_test, y_pred)),
-        "precision": float(precision_score(y_test, y_pred, zero_division=0)),
-        "recall": float(recall_score(y_test, y_pred, zero_division=0)),
-        "f1": float(f1_score(y_test, y_pred, zero_division=0)),
+        "accuracy": float(accuracy_score(y_true, y_pred)),
+        "precision": float(precision_score(y_true, y_pred, zero_division=0)),
+        "recall": float(recall_score(y_true, y_pred, zero_division=0)),
+        "f1": float(f1_score(y_true, y_pred, zero_division=0)),
     }
+    return metrics, len(df)
 
+
+def train_and_save():
+    X, y = fetch_training_data()
+    model = build_model()
+    model.fit(X, y)
     joblib.dump(model, MODEL_PATH)
+
+    metrics, test_rows = evaluate_external(model)
 
     with psycopg.connect(DB_DSN) as conn:
         with conn.cursor() as cur:
@@ -155,8 +207,8 @@ def train_and_save():
                 """,
                 (
                     "RandomForestClassifier",
-                    len(X_train),
-                    len(X_test),
+                    len(X),
+                    test_rows,
                     metrics["accuracy"],
                     metrics["precision"],
                     metrics["recall"],
@@ -188,16 +240,12 @@ def predict_log(log_id):
     model = load_model()
     sample = pd.DataFrame([row], columns=columns)
     probability = float(model.predict_proba(sample[FEATURE_COLUMNS])[:, 1][0])
-    user_events_5m = float(sample["user_events_5m"].iloc[0])
-    prediction = make_prediction(probability, user_events_5m)
-    risk_level = classify_risk(probability)
-    if prediction == "anomaly" and risk_level == "LOW":
-        risk_level = "MEDIUM"
+    prediction = "anomaly" if probability >= 0.5 else "normal"
 
     return {
         "prediction": prediction,
         "anomaly_probability": round(probability, 4),
-        "risk_level": risk_level,
+        "risk_level": classify_risk(probability),
     }
 
 

@@ -23,6 +23,8 @@ Adımlar:
 4. Yeni log geldiğinde aynı öznitelikler o log için hesaplanır ve model tahmin yapar.
 5. Anomali tespit edilirse `security_alerts` tablosuna kaydedilir.
 
+Model, `ssh_logs` tablosundaki etiketli kayıtlar (orijinal makale veri seti + arayüzden elle etiketlenenler) ile eğitilir. Değerlendirme ise modelin hiç görmediği `data/test_dataset.csv` (960 satır) dış test seti üzerinde yapılır: dosya geçici bir tabloya yüklenir, aynı pencere öznitelikleri çıkarılır ve `class` etiketleriyle karşılaştırılır. Güncel dış test sonuçları: **F1 = 0.7866**, Precision = 0.6919, Recall = 0.9114, Accuracy = 0.6687.
+
 ## 2. Veritabanı Şeması ve İndeks Optimizasyonu Özeti
 
 Üç tablo kullanılıyor:

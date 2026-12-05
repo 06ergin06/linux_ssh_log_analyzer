@@ -6,4 +6,3 @@ __pycache__
 model.joblib
 docs
 kaggle_dataset
-data/test_dataset.csv
