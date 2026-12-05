@@ -3,12 +3,11 @@ import os
 import joblib
 import pandas as pd
 import psycopg
-from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.preprocessing import StandardScaler
 
 DB_DSN = os.getenv(
     "DB_DSN",
@@ -29,8 +28,7 @@ NUMERIC_FEATURES = [
     "user_events_5m",
     "detail_length",
 ]
-CATEGORICAL_FEATURES = ["event_type"]
-FEATURE_COLUMNS = NUMERIC_FEATURES + CATEGORICAL_FEATURES
+FEATURE_COLUMNS = NUMERIC_FEATURES
 
 FEATURE_EXPR = """
     EXTRACT(HOUR FROM timestamp) AS hour_of_day,
@@ -58,9 +56,7 @@ FEATURE_EXPR = """
         ORDER BY timestamp
         RANGE BETWEEN INTERVAL '5 minutes' PRECEDING AND CURRENT ROW
     ) AS user_events_5m,
-    LENGTH(COALESCE(detail, '')) AS detail_length,
-    event_type,
-    status
+    LENGTH(COALESCE(detail, '')) AS detail_length
 """
 
 TRAIN_QUERY = f"""
@@ -91,15 +87,9 @@ def classify_risk(probability):
 
 
 def build_model():
-    preprocessor = ColumnTransformer(
-        transformers=[
-            ("num", StandardScaler(), NUMERIC_FEATURES),
-            ("cat", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL_FEATURES),
-        ]
-    )
     return Pipeline(
         steps=[
-            ("preprocess", preprocessor),
+            ("scaler", StandardScaler()),
             (
                 "classifier",
                 RandomForestClassifier(
