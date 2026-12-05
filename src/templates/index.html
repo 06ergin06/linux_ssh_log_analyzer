@@ -21,10 +21,8 @@
     .card h3 { margin: 0 0 .5rem; font-size: .8rem; color: #94a3b8; font-weight: 600; }
     .card p { margin: 0; font-size: 1.6rem; font-weight: 700; }
     .panel { background: #1e293b; padding: 1.2rem; border-radius: 10px; border: 1px solid #334155; margin-bottom: 1.5rem; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; margin-bottom: .75rem; }
     label { display: flex; flex-direction: column; gap: .3rem; font-size: .8rem; color: #94a3b8; }
     input, select, textarea { padding: .55rem .7rem; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-size: .9rem; }
-    .hint { font-size: .8rem; color: #94a3b8; margin: .75rem 0 .5rem; }
     button { padding: .6rem 1rem; border-radius: 6px; border: 1px solid #2563eb; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
     button:hover { background: #1d4ed8; }
     button:disabled { opacity: .6; cursor: not-allowed; }
@@ -61,24 +59,6 @@
     <form id="logForm">
       <label>Ham SSH Logu Yapıştır
         <textarea name="raw_log" id="rawLog" rows="3" placeholder="Jun 15 09:00:01 sunucu sshd[1234]: Failed password for invalid user root from 203.0.113.99 port 22 ssh2"></textarea>
-      </label>
-      <p class="hint">veya alanları elle doldurun:</p>
-      <div class="grid">
-        <label>Kaynak IP
-          <input name="source_ip" placeholder="203.0.113.99" value="203.0.113.99">
-        </label>
-        <label>Kullanıcı
-          <input name="username" placeholder="root" value="root">
-        </label>
-        <label>Olay Türü
-          <input name="event_type" placeholder="Failed password" value="Failed password">
-        </label>
-        <label>Durum
-          <input name="status" placeholder="auth_fail" value="auth_fail">
-        </label>
-      </div>
-      <label>Detay
-        <input name="detail" placeholder="Invalid user root">
       </label>
       <div style="margin-top: .75rem;">
         <button type="submit" id="predictBtn">Tahmin Et</button>
@@ -175,13 +155,9 @@
     document.getElementById('logForm').addEventListener('submit', async (event) => {
       event.preventDefault();
       const raw = document.getElementById('rawLog').value.trim();
-      let body = {};
-      if (raw) {
-        body = { raw_log: raw };
-      } else {
-        new FormData(event.target).forEach((value, key) => {
-          if (value) body[key] = value;
-        });
+      if (!raw) {
+        showResult({ error: 'Lütfen bir SSH logu yapıştırın.' }, true);
+        return;
       }
       const btn = document.getElementById('predictBtn');
       btn.disabled = true;
@@ -190,7 +166,7 @@
         const res = await fetch('/api/logs', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body),
+          body: JSON.stringify({ raw_log: raw }),
         });
         const data = await res.json();
         showResult(data, !res.ok);
