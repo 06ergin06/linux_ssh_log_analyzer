@@ -20,17 +20,18 @@ MODEL_PATH = os.getenv(
 )
 
 NUMERIC_FEATURES = [
+    "is_failed",
     "hour_of_day",
     "day_of_week",
     "seconds_since_last_ip_event",
     "ip_events_5m",
     "ip_failures_5m",
     "user_events_5m",
-    "detail_length",
 ]
 FEATURE_COLUMNS = NUMERIC_FEATURES
 
 FEATURE_EXPR = """
+    CASE WHEN status ILIKE '%fail%' OR event_type ILIKE '%fail%' THEN 1 ELSE 0 END AS is_failed,
     EXTRACT(HOUR FROM timestamp) AS hour_of_day,
     EXTRACT(DOW FROM timestamp) AS day_of_week,
     COALESCE(
@@ -55,8 +56,7 @@ FEATURE_EXPR = """
         PARTITION BY username
         ORDER BY timestamp
         RANGE BETWEEN INTERVAL '5 minutes' PRECEDING AND CURRENT ROW
-    ) AS user_events_5m,
-    LENGTH(COALESCE(detail, '')) AS detail_length
+    ) AS user_events_5m
 """
 
 TRAIN_QUERY = f"""
