@@ -3,126 +3,134 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SSH Anomali Tespit Paneli</title>
+  <title>SSH Log Anomali Tespit</title>
   <style>
     :root {
-      --bg: #0b1220;
-      --panel: #131f36;
-      --panel-2: #0f1a2e;
-      --border: #24344d;
-      --text: #e6edf7;
-      --muted: #8fa3bf;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --green: #34d399;
+      --bg: #0a0a0a;
+      --panel: #171717;
+      --panel-2: #262626;
+      --border: #404040;
+      --border-2: #525252;
+      --text: #d4d4d4;
+      --muted: #737373;
+      --green: #4ade80;
+      --blue: #60a5fa;
       --red: #f87171;
+      --amber: #fbbf24;
       --orange: #fb923c;
-      --yellow: #facc15;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(1200px 600px at 50% -10%, #16233c 0%, var(--bg) 60%);
+      padding: 24px 16px 48px;
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      padding: 2rem 1rem 3rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
     }
-    .wrap { max-width: 1180px; margin: 0 auto; }
-    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-    header h1 { font-size: 1.5rem; margin: 0; letter-spacing: -.02em; }
-    header p { margin: .25rem 0 0; color: var(--muted); font-size: .85rem; }
-    .live { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; color: var(--green); background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.25); padding: .35rem .7rem; border-radius: 999px; }
-    .live::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--green); }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.25rem; }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.25rem; }
-    .card h3 { margin: 0 0 .4rem; font-size: .78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
-    .card p { margin: 0; font-size: 1.75rem; font-weight: 700; }
-    .card.f1 p { color: #60a5fa; }
-    .card.crit p { color: var(--red); }
-    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; margin-bottom: 1.25rem; }
-    .panel h2 { margin: 0 0 .9rem; font-size: 1rem; }
-    textarea { width: 100%; resize: vertical; min-height: 84px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; }
-    input, select, textarea { color: var(--text); background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: .6rem .75rem; font-size: .9rem; }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
-    button { font-family: inherit; font-size: .85rem; font-weight: 600; color: #fff; background: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: .55rem .95rem; cursor: pointer; transition: background .15s, transform .05s; }
-    button:hover { background: var(--accent-hover); }
-    button:active { transform: translateY(1px); }
-    button:disabled { opacity: .55; cursor: not-allowed; }
-    .form-actions { display: flex; justify-content: flex-end; margin-top: .75rem; }
-    .result { margin-top: 1rem; border-radius: 12px; padding: 1rem 1.1rem; border: 1px solid var(--border); background: var(--panel-2); }
-    .result.hidden { display: none; }
-    .result.anomaly { border-color: rgba(248,113,113,.5); background: rgba(248,113,113,.08); }
-    .result.normal { border-color: rgba(52,211,153,.5); background: rgba(52,211,153,.08); }
-    .result.error { border-color: rgba(161,161,170,.5); }
-    .result-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
-    .result .pred { font-size: 1.15rem; font-weight: 800; }
-    .prob-track { height: 8px; background: #0a1322; border-radius: 999px; overflow: hidden; margin: .35rem 0; }
-    .prob-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #eab308, #ef4444); border-radius: 999px; transition: width .3s; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .promptline { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .promptline .user { color: var(--green); font-weight: bold; }
+    .promptline .path { color: var(--blue); font-weight: bold; }
+    .cursor { color: var(--green); animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    h1 { font-size: 22px; margin: 0 0 20px; color: #fff; }
+    .stats { display: flex; gap: 12px; margin-bottom: 20px; }
+    .card { flex: 1; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+    .card .label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .card .value { font-size: 24px; font-weight: bold; color: #fff; }
+    .value.green { color: var(--green); }
+    .value.red { color: var(--red); }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .panel-title { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+    .panel-title .user { color: var(--green); font-weight: bold; }
+    .panel-title .path { color: var(--blue); font-weight: bold; }
+    textarea, input, select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: #e5e5e5;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px 10px;
+    }
+    textarea { resize: vertical; min-height: 76px; }
+    textarea:focus, input:focus, select:focus { outline: none; border-color: var(--green); }
+    select { width: auto; cursor: pointer; }
+    .form-actions { margin-top: 10px; text-align: right; }
+    .btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border-2);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: color .15s, border-color .15s;
+    }
+    .btn:hover { color: var(--green); border-color: var(--green); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-primary { color: var(--green); }
+    .btn-danger:hover { color: var(--red); border-color: var(--red); }
+    .btn-sm { padding: 3px 8px; font-size: 12px; }
+    .btn-sm.red:hover { color: var(--red); border-color: var(--red); }
+    .result { margin-top: 14px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; padding: 12px; font-size: 13px; line-height: 1.7; }
+    .result .muted { color: var(--muted); }
+    .result.normal { border-color: var(--green); }
+    .result.anomaly { border-color: var(--red); }
+    .result.error { border-color: var(--border-2); }
+    .normal-text { color: var(--green); font-weight: bold; }
+    .anomaly-text { color: var(--red); font-weight: bold; }
+    .risk-LOW { color: var(--green); }
+    .risk-MEDIUM { color: var(--amber); }
+    .risk-HIGH { color: var(--orange); }
+    .risk-CRITICAL { color: var(--red); }
+    .ok { color: var(--green); }
+    .bad { color: var(--red); }
     .muted { color: var(--muted); }
-    .toolbar { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-bottom: .75rem; }
+    .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 16px 0 10px; }
     .toolbar .spacer { flex: 1; }
-    .toolbar select { min-width: 190px; }
-    .table-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .table-card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 980px; }
-    th, td { padding: .7rem .8rem; text-align: left; font-size: .85rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    thead th { position: sticky; top: 0; background: #0a1322; color: var(--muted); font-weight: 600; z-index: 1; }
-    tbody tr:hover { background: rgba(59,130,246,.06); }
+    table { width: 100%; border-collapse: collapse; min-width: 960px; font-size: 13px; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #262626; white-space: nowrap; }
+    th { background: #0a0a0a; color: var(--muted); font-weight: normal; }
+    tbody tr:hover { background: #1f1f1f; }
     tbody tr:last-child td { border-bottom: none; }
-    .badge { display: inline-block; padding: .2rem .55rem; border-radius: 999px; font-size: .75rem; font-weight: 700; border: 1px solid transparent; }
-    .b-normal { color: var(--green); background: rgba(52,211,153,.12); border-color: rgba(52,211,153,.3); }
-    .b-anomaly { color: var(--red); background: rgba(248,113,113,.12); border-color: rgba(248,113,113,.3); }
-    .b-CRITICAL { color: var(--red); background: rgba(248,113,113,.12); border-color: rgba(248,113,113,.3); }
-    .b-HIGH { color: var(--orange); background: rgba(251,146,60,.12); border-color: rgba(251,146,60,.3); }
-    .b-MEDIUM { color: var(--yellow); background: rgba(250,204,21,.12); border-color: rgba(250,204,21,.3); }
-    .b-LOW { color: var(--green); background: rgba(52,211,153,.12); border-color: rgba(52,211,153,.3); }
-    .b-none { color: var(--muted); background: transparent; border-color: var(--border); }
-    .ok { color: var(--green); font-weight: 700; }
-    .bad { color: var(--red); font-weight: 700; }
-    .btn-sm { padding: .3rem .6rem; font-size: .75rem; background: transparent; color: var(--muted); border-color: var(--border); }
-    .btn-sm:hover { background: var(--panel-2); color: var(--text); }
-    .btn-anomaly { color: var(--orange); border-color: rgba(251,146,60,.4); }
-    .btn-anomaly:hover { background: rgba(251,146,60,.12); color: var(--orange); }
-    .btn-del { color: var(--red); border-color: rgba(248,113,113,.4); }
-    .btn-del:hover { background: rgba(248,113,113,.12); color: var(--red); }
-    .btn-danger { background: #dc2626; border-color: #dc2626; }
-    .btn-danger:hover { background: #b91c1c; }
-    .empty { padding: 2rem; text-align: center; color: var(--muted); font-size: .9rem; }
-    .rowcount { font-size: .8rem; color: var(--muted); }
-    footer { text-align: center; color: var(--muted); font-size: .78rem; margin-top: 1.5rem; }
-    footer a { color: #60a5fa; text-decoration: none; }
-    @media (max-width: 720px) {
-      .cards { grid-template-columns: 1fr; }
-      header h1 { font-size: 1.25rem; }
+    .tag { display: inline-block; background: var(--panel-2); border: 1px solid var(--border-2); border-radius: 4px; padding: 1px 7px; font-size: 12px; }
+    .empty { color: var(--muted); font-size: 13px; text-align: center; padding: 20px; }
+    @media (max-width: 640px) {
+      .stats { flex-direction: column; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <h1>SSH Log Anomali Tespit Sistemi</h1>
-        <p>PostgreSQL &middot; Random Forest &middot; gerçek zamanlı tahmin</p>
-      </div>
-      <span class="live">Sistem aktif</span>
-    </header>
+  <div class="container">
+    <div class="promptline">
+      <span class="user">root@ssh-analyzer</span><span class="path">:~$</span> ssh-anomaly --dashboard
+      <span class="cursor">_</span>
+    </div>
+    <h1>SSH Log Anomali Tespit Sistemi</h1>
 
-    <div class="cards">
-      <div class="card"><h3>Toplam Log</h3><p id="totalLogs">-</p></div>
-      <div class="card f1"><h3>Model F1 Skoru</h3><p id="f1Score">-</p></div>
-      <div class="card crit"><h3>Kritik Alarm</h3><p id="critCount">-</p></div>
+    <div class="stats">
+      <div class="card"><span class="label">Toplam Log</span><span class="value" id="totalLogs">-</span></div>
+      <div class="card"><span class="label">Model F1 Skoru</span><span class="value green" id="f1Score">-</span></div>
+      <div class="card"><span class="label">Kritik Alarm</span><span class="value red" id="critCount">-</span></div>
     </div>
 
     <div class="panel">
-      <h2>Yeni SSH Logu Tahmin Et</h2>
+      <div class="panel-title">
+        <span class="user">root@ssh-analyzer</span><span class="path">:~$</span> tahmin --raw
+      </div>
       <form id="logForm">
-        <textarea name="raw_log" id="rawLog" rows="3" placeholder="Jun 15 09:00:01 sunucu sshd[1234]: Failed password for invalid user root from 203.0.113.99 port 22 ssh2"></textarea>
+        <textarea id="rawLog" name="raw_log" rows="3" placeholder="Jun 15 09:00:01 sunucu sshd[1234]: Failed password for invalid user root from 203.0.113.99 port 22 ssh2"></textarea>
         <div class="form-actions">
-          <button type="submit" id="predictBtn">Tahmin Et</button>
+          <button type="submit" class="btn btn-primary" id="predictBtn">Tahmin Et</button>
         </div>
       </form>
-      <div id="result" class="result hidden"></div>
+      <div id="result" class="result" style="display:none;"></div>
     </div>
 
     <div class="toolbar">
@@ -134,10 +142,10 @@
         <option value="MEDIUM">MEDIUM</option>
         <option value="LOW">LOW</option>
       </select>
-      <span class="rowcount" id="rowcount"></span>
-      <div class="spacer"></div>
-      <button type="button" id="retrainBtn" onclick="runML()">Modeli Yeniden Eğit</button>
-      <button type="button" class="btn-danger" onclick="clearRealtime()">Testleri Temizle</button>
+      <button type="button" class="btn" id="retrainBtn" onclick="runML()">Modeli Yeniden Eğit</button>
+      <button type="button" class="btn btn-danger" onclick="clearRealtime()">Testleri Temizle</button>
+      <span class="spacer"></span>
+      <span class="muted" id="rowcount"></span>
     </div>
 
     <div class="table-card">
@@ -149,18 +157,11 @@
           <tbody id="testsBody"></tbody>
         </table>
       </div>
-      <div id="empty" class="empty" style="display:none;">Henüz test kaydı yok. Yukarıdan bir SSH logu yapıştırıp "Tahmin Et" deyin.</div>
+      <div id="empty" class="empty" style="display:none;">Henüz test kaydı yok.</div>
     </div>
-
-    <footer>Swagger: <a href="/apidocs" target="_blank">/apidocs</a> &middot; pgAdmin: <a href="http://localhost:5050" target="_blank">localhost:5050</a></footer>
   </div>
 
   <script>
-    function riskBadge(risk) {
-      if (!risk) return '<span class="badge b-none">-</span>';
-      return `<span class="badge b-${risk}">${risk}</span>`;
-    }
-
     async function loadStats() {
       try {
         const data = await (await fetch('/api/stats')).json();
@@ -180,70 +181,70 @@
       if (filter === 'anomaly') {
         url += '&only_anomalies=true';
       } else if (filter) {
-        url += `&risk_level=${filter}`;
+        url += '&risk_level=' + filter;
       }
       const rows = await (await fetch(url)).json();
       document.getElementById('rowcount').textContent = rows.length + ' kayıt';
       const body = document.getElementById('testsBody');
       const empty = document.getElementById('empty');
-      if (!rows.length) {
+      if (rows.length === 0) {
         body.innerHTML = '';
         empty.style.display = 'block';
         return;
       }
       empty.style.display = 'none';
       body.innerHTML = rows.map(r => {
-        const isAnomaly = r.model_prediction === 'anomaly';
+        const anomaly = r.model_prediction === 'anomaly';
         const prob = r.anomaly_probability == null ? '-' : (r.anomaly_probability * 100).toFixed(1) + '%';
+        const risk = r.risk_level || '-';
         let control = '<span class="muted">-</span>';
         if (r.label) {
-          const agree = (r.label === 'brute_force') === isAnomaly;
-          control = agree ? '<span class="ok">Doğru</span>' : '<span class="bad">Hatalı</span>';
+          control = ((r.label === 'brute_force') === anomaly)
+            ? '<span class="ok">Doğru</span>'
+            : '<span class="bad">Hatalı</span>';
         }
         return `
-        <tr>
-          <td>${r.log_id}</td>
-          <td>${new Date(r.timestamp).toLocaleString('tr-TR')}</td>
-          <td>${r.source_ip}</td>
-          <td>${r.username}</td>
-          <td>${r.event_type}</td>
-          <td><span class="badge ${isAnomaly ? 'b-anomaly' : 'b-normal'}">${isAnomaly ? 'ANOMALİ' : 'NORMAL'}</span></td>
-          <td>${prob}</td>
-          <td>${riskBadge(r.risk_level)}</td>
-          <td>${control}</td>
-          <td>
-            <button class="btn-sm" onclick="labelLog(${r.log_id}, 'normal')">Normal</button>
-            <button class="btn-sm btn-anomaly" onclick="labelLog(${r.log_id}, 'brute_force')">Anomali</button>
-            <button class="btn-sm btn-del" onclick="deleteLog(${r.log_id})">Sil</button>
-          </td>
-        </tr>`;
+          <tr>
+            <td>${r.log_id}</td>
+            <td>${new Date(r.timestamp).toLocaleString('tr-TR')}</td>
+            <td>${r.source_ip}</td>
+            <td>${r.username}</td>
+            <td>${r.event_type}</td>
+            <td><span class="tag ${anomaly ? 'anomaly-text' : 'normal-text'}">${anomaly ? 'ANOMALİ' : 'NORMAL'}</span></td>
+            <td>${prob}</td>
+            <td class="risk-${risk}">${risk}</td>
+            <td>${control}</td>
+            <td>
+              <button class="btn btn-sm" onclick="labelLog(${r.log_id}, 'normal')">Normal</button>
+              <button class="btn btn-sm" onclick="labelLog(${r.log_id}, 'brute_force')">Anomali</button>
+              <button class="btn btn-sm red" onclick="deleteLog(${r.log_id})">Sil</button>
+            </td>
+          </tr>`;
       }).join('');
     }
 
     function showResult(data, isError) {
       const box = document.getElementById('result');
-      box.classList.remove('hidden');
+      box.style.display = 'block';
       if (isError) {
         box.className = 'result error';
-        box.innerHTML = `<div class="result-top"><span class="pred">Hata</span></div><span class="muted">${data.error}</span>`;
+        box.innerHTML = '<span class="muted">&gt; hata:</span> ' + data.error;
         return;
       }
       if (data.results) {
         const anomalies = data.results.filter(r => r.prediction === 'anomaly').length;
-        box.className = 'result ' + (anomalies > 0 ? 'anomaly' : 'normal');
-        box.innerHTML = `<div class="result-top"><span class="pred">${data.processed} log işlendi</span></div><span>${anomalies} anomali tespit edildi</span>`;
+        box.className = 'result';
+        box.innerHTML = '<span class="muted">&gt;</span> ' + data.processed + ' log işlendi, ' +
+          anomalies + ' anomali tespit edildi.';
         return;
       }
-      const isAnomaly = data.prediction === 'anomaly';
-      const pct = data.anomaly_probability * 100;
-      box.className = 'result ' + (isAnomaly ? 'anomaly' : 'normal');
-      box.innerHTML = `
-        <div class="result-top">
-          <span class="pred">${isAnomaly ? 'ANOMALİ' : 'NORMAL'}</span>
-          ${riskBadge(data.risk_level)}
-        </div>
-        <div class="prob-track"><div class="prob-fill" style="width:${pct}%"></div></div>
-        <span class="muted">Anomali olasılığı: ${pct.toFixed(2)}% · Risk: ${data.risk_level}</span>`;
+      const anomaly = data.prediction === 'anomaly';
+      box.className = 'result ' + (anomaly ? 'anomaly' : 'normal');
+      box.innerHTML =
+        '<div><span class="muted">&gt; tahmin:</span> <span class="' + (anomaly ? 'anomaly-text' : 'normal-text') + '">' +
+        (anomaly ? 'ANOMALİ' : 'NORMAL') + '</span></div>' +
+        '<div><span class="muted">&gt; anomali olasılığı:</span> ' + (data.anomaly_probability * 100).toFixed(2) + '%</div>' +
+        '<div><span class="muted">&gt; risk seviyesi:</span> <span class="risk-' + data.risk_level + '">' + data.risk_level + '</span></div>';
     }
 
     document.getElementById('logForm').addEventListener('submit', async (event) => {
@@ -294,10 +295,10 @@
 
     async function labelLog(logId, label) {
       try {
-        await fetch(`/api/logs/${logId}/label`, {
+        await fetch('/api/logs/' + logId + '/label', {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ label }),
+          body: JSON.stringify({ label: label }),
         });
         loadStats();
         loadTests();
@@ -308,7 +309,7 @@
 
     async function deleteLog(logId) {
       try {
-        await fetch(`/api/logs/${logId}`, { method: 'DELETE' });
+        await fetch('/api/logs/' + logId, { method: 'DELETE' });
         loadStats();
         loadTests();
       } catch (err) {
