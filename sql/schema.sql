@@ -7,11 +7,16 @@ CREATE TABLE IF NOT EXISTS ssh_logs (
     status VARCHAR(128) NOT NULL,
     label VARCHAR(64),
     detail TEXT,
+    is_realtime BOOLEAN NOT NULL DEFAULT FALSE,
+    model_prediction VARCHAR(32),
+    anomaly_probability NUMERIC(5,4),
+    risk_level VARCHAR(16),
     ingested_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE INDEX IF NOT EXISTS idx_ssh_logs_source_ip_timestamp ON ssh_logs (source_ip, timestamp);
 CREATE INDEX IF NOT EXISTS idx_ssh_logs_username_timestamp ON ssh_logs (username, timestamp);
+CREATE INDEX IF NOT EXISTS idx_ssh_logs_is_realtime ON ssh_logs (is_realtime);
 
 CREATE TABLE IF NOT EXISTS ml_model_runs (
     run_id SERIAL PRIMARY KEY,

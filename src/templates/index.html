@@ -28,6 +28,11 @@
     button:disabled { opacity: .6; cursor: not-allowed; }
     .del { padding: .3rem .6rem; font-size: .8rem; background: #dc2626; border-color: #dc2626; }
     .del:hover { background: #b91c1c; }
+    .small { padding: .25rem .5rem; font-size: .75rem; margin-right: .25rem; }
+    .warn { background: #d97706; border-color: #d97706; }
+    .warn:hover { background: #b45309; }
+    .ok { color: #4ade80; font-weight: 700; }
+    .bad { color: #f87171; font-weight: 700; }
     .bar { display: flex; gap: .75rem; margin-bottom: 1rem; align-items: center; }
     .bar select { padding: .55rem .7rem; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; }
     table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; }
@@ -82,7 +87,7 @@
 
   <table>
     <thead>
-      <tr><th>ID</th><th>Zaman</th><th>Kaynak IP</th><th>Kullanıcı</th><th>Olay</th><th>Sonuç</th><th>Olasılık</th><th>Risk</th><th></th></tr>
+      <tr><th>ID</th><th>Zaman</th><th>Kaynak IP</th><th>Kullanıcı</th><th>Olay</th><th>Tahmin</th><th>Olasılık</th><th>Risk</th><th>Sonuç Kontrolü</th><th>İşlem</th></tr>
     </thead>
     <tbody id="testsBody"></tbody>
   </table>
@@ -111,8 +116,13 @@
       }
       const rows = await (await fetch(url)).json();
       document.getElementById('testsBody').innerHTML = rows.map(r => {
-        const isAnomaly = r.predicted_label === 'anomaly';
+        const isAnomaly = r.model_prediction === 'anomaly';
         const prob = r.anomaly_probability == null ? '-' : (r.anomaly_probability * 100).toFixed(1) + '%';
+        let control = '-';
+        if (r.label) {
+          const agree = (r.label === 'brute_force') === isAnomaly;
+          control = agree ? '<span class="ok">Doğru</span>' : '<span class="bad">Hatalı</span>';
+        }
         return `
         <tr>
           <td>${r.log_id}</td>
@@ -123,7 +133,12 @@
           <td class="${isAnomaly ? r.risk_level : 'LOW'}">${isAnomaly ? 'ANOMALİ' : 'NORMAL'}</td>
           <td>${prob}</td>
           <td class="${r.risk_level}">${r.risk_level}</td>
-          <td><button class="del" onclick="deleteLog(${r.log_id})">Sil</button></td>
+          <td>${control}</td>
+          <td>
+            <button class="small" onclick="labelLog(${r.log_id}, 'normal')">Normal</button>
+            <button class="small warn" onclick="labelLog(${r.log_id}, 'brute_force')">Anomali</button>
+            <button class="del" onclick="deleteLog(${r.log_id})">Sil</button>
+          </td>
         </tr>`;
       }).join('');
     }
@@ -195,6 +210,20 @@
       } finally {
         btn.disabled = false;
         btn.textContent = 'Modeli Yeniden Eğit';
+      }
+    }
+
+    async function labelLog(logId, label) {
+      try {
+        await fetch(`/api/logs/${logId}/label`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ label }),
+        });
+        loadStats();
+        loadTests();
+      } catch (err) {
+        console.error(err);
       }
     }
 

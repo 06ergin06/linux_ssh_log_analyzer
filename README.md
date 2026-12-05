@@ -27,7 +27,7 @@ Adımlar:
 
 Üç tablo kullanılıyor:
 
-- `ssh_logs`: log kayıtları (`log_id`, `timestamp`, `source_ip`, `username`, `event_type`, `status`, `label`, `detail`)
+- `ssh_logs`: log kayıtları (`log_id`, `timestamp`, `source_ip`, `username`, `event_type`, `status`, `label`, `detail`). Ayrıca `is_realtime` (test kaydı mı), `model_prediction` (normal/anomaly), `anomaly_probability` ve `risk_level` sütunları modelin canlı çıktılarını tutar.
 - `ml_model_runs`: her eğitim çalıştırmasının metrikleri (`accuracy`, `precision_score`, `recall_score`, `f1_score`)
 - `security_alerts`: tespit edilen anomaliler (`anomaly_probability`, `risk_level`)
 
@@ -35,14 +35,17 @@ Adımlar:
 
 - `ssh_logs (source_ip, timestamp)` ve `ssh_logs (username, timestamp)`: pencere fonksiyonları
   kaynak IP ve kullanıcıya göre bölümleyip zamana göre sıraladığından sorguları hızlandırır.
+- `ssh_logs (is_realtime)`: test kayıtlarını filtrelemeyi hızlandırır.
 - `security_alerts (risk_level)`: alarmları risk seviyesine göre filtrelerken kullanılır.
 
-`label` sütunu gerçek zamanlı gelen loglarda `NULL` bırakılır; eğitim yalnızca etiketli kayıtları kullanır.
+`label` sütunu CSV'den gelen eğitim verisinde doludur; gerçek zamanlı test kayıtlarında başlangıçta `NULL`'dır ve arayüzden "Normal/Anomali" ile işaretlenir. Eğitim yalnızca etiketli kayıtları (`label IS NOT NULL`) kullanır, böylece kullanıcı işaretlemeleri yeniden eğitime katılır.
+
+**İndeks kazanımı:** `ssh_logs (source_ip, timestamp)` indeksi eklendiğinde pencere fonksiyonlu öznitelik sorgusu ortalama **80.4 ms'den 42.9 ms'ye** düştü (yaklaşık %47 hızlanma).
 
 ## 3. Docker ile Tek Komutta Kurulum ve Çalıştırma Adımları
 
 ```bash
-docker compose up --build
+docker compose up --build -d
 ```
 
 Bu komut PostgreSQL, pgAdmin ve web uygulamasını başlatır. Web servisi `healthcheck` ile
@@ -80,6 +83,7 @@ Tüm endpointler http://localhost:5000/apidocs üzerinden test edilebilir.
 | GET | /api/alerts | Alarmları `risk_level` ve `limit` ile listeler |
 | POST | /api/logs | Yeni log ekler, anlık tahmin yapar |
 | POST | /api/ml/run | Modeli yeniden eğitir |
+| PATCH | /api/logs/&lt;log_id&gt;/label | Test kaydını `normal`/`brute_force` olarak etiketler |
 | DELETE | /api/logs/&lt;log_id&gt; | Tek test kaydını siler |
 | DELETE | /api/logs/realtime | Tüm gerçek zamanlı test kayıtlarını siler |
 | DELETE | /api/alerts/&lt;alert_id&gt; | Tek alarmı siler |

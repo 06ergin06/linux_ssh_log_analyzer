@@ -231,23 +231,20 @@ def get_tests():
     limit = min(int(request.args.get("limit", 100)), 200)
 
     query = """
-        SELECT l.log_id, l.timestamp, HOST(l.source_ip) AS source_ip,
-               l.username, l.event_type, l.status,
-               COALESCE(a.predicted_label, 'normal') AS predicted_label,
-               a.anomaly_probability::float AS anomaly_probability,
-               COALESCE(a.risk_level, 'LOW') AS risk_level
-        FROM ssh_logs l
-        LEFT JOIN security_alerts a ON a.log_id = l.log_id
-        WHERE l.label IS NULL
+        SELECT log_id, timestamp, HOST(source_ip) AS source_ip,
+               username, event_type, status, model_prediction,
+               anomaly_probability::float AS anomaly_probability, risk_level, label
+        FROM ssh_logs
+        WHERE is_realtime = TRUE
     """
     params = []
     if only_anomalies:
-        query += " AND a.alert_id IS NOT NULL"
+        query += " AND model_prediction = 'anomaly'"
     if risk_level:
-        query += " AND COALESCE(a.risk_level, 'LOW') = %s"
+        query += " AND risk_level = %s"
         params.append(risk_level.upper())
 
-    query += " ORDER BY l.log_id DESC LIMIT %s;"
+    query += " ORDER BY log_id DESC LIMIT %s;"
     params.append(limit)
 
     with get_conn() as conn, conn.cursor() as cur:
@@ -308,8 +305,8 @@ def add_log():
         with get_conn() as conn, conn.cursor() as cur:
             cur.execute(
                 """
-                INSERT INTO ssh_logs (timestamp, source_ip, username, event_type, status, label, detail)
-                VALUES (COALESCE(%s, NOW()), %s::inet, %s, %s, %s, NULL, %s)
+                INSERT INTO ssh_logs (timestamp, source_ip, username, event_type, status, detail, is_realtime)
+                VALUES (COALESCE(%s, NOW()), %s::inet, %s, %s, %s, %s, TRUE)
                 RETURNING log_id;
                 """,
                 (
@@ -331,8 +328,21 @@ def add_log():
 
         result["log_id"] = new_id
 
-        if result["prediction"] == "anomaly":
-            with get_conn() as conn, conn.cursor() as cur:
+        with get_conn() as conn, conn.cursor() as cur:
+            cur.execute(
+                """
+                UPDATE ssh_logs
+                SET model_prediction = %s, anomaly_probability = %s, risk_level = %s
+                WHERE log_id = %s;
+                """,
+                (
+                    result["prediction"],
+                    result["anomaly_probability"],
+                    result["risk_level"],
+                    new_id,
+                ),
+            )
+            if result["prediction"] == "anomaly":
                 cur.execute(
                     "SELECT run_id FROM ml_model_runs ORDER BY run_id DESC LIMIT 1;"
                 )
@@ -352,7 +362,7 @@ def add_log():
                             result["risk_level"],
                         ),
                     )
-                    conn.commit()
+            conn.commit()
 
         results.append(result)
 
@@ -409,7 +419,7 @@ def delete_alert(alert_id):
 
         cur.execute("DELETE FROM security_alerts WHERE alert_id = %s;", (alert_id,))
         cur.execute(
-            "DELETE FROM ssh_logs WHERE log_id = %s AND label IS NULL;",
+            "DELETE FROM ssh_logs WHERE log_id = %s AND is_realtime = TRUE;",
             (row["log_id"],),
         )
         conn.commit()
@@ -434,7 +444,7 @@ def delete_log(log_id):
     """
     with get_conn() as conn, conn.cursor() as cur:
         cur.execute(
-            "DELETE FROM ssh_logs WHERE log_id = %s AND label IS NULL;",
+            "DELETE FROM ssh_logs WHERE log_id = %s AND is_realtime = TRUE;",
             (log_id,),
         )
         deleted = cur.rowcount
@@ -454,11 +464,88 @@ def delete_realtime_logs():
         description: Gerçek zamanlı test logları ve alarmları silindi
     """
     with get_conn() as conn, conn.cursor() as cur:
-        cur.execute("DELETE FROM ssh_logs WHERE label IS NULL;")
+        cur.execute("DELETE FROM ssh_logs WHERE is_realtime = TRUE;")
         logs_removed = cur.rowcount
         conn.commit()
 
     return jsonify({"status": "deleted", "logs_removed": logs_removed})
+
+
+@app.route("/api/logs/<int:log_id>/label", methods=["PATCH"])
+def label_log(log_id):
+    """
+    ---
+    parameters:
+      - name: log_id
+        in: path
+        type: integer
+        required: true
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+          required: [label]
+          properties:
+            label: {type: string, enum: [normal, brute_force], example: "brute_force"}
+    responses:
+      200:
+        description: Etiket güncellendi
+      400:
+        description: Geçersiz label
+      404:
+        description: Kayıt bulunamadı
+    """
+    data = request.get_json(silent=True) or {}
+    new_label = data.get("label")
+    if new_label not in ("normal", "brute_force"):
+        return jsonify({"error": "label 'normal' veya 'brute_force' olmalı"}), 400
+
+    with get_conn() as conn, conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT anomaly_probability, risk_level FROM ssh_logs
+            WHERE log_id = %s AND is_realtime = TRUE;
+            """,
+            (log_id,),
+        )
+        row = cur.fetchone()
+        if row is None:
+            return jsonify({"error": "Kayıt bulunamadı"}), 404
+
+        cur.execute(
+            "UPDATE ssh_logs SET label = %s WHERE log_id = %s;", (new_label, log_id)
+        )
+
+        if new_label == "brute_force":
+            cur.execute(
+                "SELECT run_id FROM ml_model_runs ORDER BY run_id DESC LIMIT 1;"
+            )
+            run = cur.fetchone()
+            if run:
+                probability = (
+                    row["anomaly_probability"]
+                    if row["anomaly_probability"] is not None
+                    else 0.5
+                )
+                risk = row["risk_level"] or "MEDIUM"
+                if risk == "LOW":
+                    risk = "MEDIUM"
+                cur.execute(
+                    """
+                    INSERT INTO security_alerts
+                        (log_id, run_id, predicted_label, anomaly_probability, risk_level)
+                    VALUES (%s, %s, 'anomaly', %s, %s)
+                    ON CONFLICT (log_id, run_id) DO NOTHING;
+                    """,
+                    (log_id, run["run_id"], probability, risk),
+                )
+        else:
+            cur.execute("DELETE FROM security_alerts WHERE log_id = %s;", (log_id,))
+
+        conn.commit()
+
+    return jsonify({"status": "updated", "log_id": log_id, "label": new_label})
 
 
 if __name__ == "__main__":

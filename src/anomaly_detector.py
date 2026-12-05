@@ -29,6 +29,7 @@ NUMERIC_FEATURES = [
     "user_events_5m",
 ]
 FEATURE_COLUMNS = NUMERIC_FEATURES
+BURST_USER_EVENTS = 2
 
 FEATURE_EXPR = """
     CASE WHEN status ILIKE '%fail%' OR event_type ILIKE '%fail%' THEN 1 ELSE 0 END AS is_failed,
@@ -86,6 +87,12 @@ def classify_risk(probability):
     return "LOW"
 
 
+def make_prediction(probability, user_events_5m):
+    if probability >= 0.5 or user_events_5m > BURST_USER_EVENTS:
+        return "anomaly"
+    return "normal"
+
+
 def build_model():
     return Pipeline(
         steps=[
@@ -93,8 +100,9 @@ def build_model():
             (
                 "classifier",
                 RandomForestClassifier(
-                    n_estimators=150,
-                    max_depth=14,
+                    n_estimators=100,
+                    max_depth=6,
+                    min_samples_leaf=20,
                     class_weight="balanced",
                     random_state=42,
                     n_jobs=-1,
@@ -123,7 +131,9 @@ def train_and_save():
 
     model = build_model()
     model.fit(X_train, y_train)
-    y_pred = model.predict(X_test)
+    probability = model.predict_proba(X_test)[:, 1]
+    user_events = X_test["user_events_5m"].to_numpy()
+    y_pred = ((probability >= 0.5) | (user_events > BURST_USER_EVENTS)).astype(int)
 
     metrics = {
         "accuracy": float(accuracy_score(y_test, y_pred)),
@@ -178,12 +188,16 @@ def predict_log(log_id):
     model = load_model()
     sample = pd.DataFrame([row], columns=columns)
     probability = float(model.predict_proba(sample[FEATURE_COLUMNS])[:, 1][0])
-    prediction = "anomaly" if probability >= 0.5 else "normal"
+    user_events_5m = float(sample["user_events_5m"].iloc[0])
+    prediction = make_prediction(probability, user_events_5m)
+    risk_level = classify_risk(probability)
+    if prediction == "anomaly" and risk_level == "LOW":
+        risk_level = "MEDIUM"
 
     return {
         "prediction": prediction,
         "anomaly_probability": round(probability, 4),
-        "risk_level": classify_risk(probability),
+        "risk_level": risk_level,
     }
 
 
