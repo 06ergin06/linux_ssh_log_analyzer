@@ -29,7 +29,7 @@ NUMERIC_FEATURES = [
     "user_events_5m",
     "detail_length",
 ]
-CATEGORICAL_FEATURES = ["event_type", "status"]
+CATEGORICAL_FEATURES = ["event_type"]
 FEATURE_COLUMNS = NUMERIC_FEATURES + CATEGORICAL_FEATURES
 
 FEATURE_EXPR = """

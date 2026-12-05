@@ -28,6 +28,8 @@
     button { padding: .6rem 1rem; border-radius: 6px; border: 1px solid #2563eb; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
     button:hover { background: #1d4ed8; }
     button:disabled { opacity: .6; cursor: not-allowed; }
+    .del { padding: .3rem .6rem; font-size: .8rem; background: #dc2626; border-color: #dc2626; }
+    .del:hover { background: #b91c1c; }
     .bar { display: flex; gap: .75rem; margin-bottom: 1rem; align-items: center; }
     .bar select { padding: .55rem .7rem; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; }
     table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; }
@@ -94,11 +96,12 @@
       <option value="LOW">LOW</option>
     </select>
     <button type="button" id="retrainBtn" onclick="runML()">Modeli Yeniden Eğit</button>
+    <button type="button" class="del" onclick="clearRealtime()">Testleri Temizle</button>
   </div>
 
   <table>
     <thead>
-      <tr><th>ID</th><th>Zaman</th><th>Kaynak IP</th><th>Kullanıcı</th><th>Olay</th><th>Olasılık</th><th>Risk</th></tr>
+      <tr><th>ID</th><th>Zaman</th><th>Kaynak IP</th><th>Kullanıcı</th><th>Olay</th><th>Olasılık</th><th>Risk</th><th></th></tr>
     </thead>
     <tbody id="alertsBody"></tbody>
   </table>
@@ -130,6 +133,7 @@
           <td>${r.event_type}</td>
           <td>${(r.anomaly_probability * 100).toFixed(1)}%</td>
           <td class="${r.risk_level}">${r.risk_level}</td>
+          <td><button class="del" onclick="deleteAlert(${r.alert_id})">Sil</button></td>
         </tr>`).join('');
     }
 
@@ -139,6 +143,14 @@
       if (isError) {
         box.className = 'result error';
         box.innerHTML = `<span class="pred">Hata</span><span>${data.error}</span>`;
+        return;
+      }
+      if (data.results) {
+        const anomalies = data.results.filter(r => r.prediction === 'anomaly').length;
+        box.className = 'result ' + (anomalies > 0 ? 'anomaly' : 'normal');
+        box.innerHTML = `
+          <span class="pred">${data.processed} log işlendi</span>
+          <span>${anomalies} anomali tespit edildi</span>`;
         return;
       }
       const isAnomaly = data.prediction === 'anomaly';
@@ -196,6 +208,26 @@
       } finally {
         btn.disabled = false;
         btn.textContent = 'Modeli Yeniden Eğit';
+      }
+    }
+
+    async function deleteAlert(alertId) {
+      try {
+        await fetch(`/api/alerts/${alertId}`, { method: 'DELETE' });
+        loadStats();
+        loadAlerts();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function clearRealtime() {
+      try {
+        await fetch('/api/logs/realtime', { method: 'DELETE' });
+        loadStats();
+        loadAlerts();
+      } catch (err) {
+        console.error(err);
       }
     }
 

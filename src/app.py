@@ -1,6 +1,6 @@
 import os
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 
 from flasgger import Swagger
 from flask import Flask, jsonify, render_template, request
@@ -27,11 +27,26 @@ def get_conn():
     return psycopg.connect(DB_DSN, row_factory=dict_row)
 
 
+SSH_EVENT_KEYWORDS = (
+    "Failed password",
+    "Accepted password",
+    "Accepted publickey",
+    "Invalid user",
+    "Connection closed",
+)
+
+
 def extract_timestamp(line):
-    iso = re.match(r"^(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2})", line)
+    iso = re.match(
+        r"^(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:?\d{2})?)",
+        line,
+    )
     if iso:
         try:
-            return datetime.fromisoformat(iso.group(1))
+            ts = datetime.fromisoformat(
+                iso.group(1).replace("Z", "+00:00").replace("z", "+00:00")
+            )
+            return ts.astimezone(timezone.utc).replace(tzinfo=None)
         except ValueError:
             return None
     syslog = re.match(r"^(\w{3}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2})", line)
@@ -44,14 +59,13 @@ def extract_timestamp(line):
     return None
 
 
-def parse_raw_log(raw_log):
-    line = raw_log.strip()
+def parse_single_log(line):
     source_ip = "127.0.0.1"
     username = "unknown"
     event_type = "SSH event"
     status = "auth_fail"
 
-    ip_match = re.search(r"from (\S+)", line)
+    ip_match = re.search(r"from\s+([0-9a-fA-F:.]+)", line)
     if ip_match:
         source_ip = ip_match.group(1)
 
@@ -83,6 +97,20 @@ def parse_raw_log(raw_log):
         "status": status,
         "detail": line,
     }
+
+
+def parse_raw_log(raw_log):
+    lines = [line.strip() for line in raw_log.splitlines() if line.strip()]
+    event_lines = [
+        line
+        for line in lines
+        if "pam_unix" not in line
+        and "pam_faillock" not in line
+        and any(keyword in line for keyword in SSH_EVENT_KEYWORDS)
+    ]
+    if not event_lines:
+        event_lines = [raw_log.strip()]
+    return [parse_single_log(line) for line in event_lines]
 
 
 @app.route("/")
@@ -203,80 +231,81 @@ def add_log():
     data = request.get_json(silent=True) or {}
 
     if data.get("raw_log"):
-        parsed = parse_raw_log(data["raw_log"])
+        parsed_list = parse_raw_log(data["raw_log"])
     else:
-        parsed = {
-            "timestamp": data.get("timestamp"),
-            "source_ip": data.get("source_ip"),
-            "username": data.get("username"),
-            "event_type": data.get("event_type"),
-            "status": data.get("status"),
-            "detail": data.get("detail"),
-        }
+        parsed_list = [
+            {
+                "timestamp": data.get("timestamp"),
+                "source_ip": data.get("source_ip"),
+                "username": data.get("username"),
+                "event_type": data.get("event_type"),
+                "status": data.get("status"),
+                "detail": data.get("detail"),
+            }
+        ]
 
     required = ["source_ip", "username", "event_type", "status"]
-    missing = [field for field in required if not parsed.get(field)]
-    if missing:
-        return jsonify({"error": f"Eksik alanlar: {', '.join(missing)}"}), 400
+    for parsed in parsed_list:
+        missing = [field for field in required if not parsed.get(field)]
+        if missing:
+            return jsonify({"error": f"Eksik alanlar: {', '.join(missing)}"}), 400
 
-    with get_conn() as conn, conn.cursor() as cur:
-        cur.execute(
-            """
-            INSERT INTO ssh_logs (timestamp, source_ip, username, event_type, status, label, detail)
-            VALUES (COALESCE(%s, NOW()), %s::inet, %s, %s, %s, NULL, %s)
-            RETURNING log_id;
-            """,
-            (
-                parsed.get("timestamp"),
-                parsed["source_ip"],
-                parsed["username"],
-                parsed["event_type"],
-                parsed["status"],
-                parsed.get("detail"),
-            ),
-        )
-        new_id = cur.fetchone()["log_id"]
-        conn.commit()
-
-    try:
-        result = anomaly_detector.predict_log(new_id)
-    except FileNotFoundError as exc:
-        return jsonify({"error": str(exc)}), 400
-
-    if result["prediction"] == "anomaly":
+    results = []
+    for parsed in parsed_list:
         with get_conn() as conn, conn.cursor() as cur:
             cur.execute(
-                "SELECT run_id FROM ml_model_runs ORDER BY run_id DESC LIMIT 1;"
+                """
+                INSERT INTO ssh_logs (timestamp, source_ip, username, event_type, status, label, detail)
+                VALUES (COALESCE(%s, NOW()), %s::inet, %s, %s, %s, NULL, %s)
+                RETURNING log_id;
+                """,
+                (
+                    parsed.get("timestamp"),
+                    parsed["source_ip"],
+                    parsed["username"],
+                    parsed["event_type"],
+                    parsed["status"],
+                    parsed.get("detail"),
+                ),
             )
-            run = cur.fetchone()
-            if run:
-                cur.execute(
-                    """
-                    INSERT INTO security_alerts
-                        (log_id, run_id, predicted_label, anomaly_probability, risk_level)
-                    VALUES (%s, %s, %s, %s, %s);
-                    """,
-                    (
-                        new_id,
-                        run["run_id"],
-                        result["prediction"],
-                        result["anomaly_probability"],
-                        result["risk_level"],
-                    ),
-                )
-                conn.commit()
+            new_id = cur.fetchone()["log_id"]
+            conn.commit()
 
-    return (
-        jsonify(
-            {
-                "log_id": new_id,
-                "prediction": result["prediction"],
-                "anomaly_probability": result["anomaly_probability"],
-                "risk_level": result["risk_level"],
-            }
-        ),
-        201,
-    )
+        try:
+            result = anomaly_detector.predict_log(new_id)
+        except FileNotFoundError as exc:
+            return jsonify({"error": str(exc)}), 400
+
+        result["log_id"] = new_id
+
+        if result["prediction"] == "anomaly":
+            with get_conn() as conn, conn.cursor() as cur:
+                cur.execute(
+                    "SELECT run_id FROM ml_model_runs ORDER BY run_id DESC LIMIT 1;"
+                )
+                run = cur.fetchone()
+                if run:
+                    cur.execute(
+                        """
+                        INSERT INTO security_alerts
+                            (log_id, run_id, predicted_label, anomaly_probability, risk_level)
+                        VALUES (%s, %s, %s, %s, %s);
+                        """,
+                        (
+                            new_id,
+                            run["run_id"],
+                            result["prediction"],
+                            result["anomaly_probability"],
+                            result["risk_level"],
+                        ),
+                    )
+                    conn.commit()
+
+        results.append(result)
+
+    if len(results) == 1:
+        return jsonify(results[0]), 201
+    return jsonify({"processed": len(results), "results": results}), 201
 
 
 @app.route("/api/ml/run", methods=["POST"])
@@ -300,6 +329,55 @@ def trigger_ml():
             },
         }
     )
+
+
+@app.route("/api/alerts/<int:alert_id>", methods=["DELETE"])
+def delete_alert(alert_id):
+    """
+    ---
+    parameters:
+      - name: alert_id
+        in: path
+        type: integer
+        required: true
+    responses:
+      200:
+        description: Alarm silindi
+      404:
+        description: Alarm bulunamadı
+    """
+    with get_conn() as conn, conn.cursor() as cur:
+        cur.execute(
+            "SELECT log_id FROM security_alerts WHERE alert_id = %s;", (alert_id,)
+        )
+        row = cur.fetchone()
+        if row is None:
+            return jsonify({"error": "Alarm bulunamadı"}), 404
+
+        cur.execute("DELETE FROM security_alerts WHERE alert_id = %s;", (alert_id,))
+        cur.execute(
+            "DELETE FROM ssh_logs WHERE log_id = %s AND label IS NULL;",
+            (row["log_id"],),
+        )
+        conn.commit()
+
+    return jsonify({"status": "deleted", "alert_id": alert_id})
+
+
+@app.route("/api/logs/realtime", methods=["DELETE"])
+def delete_realtime_logs():
+    """
+    ---
+    responses:
+      200:
+        description: Gerçek zamanlı test logları ve alarmları silindi
+    """
+    with get_conn() as conn, conn.cursor() as cur:
+        cur.execute("DELETE FROM ssh_logs WHERE label IS NULL;")
+        logs_removed = cur.rowcount
+        conn.commit()
+
+    return jsonify({"status": "deleted", "logs_removed": logs_removed})
 
 
 if __name__ == "__main__":
