@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSH Anomali Tespit Paneli</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+    h2 { font-size: 1.05rem; color: #cbd5e1; margin: 0 0 1rem; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+    .card { background: #1e293b; padding: 1rem 1.2rem; border-radius: 10px; border: 1px solid #334155; }
+    .card h3 { margin: 0 0 .5rem; font-size: .8rem; color: #94a3b8; font-weight: 600; }
+    .card p { margin: 0; font-size: 1.6rem; font-weight: 700; }
+    .panel { background: #1e293b; padding: 1.2rem; border-radius: 10px; border: 1px solid #334155; margin-bottom: 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; margin-bottom: .75rem; }
+    label { display: flex; flex-direction: column; gap: .3rem; font-size: .8rem; color: #94a3b8; }
+    input, select { padding: .55rem .7rem; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-size: .9rem; }
+    button { padding: .6rem 1rem; border-radius: 6px; border: 1px solid #2563eb; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .bar { display: flex; gap: .75rem; margin-bottom: 1rem; align-items: center; }
+    .bar select { padding: .55rem .7rem; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; }
+    table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; }
+    th, td { padding: .65rem .8rem; text-align: left; border-bottom: 1px solid #334155; font-size: .9rem; }
+    th { background: #020617; color: #94a3b8; }
+    .CRITICAL { color: #f87171; font-weight: 700; }
+    .HIGH { color: #fb923c; font-weight: 700; }
+    .MEDIUM { color: #facc15; font-weight: 700; }
+    .LOW { color: #4ade80; font-weight: 700; }
+    .result { margin-top: 1rem; padding: 1rem; border-radius: 8px; display: flex; flex-direction: column; gap: .35rem; }
+    .result.hidden { display: none; }
+    .result.anomaly { background: #7f1d1d; border: 1px solid #ef4444; }
+    .result.normal { background: #14532d; border: 1px solid #22c55e; }
+    .result.error { background: #3f3f46; border: 1px solid #a1a1aa; }
+    .result .pred { font-size: 1.2rem; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <h1>SSH Log Anomali Tespit Sistemi</h1>
+
+  <div class="cards">
+    <div class="card"><h3>Toplam Log</h3><p id="totalLogs">-</p></div>
+    <div class="card"><h3>Model F1 Skoru</h3><p id="f1Score">-</p></div>
+    <div class="card"><h3>Kritik Alarm</h3><p id="critCount">-</p></div>
+  </div>
+
+  <div class="panel">
+    <h2>Yeni SSH Logu Tahmin Et</h2>
+    <form id="logForm">
+      <div class="grid">
+        <label>Kaynak IP
+          <input name="source_ip" placeholder="203.0.113.99" value="203.0.113.99" required>
+        </label>
+        <label>Kullanıcı
+          <input name="username" placeholder="root" value="root" required>
+        </label>
+        <label>Olay Türü
+          <input name="event_type" placeholder="Failed password" value="Failed password" required>
+        </label>
+        <label>Durum
+          <input name="status" placeholder="auth_fail" value="auth_fail" required>
+        </label>
+      </div>
+      <label>Detay
+        <input name="detail" placeholder="Invalid user root">
+      </label>
+      <div style="margin-top: .75rem;">
+        <button type="submit" id="predictBtn">Tahmin Et</button>
+      </div>
+    </form>
+    <div id="result" class="result hidden"></div>
+  </div>
+
+  <div class="bar">
+    <select id="riskFilter" onchange="loadAlerts()">
+      <option value="">Tüm Risk Seviyeleri</option>
+      <option value="CRITICAL">CRITICAL</option>
+      <option value="HIGH">HIGH</option>
+      <option value="MEDIUM">MEDIUM</option>
+      <option value="LOW">LOW</option>
+    </select>
+    <button type="button" id="retrainBtn" onclick="runML()">Modeli Yeniden Eğit</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Zaman</th><th>Kaynak IP</th><th>Kullanıcı</th><th>Olay</th><th>Olasılık</th><th>Risk</th></tr>
+    </thead>
+    <tbody id="alertsBody"></tbody>
+  </table>
+
+  <script>
+    async function loadStats() {
+      try {
+        const data = await (await fetch('/api/stats')).json();
+        document.getElementById('totalLogs').textContent = data.total_logs;
+        document.getElementById('f1Score').textContent = data.latest_model_run
+          ? data.latest_model_run.f1_score.toFixed(4) : '-';
+        const crit = (data.risk_breakdown || []).find(r => r.risk_level === 'CRITICAL');
+        document.getElementById('critCount').textContent = crit ? crit.count : 0;
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function loadAlerts() {
+      const risk = document.getElementById('riskFilter').value;
+      const url = risk ? `/api/alerts?risk_level=${risk}&limit=50` : '/api/alerts?limit=50';
+      const rows = await (await fetch(url)).json();
+      document.getElementById('alertsBody').innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.alert_id}</td>
+          <td>${new Date(r.timestamp).toLocaleString('tr-TR')}</td>
+          <td>${r.source_ip}</td>
+          <td>${r.username}</td>
+          <td>${r.event_type}</td>
+          <td>${(r.anomaly_probability * 100).toFixed(1)}%</td>
+          <td class="${r.risk_level}">${r.risk_level}</td>
+        </tr>`).join('');
+    }
+
+    function showResult(data, isError) {
+      const box = document.getElementById('result');
+      box.classList.remove('hidden');
+      if (isError) {
+        box.className = 'result error';
+        box.innerHTML = `<span class="pred">Hata</span><span>${data.error}</span>`;
+        return;
+      }
+      const isAnomaly = data.prediction === 'anomaly';
+      box.className = 'result ' + (isAnomaly ? 'anomaly' : 'normal');
+      box.innerHTML = `
+        <span class="pred">${isAnomaly ? 'ANOMALİ' : 'NORMAL'}</span>
+        <span>Anomali olasılığı: ${(data.anomaly_probability * 100).toFixed(2)}%</span>
+        <span>Risk seviyesi: ${data.risk_level}</span>`;
+    }
+
+    document.getElementById('logForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const body = {};
+      new FormData(event.target).forEach((value, key) => { body[key] = value; });
+      const btn = document.getElementById('predictBtn');
+      btn.disabled = true;
+      btn.textContent = 'Tahmin ediliyor...';
+      try {
+        const res = await fetch('/api/logs', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json();
+        showResult(data, !res.ok);
+        if (res.ok) {
+          loadStats();
+          loadAlerts();
+        }
+      } catch (err) {
+        showResult({ error: err.message }, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Tahmin Et';
+      }
+    });
+
+    async function runML() {
+      const btn = document.getElementById('retrainBtn');
+      btn.disabled = true;
+      btn.textContent = 'Eğitiliyor...';
+      try {
+        await fetch('/api/ml/run', { method: 'POST' });
+        await loadStats();
+        await loadAlerts();
+      } catch (err) {
+        console.error(err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Modeli Yeniden Eğit';
+      }
+    }
+
+    loadStats();
+    loadAlerts();
+  </script>
+</body>
+</html>
