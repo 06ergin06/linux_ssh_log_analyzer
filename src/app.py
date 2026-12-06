@@ -161,49 +161,6 @@ def get_stats():
     )
 
 
-@app.route("/api/alerts", methods=["GET"])
-def get_alerts():
-    """
-    ---
-    parameters:
-      - name: risk_level
-        in: query
-        type: string
-        required: false
-      - name: limit
-        in: query
-        type: integer
-        required: false
-        default: 20
-    responses:
-      200:
-        description: Alarm listesi
-    """
-    risk_level = request.args.get("risk_level")
-    limit = min(int(request.args.get("limit", 100)), 200)
-
-    query = """
-        SELECT a.alert_id, l.timestamp, HOST(l.source_ip) AS source_ip,
-               l.username, l.event_type, l.status,
-               a.anomaly_probability::float AS anomaly_probability, a.risk_level
-        FROM security_alerts a
-        JOIN ssh_logs l ON l.log_id = a.log_id
-    """
-    params = []
-    if risk_level:
-        query += " WHERE a.risk_level = %s"
-        params.append(risk_level.upper())
-
-    query += " ORDER BY a.alert_id DESC LIMIT %s;"
-    params.append(limit)
-
-    with get_conn() as conn, conn.cursor() as cur:
-        cur.execute(query, params)
-        rows = cur.fetchall()
-
-    return jsonify(rows)
-
-
 @app.route("/api/tests", methods=["GET"])
 def get_tests():
     """
@@ -392,39 +349,6 @@ def trigger_ml():
             },
         }
     )
-
-
-@app.route("/api/alerts/<int:alert_id>", methods=["DELETE"])
-def delete_alert(alert_id):
-    """
-    ---
-    parameters:
-      - name: alert_id
-        in: path
-        type: integer
-        required: true
-    responses:
-      200:
-        description: Alarm silindi
-      404:
-        description: Alarm bulunamadı
-    """
-    with get_conn() as conn, conn.cursor() as cur:
-        cur.execute(
-            "SELECT log_id FROM security_alerts WHERE alert_id = %s;", (alert_id,)
-        )
-        row = cur.fetchone()
-        if row is None:
-            return jsonify({"error": "Alarm bulunamadı"}), 404
-
-        cur.execute("DELETE FROM security_alerts WHERE alert_id = %s;", (alert_id,))
-        cur.execute(
-            "DELETE FROM ssh_logs WHERE log_id = %s AND is_realtime = TRUE;",
-            (row["log_id"],),
-        )
-        conn.commit()
-
-    return jsonify({"status": "deleted", "alert_id": alert_id})
 
 
 @app.route("/api/logs/<int:log_id>", methods=["DELETE"])

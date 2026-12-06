@@ -23,7 +23,7 @@ Adımlar:
 4. Yeni log geldiğinde aynı öznitelikler o log için hesaplanır ve model tahmin yapar.
 5. Anomali tespit edilirse `security_alerts` tablosuna kaydedilir.
 
-Model, `ssh_logs` tablosundaki etiketli kayıtlar (orijinal makale veri seti + arayüzden elle etiketlenenler) ile eğitilir. Değerlendirme ise modelin hiç görmediği `data/test_dataset.csv` (960 satır) dış test seti üzerinde yapılır: dosya geçici bir tabloya yüklenir, aynı pencere öznitelikleri çıkarılır ve `class` etiketleriyle karşılaştırılır. Güncel dış test sonuçları: **F1 = 0.7866**, Precision = 0.6919, Recall = 0.9114, Accuracy = 0.6687.
+Model, `ssh_logs` tablosundaki etiketli kayıtlar (orijinal makale veri seti + arayüzden elle etiketlenenler) ile eğitilir. Değerlendirme ise modelin hiç görmediği `data/test_dataset.csv` (960 satır) dış test seti üzerinde yapılır: dosya geçici bir tabloya yüklenir, aynı pencere öznitelikleri çıkarılır ve `class` etiketleriyle karşılaştırılır. Son eğitim çalıştırmasının dış test sonuçları: **F1 = 0.7812**, Precision = 0.7022, Recall = 0.8802, Accuracy = 0.6698.
 
 ## 2. Veritabanı Şeması ve İndeks Optimizasyonu Özeti
 
@@ -82,13 +82,11 @@ Tüm endpointler http://localhost:5000/apidocs üzerinden test edilebilir.
 | GET | / | Arayüzü sunar |
 | GET | /api/stats | Log sayısı, risk dağılımı ve son model metrikleri |
 | GET | /api/tests | Son test kayıtlarını listeler (`only_anomalies`, `risk_level`, `limit`) |
-| GET | /api/alerts | Alarmları `risk_level` ve `limit` ile listeler |
 | POST | /api/logs | Yeni log ekler, anlık tahmin yapar |
 | POST | /api/ml/run | Modeli yeniden eğitir |
 | PATCH | /api/logs/&lt;log_id&gt;/label | Test kaydını `normal`/`brute_force` olarak etiketler |
 | DELETE | /api/logs/&lt;log_id&gt; | Tek test kaydını siler |
 | DELETE | /api/logs/realtime | Tüm gerçek zamanlı test kayıtlarını siler |
-| DELETE | /api/alerts/&lt;alert_id&gt; | Tek alarmı siler |
 
 Örnek istek:
 
