@@ -23,7 +23,7 @@ Adımlar:
 4. Yeni log geldiğinde aynı öznitelikler o log için hesaplanır ve model tahmin yapar.
 5. Anomali tespit edilirse `security_alerts` tablosuna kaydedilir.
 
-Model, `ssh_logs` tablosundaki etiketli kayıtlar (orijinal makale veri seti + arayüzden elle etiketlenenler) ile eğitilir. Değerlendirme ise modelin hiç görmediği `data/test_dataset.csv` (960 satır) dış test seti üzerinde yapılır: dosya `test_logs` tablosuna yüklenir (`db_loader.py`, IP normalizasyonu ile), aynı pencere öznitelikleri SQL ile çıkarılır ve `actual_label` etiketleriyle karşılaştırılır. Son eğitim çalıştırmasının dış test sonuçları: **F1 = 0.7866**, Precision = 0.6919, Recall = 0.9114, Accuracy = 0.6688.
+Model, `ssh_logs` tablosundaki etiketli kayıtlar (orijinal makale veri seti + arayüzden elle etiketlenenler) ile eğitilir. Değerlendirme ise modelin hiç görmediği `data/test_dataset.csv` (4.997 satır) dış test seti üzerinde yapılır. Bu set yalnızca **Loghub Linux** ham loglarındaki (`Linux.log`, sunucu `combo`, 2005) **`sshd` satırlarından** `src/build_test_dataset.py` ile üretilir; kernel, cron, su, logrotate gibi SSH dışı satırlar elenir. Bir kaynak IP 5 dakikada en az 10 başarısız giriş yapıyorsa o IP'nin satırları anomali (1), diğerleri normal (0) etiketlenir. Dosya `test_logs` tablosuna yüklenir (`db_loader.py`, IP normalizasyonu ile), aynı pencere öznitelikleri SQL ile çıkarılır ve `actual_label` etiketleriyle karşılaştırılır. Son eğitim çalıştırmasının dış test sonuçları: **F1 = 0.9088**, Precision = 0.8472, Recall = 0.9800, Accuracy = 0.8405.
 
 ## 2. Veritabanı Şeması ve İndeks Optimizasyonu Özeti
 
@@ -32,7 +32,7 @@ Dört tablo kullanılıyor:
 - `ssh_logs`: log kayıtları (`log_id`, `timestamp`, `source_ip`, `username`, `event_type`, `status`, `label`, `detail`). Ayrıca `is_realtime` (test kaydı mı), `model_prediction` (normal/anomaly), `anomaly_probability` ve `risk_level` sütunları modelin canlı çıktılarını tutar.
 - `ml_model_runs`: her eğitim çalıştırmasının metrikleri (`accuracy`, `precision_score`, `recall_score`, `f1_score`)
 - `security_alerts`: tespit edilen anomaliler (`anomaly_probability`, `risk_level`)
-- `test_logs`: harici test seti (`data/test_dataset.csv`, 960 satır). `ssh_logs` ile uyumlu sütunlar + gerçek etiket `actual_label`.
+- `test_logs`: harici test seti (`data/test_dataset.csv`, 4.997 satır). `ssh_logs` ile uyumlu sütunlar + gerçek etiket `actual_label`.
 
 İndeksler:
 
@@ -103,5 +103,7 @@ curl -X POST http://localhost:5000/api/logs \
 
 ## Veri Seti ve Kaynakça
 
-- **Veri seti kaynağı:** Kaggle — `mdwiraputradananjaya/ssh-anomaly-dataset`
+- **Eğitim veri seti kaynağı:** Kaggle — `mdwiraputradananjaya/ssh-anomaly-dataset`
+- **Harici test seti kaynağı:** Loghub Linux logları (`logpai/loghub`; Kaggle: `omduggineni/loghub-linux-log-data`). Ham `Linux.log` 25.567 satır içerir; bunlardan yalnızca 4.997 standart `sshd[...]` satırı kullanılır (kernel, cron, su, logrotate gibi SSH dışı satırlar elenir). `data/test_dataset.csv`, `src/build_test_dataset.py` ile bu tek kaynaktan üretilir ve 4.051 anomali / 946 normal satır içerir. Yeniden üretmek için: `python src/build_test_dataset.py Linux.log data/test_dataset.csv`
+- **Neden Loghub SSH değil?** Loghub'un ayrı `SSH.log` seti 655 bin satırın yalnızca 553'ü normal olduğu için (~900:1) ana test seti olarak kullanılmadı; Linux.log'un `sshd` alt kümesi SSH odaklı ve değerlendirilebilir bir sınıf dengesi sunuyor.
 - **Kaynakça:** M. W. P. Dananjaya, N. L. P. I. Candrawengi, I. W. A. Suranata, and I. G. N. D. Paramartha, "Towards Robust SSH Anomaly Detection: A Deep Learning Comparative Analysis," in 2025 IEEE 2nd International Conference on Cryptography, Informatics, and Cybersecurity (ICoCICs), 2025, pp. 440–445, doi: 10.1109/ICOCICS68032.2025.11383897.
