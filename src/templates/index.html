@@ -37,7 +37,7 @@
     .box { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
     textarea {
       width: 100%;
-      min-height: 76px;
+      min-height: 130px;
       padding: 8px 10px;
       background: var(--bg);
       color: #e5e5e5;
@@ -114,7 +114,7 @@
     <div class="box">
       <h2>Yeni SSH Logu Tahmin Et</h2>
       <form id="logForm">
-        <textarea id="rawLog" name="raw_log" rows="3" placeholder="Jun 15 09:00:01 sunucu sshd[1234]: Failed password for invalid user root from 203.0.113.99 port 22 ssh2"></textarea>
+        <textarea id="rawLog" name="raw_log" rows="5" placeholder="Jun 15 09:00:01 sunucu sshd[1234]: Failed password for invalid user root from 203.0.113.99 port 22 ssh2"></textarea>
         <div class="form-actions">
           <button type="submit" class="btn btn-primary" id="predictBtn">Tahmin Et</button>
         </div>
