@@ -67,47 +67,35 @@ def load_test_csv_to_postgres(csv_path):
                 return 0
 
     df = pd.read_csv(csv_path)
-    timestamps = pd.to_datetime(
-        df["timestamp"], format="%m/%d/%y %H:%M", errors="coerce", utc=True
-    )
-    timestamps = timestamps.fillna(pd.to_datetime(df["ts"], unit="s", utc=True))
-    df["timestamp"] = timestamps
+    df["timestamp"] = pd.to_datetime(df["timestamp"], utc=True)
     df["source_ip"] = df["source_ip"].map(normalize_ip)
-    df["username"] = df["user"].fillna("unknown").astype(str)
-    df["event_type"] = "ssh"
-    df["status"] = df["is_failure"].apply(
-        lambda value: "auth_fail" if int(value) == 1 else "ok"
-    )
-    df["actual_label"] = df["class"].astype(int)
-    df["detail"] = df["raw_message"]
 
-    rows = list(
-        df[
-            [
-                "timestamp",
-                "source_ip",
-                "username",
-                "event_type",
-                "status",
-                "detail",
-                "actual_label",
-            ]
-        ].itertuples(index=False, name=None)
-    )
+    buffer = io.StringIO()
+    df[
+        [
+            "timestamp",
+            "source_ip",
+            "username",
+            "event_type",
+            "status",
+            "detail",
+            "actual_label",
+        ]
+    ].to_csv(buffer, index=False, header=False)
+    buffer.seek(0)
+
+    copy_sql = """
+        COPY test_logs (timestamp, source_ip, username, event_type, status, detail, actual_label)
+        FROM STDIN WITH (FORMAT CSV, NULL '')
+    """
 
     with psycopg.connect(DB_DSN) as conn:
         with conn.cursor() as cur:
-            cur.executemany(
-                """
-                INSERT INTO test_logs
-                    (timestamp, source_ip, username, event_type, status, detail, actual_label)
-                VALUES (%s, %s, %s, %s, %s, %s, %s);
-                """,
-                rows,
-            )
+            with cur.copy(copy_sql) as copy:
+                copy.write(buffer.read())
             conn.commit()
 
-    return len(rows)
+    return len(df)
 
 
 if __name__ == "__main__":
