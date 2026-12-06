@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "SSH Analyzer",
+      "Group": "Servers",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "ssh_analyzer",
+      "Username": "ssh_admin",
+      "SSLMode": "prefer"
+    }
+  }
+}
