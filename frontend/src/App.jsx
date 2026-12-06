@@ -8,25 +8,26 @@ export default function App() {
   const [rows, setRows] = useState([])
   const [filter, setFilter] = useState('')
   const [result, setResult] = useState(null)
-  const [predicting, setPredicting] = useState(false)
-  const [retraining, setRetraining] = useState(false)
+  const [busy, setBusy] = useState('')
 
   async function loadStats() {
-    const data = await (await fetch('/api/stats')).json()
-    setStats(data)
+    setStats(await (await fetch('/api/stats')).json())
   }
 
-  async function loadTests(currentFilter = filter) {
+  async function loadTests(active = filter) {
     let url = '/api/tests?limit=100'
-    if (currentFilter === 'anomaly') url += '&only_anomalies=true'
-    else if (currentFilter) url += '&risk_level=' + currentFilter
-    const data = await (await fetch(url)).json()
-    setRows(data)
+    if (active === 'anomaly') url += '&only_anomalies=true'
+    else if (active) url += '&risk_level=' + active
+    setRows(await (await fetch(url)).json())
+  }
+
+  async function refresh() {
+    await loadStats()
+    await loadTests()
   }
 
   useEffect(() => {
     loadStats()
-    loadTests('')
   }, [])
 
   useEffect(() => {
@@ -34,33 +35,23 @@ export default function App() {
   }, [filter])
 
   async function predict(raw) {
-    setPredicting(true)
-    try {
-      const res = await fetch('/api/logs', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ raw_log: raw }),
-      })
-      const data = await res.json()
-      setResult({ ok: res.ok, data })
-      if (res.ok) {
-        loadStats()
-        loadTests()
-      }
-    } finally {
-      setPredicting(false)
-    }
+    setBusy('predict')
+    const res = await fetch('/api/logs', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ raw_log: raw }),
+    })
+    const data = await res.json()
+    setResult({ ok: res.ok, data })
+    setBusy('')
+    if (res.ok) refresh()
   }
 
   async function retrain() {
-    setRetraining(true)
-    try {
-      await fetch('/api/ml/run', { method: 'POST' })
-      await loadStats()
-      await loadTests()
-    } finally {
-      setRetraining(false)
-    }
+    setBusy('retrain')
+    await fetch('/api/ml/run', { method: 'POST' })
+    await refresh()
+    setBusy('')
   }
 
   async function label(id, value) {
@@ -69,20 +60,17 @@ export default function App() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ label: value }),
     })
-    loadStats()
-    loadTests()
+    refresh()
   }
 
   async function remove(id) {
     await fetch(`/api/logs/${id}`, { method: 'DELETE' })
-    loadStats()
-    loadTests()
+    refresh()
   }
 
   async function clearTests() {
     await fetch('/api/logs/realtime', { method: 'DELETE' })
-    loadStats()
-    loadTests()
+    refresh()
   }
 
   return (
@@ -94,15 +82,13 @@ export default function App() {
         </header>
 
         <StatsCards stats={stats} />
-
-        <LogInput onPredict={predict} predicting={predicting} result={result} />
-
+        <LogInput onPredict={predict} predicting={busy === 'predict'} result={result} />
         <LogsTable
           rows={rows}
           filter={filter}
-          onFilterChange={setFilter}
+          onFilter={setFilter}
           onRetrain={retrain}
-          retraining={retraining}
+          retraining={busy === 'retrain'}
           onClear={clearTests}
           onLabel={label}
           onDelete={remove}

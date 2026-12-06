@@ -5,23 +5,13 @@ const RISK_COLORS = {
   CRITICAL: 'text-red-400',
 }
 
-const COLUMNS = ['ID', 'Zaman', 'Kaynak IP', 'Kullanıcı', 'Olay', 'Tahmin', 'Olasılık', 'Risk', 'Sonuç Kontrolü', 'İşlem']
+const HEADERS = ['ID', 'Zaman', 'Kaynak IP', 'Kullanıcı', 'Olay', 'Tahmin', 'Olasılık', 'Risk', 'Sonuç Kontrolü', 'İşlem']
 
-function ResultControl({ label, anomaly }) {
-  if (!label) return <span className="text-neutral-500">-</span>
-  const agree = (label === 'brute_force') === anomaly
-  return agree ? <span className="text-green-400">Doğru</span> : <span className="text-red-400">Hatalı</span>
-}
-
-export default function LogsTable({ rows, filter, onFilterChange, onRetrain, retraining, onClear, onLabel, onDelete }) {
+export default function LogsTable({ rows, filter, onFilter, onRetrain, retraining, onClear, onLabel, onDelete }) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
-        <select
-          value={filter}
-          onChange={(event) => onFilterChange(event.target.value)}
-          className="rounded-md border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm text-neutral-200"
-        >
+        <select value={filter} onChange={(event) => onFilter(event.target.value)} className="input">
           <option value="">Tüm Testler</option>
           <option value="anomaly">Sadece Anomaliler</option>
           <option value="CRITICAL">CRITICAL</option>
@@ -29,22 +19,10 @@ export default function LogsTable({ rows, filter, onFilterChange, onRetrain, ret
           <option value="MEDIUM">MEDIUM</option>
           <option value="LOW">LOW</option>
         </select>
-
-        <button
-          onClick={onRetrain}
-          disabled={retraining}
-          className="rounded-md border border-neutral-700 bg-neutral-800 px-3 py-2 text-sm font-semibold text-neutral-200 disabled:opacity-50"
-        >
+        <button onClick={onRetrain} disabled={retraining} className="btn">
           {retraining ? 'Eğitiliyor...' : 'Modeli Yeniden Eğit'}
         </button>
-
-        <button
-          onClick={onClear}
-          className="rounded-md border border-red-500/60 bg-neutral-800 px-3 py-2 text-sm font-semibold text-red-400"
-        >
-          Testleri Temizle
-        </button>
-
+        <button onClick={onClear} className="btn text-red-400">Testleri Temizle</button>
         <span className="ml-auto text-xs text-neutral-500">{rows.length} kayıt</span>
       </div>
 
@@ -52,17 +30,15 @@ export default function LogsTable({ rows, filter, onFilterChange, onRetrain, ret
         <table className="min-w-full text-left text-sm">
           <thead className="bg-neutral-950 text-neutral-500">
             <tr>
-              {COLUMNS.map((column) => (
-                <th key={column} className="whitespace-nowrap px-3 py-2 font-medium">
-                  {column}
-                </th>
+              {HEADERS.map((header) => (
+                <th key={header} className="whitespace-nowrap px-3 py-2 font-medium">{header}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {rows.length === 0 && (
               <tr>
-                <td colSpan={COLUMNS.length} className="px-3 py-6 text-center text-neutral-500">
+                <td colSpan={HEADERS.length} className="px-3 py-6 text-center text-neutral-500">
                   Henüz test kaydı yok.
                 </td>
               </tr>
@@ -71,6 +47,7 @@ export default function LogsTable({ rows, filter, onFilterChange, onRetrain, ret
               const anomaly = row.model_prediction === 'anomaly'
               const probability = row.anomaly_probability == null ? '-' : (row.anomaly_probability * 100).toFixed(1) + '%'
               const risk = row.risk_level || '-'
+              const agree = row.label ? (row.label === 'brute_force') === anomaly : null
               return (
                 <tr key={row.log_id} className="border-t border-neutral-800">
                   <td className="px-3 py-2">{row.log_id}</td>
@@ -84,18 +61,12 @@ export default function LogsTable({ rows, filter, onFilterChange, onRetrain, ret
                   <td className="px-3 py-2">{probability}</td>
                   <td className={'px-3 py-2 font-semibold ' + (RISK_COLORS[risk] || 'text-neutral-400')}>{risk}</td>
                   <td className="px-3 py-2">
-                    <ResultControl label={row.label} anomaly={anomaly} />
+                    {agree === null ? '-' : agree ? <span className="text-green-400">Doğru</span> : <span className="text-red-400">Hatalı</span>}
                   </td>
                   <td className="whitespace-nowrap px-3 py-2">
-                    <button onClick={() => onLabel(row.log_id, 'normal')} className="mr-1 rounded border border-neutral-700 px-2 py-1 text-xs text-neutral-300">
-                      Normal
-                    </button>
-                    <button onClick={() => onLabel(row.log_id, 'brute_force')} className="mr-1 rounded border border-neutral-700 px-2 py-1 text-xs text-neutral-300">
-                      Anomali
-                    </button>
-                    <button onClick={() => onDelete(row.log_id)} className="rounded border border-red-500/60 px-2 py-1 text-xs text-red-400">
-                      Sil
-                    </button>
+                    <button onClick={() => onLabel(row.log_id, 'normal')} className="mr-1 rounded border border-neutral-700 px-2 py-1 text-xs">Normal</button>
+                    <button onClick={() => onLabel(row.log_id, 'brute_force')} className="mr-1 rounded border border-neutral-700 px-2 py-1 text-xs">Anomali</button>
+                    <button onClick={() => onDelete(row.log_id)} className="rounded border border-red-500/60 px-2 py-1 text-xs text-red-400">Sil</button>
                   </td>
                 </tr>
               )
