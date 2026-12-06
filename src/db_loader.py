@@ -67,7 +67,11 @@ def load_test_csv_to_postgres(csv_path):
                 return 0
 
     df = pd.read_csv(csv_path)
-    df["timestamp"] = pd.to_datetime(df["timestamp"], utc=True)
+    timestamps = pd.to_datetime(
+        df["timestamp"], format="%m/%d/%y %H:%M", errors="coerce", utc=True
+    )
+    timestamps = timestamps.fillna(pd.to_datetime(df["ts"], unit="s", utc=True))
+    df["timestamp"] = timestamps
     df["source_ip"] = df["source_ip"].map(normalize_ip)
     df["username"] = df["user"].fillna("unknown").astype(str)
     df["event_type"] = "ssh"
