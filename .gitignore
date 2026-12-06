@@ -5,3 +5,5 @@ kaggle_dataset/
 docs/
 model.joblib
 *.joblib
+node_modules/
+frontend/dist/

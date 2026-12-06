@@ -3,7 +3,7 @@ import re
 from datetime import datetime, timezone
 
 from flasgger import Swagger
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 import psycopg
 from psycopg.rows import dict_row
@@ -17,6 +17,9 @@ DB_DSN = os.getenv(
     "DB_DSN",
     "postgresql://ssh_admin:ssh_secret_password@localhost:5432/ssh_analyzer",
 )
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FRONTEND_DIR = os.path.join(BASE_DIR, "frontend", "dist")
 
 app = Flask(__name__)
 CORS(app)
@@ -115,7 +118,14 @@ def parse_raw_log(raw_log):
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    if not os.path.exists(os.path.join(FRONTEND_DIR, "index.html")):
+        return "Frontend build bulunamadı. cd frontend && npm install && npm run build", 500
+    return send_from_directory(FRONTEND_DIR, "index.html")
+
+
+@app.route("/assets/<path:filename>")
+def frontend_assets(filename):
+    return send_from_directory(os.path.join(FRONTEND_DIR, "assets"), filename)
 
 
 @app.route("/api/stats", methods=["GET"])

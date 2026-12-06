@@ -6,3 +6,5 @@ __pycache__
 model.joblib
 docs
 kaggle_dataset
+frontend/node_modules
+frontend/dist

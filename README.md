@@ -54,6 +54,9 @@ Bu komut PostgreSQL, pgAdmin ve web uygulamasını başlatır. Web servisi `heal
 PostgreSQL hazır olana kadar bekler; entrypoint veri setini yükler (boşsa), modeli eğitir
 (yoksa) ve Flask'ı başlatır.
 
+Arayüz **React + Tailwind CSS (Vite)** ile yazılmıştır. `Dockerfile` çok aşamalıdır: Node aşamasında
+`vite build` alınır, üretilen `frontend/dist/` Python imajına kopyalanır ve Flask tarafından sunulur.
+
 Erişim adresleri:
 
 - Panel: http://localhost:5000
