@@ -18,6 +18,21 @@ CREATE INDEX IF NOT EXISTS idx_ssh_logs_source_ip_timestamp ON ssh_logs (source_
 CREATE INDEX IF NOT EXISTS idx_ssh_logs_username_timestamp ON ssh_logs (username, timestamp);
 CREATE INDEX IF NOT EXISTS idx_ssh_logs_is_realtime ON ssh_logs (is_realtime);
 
+CREATE TABLE IF NOT EXISTS test_logs (
+    log_id BIGSERIAL PRIMARY KEY,
+    timestamp TIMESTAMPTZ NOT NULL,
+    source_ip INET NOT NULL,
+    username VARCHAR(128) NOT NULL,
+    event_type VARCHAR(64) NOT NULL,
+    status VARCHAR(128) NOT NULL,
+    detail TEXT,
+    actual_label INT NOT NULL,
+    ingested_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_test_logs_source_ip_timestamp ON test_logs (source_ip, timestamp);
+CREATE INDEX IF NOT EXISTS idx_test_logs_username_timestamp ON test_logs (username, timestamp);
+
 CREATE TABLE IF NOT EXISTS ml_model_runs (
     run_id SERIAL PRIMARY KEY,
     model_name VARCHAR(64) NOT NULL,

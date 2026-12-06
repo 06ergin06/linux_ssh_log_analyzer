@@ -1,6 +1,4 @@
-import ipaddress
 import os
-import zlib
 
 import joblib
 import pandas as pd
@@ -15,12 +13,10 @@ DB_DSN = os.getenv(
     "postgresql://ssh_admin:ssh_secret_password@localhost:5432/ssh_analyzer",
 )
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL_PATH = os.getenv(
     "MODEL_PATH",
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "model.joblib"),
 )
-TEST_DATA_PATH = os.path.join(BASE_DIR, "data", "test_dataset.csv")
 
 NUMERIC_FEATURES = [
     "is_failed",
@@ -119,64 +115,15 @@ def fetch_training_data():
     return df[FEATURE_COLUMNS], df["target"]
 
 
-def normalize_ip(value):
-    text = str(value).strip()
-    try:
-        ipaddress.ip_address(text)
-        return text
-    except ValueError:
-        return "198.51.100." + str(zlib.crc32(text.encode()) % 250 + 1)
-
-
-def load_test_data():
-    df = pd.read_csv(TEST_DATA_PATH)
-    timestamps = pd.to_datetime(
-        df["timestamp"], format="%m/%d/%y %H:%M", errors="coerce", utc=True
-    )
-    timestamps = timestamps.fillna(pd.to_datetime(df["ts"], unit="s", utc=True))
-    df["timestamp"] = timestamps
-    df["source_ip"] = df["source_ip"].map(normalize_ip)
-    df["username"] = df["user"].fillna("unknown").astype(str)
-    df["event_type"] = "ssh"
-    df["status"] = df["is_failure"].apply(
-        lambda value: "auth_fail" if int(value) == 1 else "ok"
-    )
-    df["label"] = df["class"].astype(int)
-    return df[["timestamp", "source_ip", "username", "event_type", "status", "label"]]
-
-
 def evaluate_external(model):
-    df = load_test_data()
-    rows = list(df.itertuples(index=False, name=None))
-
     with psycopg.connect(DB_DSN) as conn:
         with conn.cursor() as cur:
-            cur.execute(
-                """
-                CREATE TEMP TABLE test_logs (
-                    timestamp TIMESTAMPTZ,
-                    source_ip INET,
-                    username VARCHAR(128),
-                    event_type VARCHAR(64),
-                    status VARCHAR(128),
-                    label INT
-                );
-                """
-            )
-            cur.executemany(
-                """
-                INSERT INTO test_logs (timestamp, source_ip, username, event_type, status, label)
-                VALUES (%s, %s, %s, %s, %s, %s);
-                """,
-                rows,
-            )
-            cur.execute(f"SELECT {FEATURE_EXPR}, label FROM test_logs;")
+            cur.execute(f"SELECT {FEATURE_EXPR}, actual_label FROM test_logs;")
             columns = [desc.name for desc in cur.description]
             records = cur.fetchall()
-        conn.commit()
 
     features = pd.DataFrame(records, columns=columns)
-    y_true = features["label"].astype(int)
+    y_true = features["actual_label"].astype(int)
     y_pred = model.predict(features[FEATURE_COLUMNS]).astype(int)
 
     metrics = {
@@ -185,7 +132,7 @@ def evaluate_external(model):
         "recall": float(recall_score(y_true, y_pred, zero_division=0)),
         "f1": float(f1_score(y_true, y_pred, zero_division=0)),
     }
-    return metrics, len(df)
+    return metrics, len(features)
 
 
 def train_and_save():

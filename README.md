@@ -23,21 +23,23 @@ Adımlar:
 4. Yeni log geldiğinde aynı öznitelikler o log için hesaplanır ve model tahmin yapar.
 5. Anomali tespit edilirse `security_alerts` tablosuna kaydedilir.
 
-Model, `ssh_logs` tablosundaki etiketli kayıtlar (orijinal makale veri seti + arayüzden elle etiketlenenler) ile eğitilir. Değerlendirme ise modelin hiç görmediği `data/test_dataset.csv` (960 satır) dış test seti üzerinde yapılır: dosya geçici bir tabloya yüklenir, aynı pencere öznitelikleri çıkarılır ve `class` etiketleriyle karşılaştırılır. Son eğitim çalıştırmasının dış test sonuçları: **F1 = 0.7812**, Precision = 0.7022, Recall = 0.8802, Accuracy = 0.6698.
+Model, `ssh_logs` tablosundaki etiketli kayıtlar (orijinal makale veri seti + arayüzden elle etiketlenenler) ile eğitilir. Değerlendirme ise modelin hiç görmediği `data/test_dataset.csv` (960 satır) dış test seti üzerinde yapılır: dosya `test_logs` tablosuna yüklenir (`db_loader.py`, IP normalizasyonu ile), aynı pencere öznitelikleri SQL ile çıkarılır ve `actual_label` etiketleriyle karşılaştırılır. Son eğitim çalıştırmasının dış test sonuçları: **F1 = 0.7866**, Precision = 0.6919, Recall = 0.9114, Accuracy = 0.6688.
 
 ## 2. Veritabanı Şeması ve İndeks Optimizasyonu Özeti
 
-Üç tablo kullanılıyor:
+Dört tablo kullanılıyor:
 
 - `ssh_logs`: log kayıtları (`log_id`, `timestamp`, `source_ip`, `username`, `event_type`, `status`, `label`, `detail`). Ayrıca `is_realtime` (test kaydı mı), `model_prediction` (normal/anomaly), `anomaly_probability` ve `risk_level` sütunları modelin canlı çıktılarını tutar.
 - `ml_model_runs`: her eğitim çalıştırmasının metrikleri (`accuracy`, `precision_score`, `recall_score`, `f1_score`)
 - `security_alerts`: tespit edilen anomaliler (`anomaly_probability`, `risk_level`)
+- `test_logs`: harici test seti (`data/test_dataset.csv`, 960 satır). `ssh_logs` ile uyumlu sütunlar + gerçek etiket `actual_label`.
 
 İndeksler:
 
 - `ssh_logs (source_ip, timestamp)` ve `ssh_logs (username, timestamp)`: pencere fonksiyonları
   kaynak IP ve kullanıcıya göre bölümleyip zamana göre sıraladığından sorguları hızlandırır.
 - `ssh_logs (is_realtime)`: test kayıtlarını filtrelemeyi hızlandırır.
+- `test_logs (source_ip, timestamp)` ve `test_logs (username, timestamp)`: harici test değerlendirmesindeki pencere fonksiyonlarını hızlandırır.
 - `security_alerts (risk_level)`: alarmları risk seviyesine göre filtrelerken kullanılır.
 
 `label` sütunu CSV'den gelen eğitim verisinde doludur; gerçek zamanlı test kayıtlarında başlangıçta `NULL`'dır ve arayüzden "Normal/Anomali" ile işaretlenir. Eğitim yalnızca etiketli kayıtları (`label IS NOT NULL`) kullanır, böylece kullanıcı işaretlemeleri yeniden eğitime katılır.
