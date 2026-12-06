@@ -95,3 +95,8 @@ curl -X POST http://localhost:5000/api/logs \
   -H "Content-Type: application/json" \
   -d '{"source_ip": "203.0.113.99", "username": "root", "event_type": "Failed password", "status": "auth_fail", "detail": "Invalid user root"}'
 ```
+
+## Veri Seti ve Kaynakça
+
+- **Veri seti kaynağı:** Kaggle — `mdwiraputradananjaya/ssh-anomaly-dataset`
+- **Kaynakça:** M. W. P. Dananjaya, N. L. P. I. Candrawengi, I. W. A. Suranata, and I. G. N. D. Paramartha, "Towards Robust SSH Anomaly Detection: A Deep Learning Comparative Analysis," in 2025 IEEE 2nd International Conference on Cryptography, Informatics, and Cybersecurity (ICoCICs), 2025, pp. 440–445, doi: 10.1109/ICOCICS68032.2025.11383897.
