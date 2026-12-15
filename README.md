@@ -14,22 +14,11 @@ PostgreSQL'deki SSH loglarını normal veya anomali olarak sınıflandıran Flas
 
 ## 1. Mimari
 
-```mermaid
-flowchart TD
-    A[ssh_anomaly_dataset.csv] -->|db_loader.py| B[(PostgreSQL - ssh_logs)]
-    T[test_dataset.csv] -->|db_loader.py| TL[(PostgreSQL - test_logs)]
-    B -->|SQL pencere fonksiyonları| C[7 öznitelik]
-    TL -->|FEATURE_EXPR| C
-    C -->|eğitim| D[RandomForest Pipeline]
-    D -->|joblib.dump| E[model.joblib]
-    D -->|metrikler| MR[(ml_model_runs)]
-    UI[React Arayüzü] -->|HTTP /api/*| API[Flask API]
-    API -->|INSERT / log_id| B
-    API -->|FEATURE_EXPR| C
-    E -->|predict_proba| API
-    API -->|tahmin ve olasılık| B
-    API -->|anomali ise| G[(security_alerts)]
-```
+<p align="center">
+  <img src="assets/architecture.png" alt="Sistem mimarisi ve veri akışı" width="720">
+</p>
+
+*Şekil 1. Sistem mimarisi ve veri akışı.*
 
 Akış kısaca şöyle. Eğitim CSV'si `ssh_logs` tablosuna, test CSV'si `test_logs` tablosuna yüklenir. Her log için SQL pencere fonksiyonlarıyla 7 öznitelik üretilir. `LAG`, aynı IP'nin bir önceki olayından geçen süreyi hesaplar. 5 dakikalık `RANGE`, aynı IP'nin son 5 dakikadaki olay ve hatalı giriş sayısını veritabanı içinde sayar.
 
