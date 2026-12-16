@@ -1,5 +1,4 @@
 import os
-import re
 from datetime import datetime, timezone
 
 from flasgger import Swagger
@@ -39,45 +38,64 @@ SSH_EVENT_KEYWORDS = (
 )
 
 
+def token_after(tokens, word):
+    if word in tokens:
+        index = tokens.index(word)
+        if index + 1 < len(tokens):
+            return tokens[index + 1]
+    return None
+
+
 def extract_timestamp(line):
-    iso = re.match(
-        r"^(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:?\d{2})?)",
-        line,
-    )
-    if iso:
+    parts = line.split()
+    if not parts:
+        return None
+
+    candidate = parts[0]
+    if len(candidate) == 10 and len(parts) > 1 and ":" in parts[1]:
+        candidate = candidate + " " + parts[1]
+
+    if "T" in candidate or "t" in candidate or " " in candidate:
         try:
             ts = datetime.fromisoformat(
-                iso.group(1).replace("Z", "+00:00").replace("z", "+00:00")
+                candidate.replace("t", "T")
+                .replace("Z", "+00:00")
+                .replace("z", "+00:00")
             )
             return ts.astimezone(timezone.utc).replace(tzinfo=None)
         except ValueError:
-            return None
-    syslog = re.match(r"^(\w{3}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2})", line)
-    if syslog:
+            pass
+
+    if len(parts) >= 3:
         try:
-            ts = datetime.strptime(syslog.group(1), "%b %d %H:%M:%S")
+            ts = datetime.strptime(" ".join(parts[:3]), "%b %d %H:%M:%S")
             return ts.replace(year=datetime.now().year)
         except ValueError:
-            return None
+            pass
+
     return None
 
 
 def parse_single_log(line):
+    tokens = line.split()
     source_ip = "127.0.0.1"
     username = "unknown"
     event_type = "SSH event"
     status = "auth_fail"
 
-    ip_match = re.search(r"from\s+([0-9a-fA-F:.]+)", line)
-    if ip_match:
-        source_ip = ip_match.group(1)
+    ip = token_after(tokens, "from")
+    if ip:
+        source_ip = ip
 
-    invalid_user = re.search(r"for invalid user (\S+)", line)
-    normal_user = re.search(r"for (\S+)", line)
-    if invalid_user:
-        username = invalid_user.group(1)
-    elif normal_user:
-        username = normal_user.group(1)
+    lower = [token.lower() for token in tokens]
+    if "invalid" in lower and "user" in lower:
+        index = lower.index("invalid")
+        if index + 2 < len(tokens) and lower[index + 1] == "user":
+            username = tokens[index + 2]
+    if username == "unknown" and "for" in lower:
+        index = lower.index("for")
+        if index + 1 < len(tokens):
+            username = tokens[index + 1]
 
     if "Failed password" in line:
         event_type = "Failed password"

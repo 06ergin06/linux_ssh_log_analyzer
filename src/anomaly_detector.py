@@ -18,7 +18,7 @@ MODEL_PATH = os.getenv(
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "model.joblib"),
 )
 
-NUMERIC_FEATURES = [
+FEATURE_COLUMNS = [
     "is_failed",
     "hour_of_day",
     "day_of_week",
@@ -27,7 +27,6 @@ NUMERIC_FEATURES = [
     "ip_failures_5m",
     "user_events_5m",
 ]
-FEATURE_COLUMNS = NUMERIC_FEATURES
 
 FEATURE_EXPR = """
     CASE WHEN status ILIKE '%fail%' OR event_type ILIKE '%fail%' THEN 1 ELSE 0 END AS is_failed,
