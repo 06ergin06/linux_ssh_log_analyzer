@@ -211,7 +211,7 @@ def get_tests():
       200:
         description: Son test kayıtları
     """
-    only_anomalies = request.args.get("only_anomalies", "").lower() in ("1", "true", "yes")
+    only_anomalies = request.args.get("only_anomalies", "").lower() == "true"
     risk_level = request.args.get("risk_level")
     limit = min(int(request.args.get("limit", 100)), 200)
 
